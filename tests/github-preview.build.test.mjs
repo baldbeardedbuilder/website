@@ -51,6 +51,14 @@ test('the public homepage uses the profile and keeps existing archive URLs', { s
   }
 });
 
+test('the profile links to X immediately before The .NET Drip', { skip }, () => {
+  for (const root of ['', prefix]) {
+    const links = html(root).match(/<ul class="gh-person-links">([\s\S]*?)<\/ul>/)?.[1];
+    assert.ok(links);
+    assert.match(links, /<a href="https:\/\/x\.com\/michaeljolley" aria-label="@michaeljolley on X">[\s\S]*?@michaeljolley<\/a><\/li>\s*<li><a href="https:\/\/dotnetdrip\.com\/?"/);
+  }
+});
+
 test('Organizations opens employers separately in order and serves the logo tiles locally', { skip }, () => {
   const employers = html('').match(/<section\b[^>]*aria-labelledby="gh-employers-title"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(employers);
