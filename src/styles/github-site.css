@@ -165,6 +165,12 @@ html[data-github-theme="dark"]:has(> .github-site) { color-scheme: dark; }
 }
 .github-site .detail-rail dl { margin: 0; }
 .github-site .detail-rail dt { color: var(--gh-muted); }
+.github-site .share-menu :is(a, button) { color: var(--gh-muted); text-decoration: none; }
+.github-site .share-menu :is(a, button):is(:hover, :focus-visible) {
+  color: var(--gh-ink);
+  background: var(--gh-hover);
+  text-decoration: none;
+}
 .github-site .story {
   --gh-file-padding: clamp(1rem, 3vw, 2rem);
   grid-column: 1; grid-row: 1; min-width: 0; padding: 0 var(--gh-file-padding) var(--gh-file-padding);

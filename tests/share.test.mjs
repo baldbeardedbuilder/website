@@ -220,6 +220,20 @@ test('detail rail share rows use the same foreground styling', () => {
   );
 });
 
+test('GitHub theme share rows override the global link colour', () => {
+  const styles = read('src/styles/github-site.css');
+  assert.match(
+    styles,
+    /\.github-site \.share-menu :is\(a, button\)\s*\{[^}]*color:\s*var\(--gh-muted\)/,
+    'GitHub theme links inside the share menu should use the muted menu row colour'
+  );
+  assert.match(
+    styles,
+    /\.github-site \.share-menu :is\(a, button\):is\(:hover, :focus-visible\)/,
+    'GitHub theme share rows should keep hover and keyboard focus feedback'
+  );
+});
+
 /*
   The defect decision 128 arrived with, kept out by a test rather than by memory.
 
