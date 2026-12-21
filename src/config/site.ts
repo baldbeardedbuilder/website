@@ -254,15 +254,14 @@ export interface Starter {
 }
 
 export const START_HERE: Starter[] = [
-  { 
-		key: 'videos:DNzAoLwXLzc',
-		blurb:
-			'Lowercasing strings to compare them costs allocations and can break under ' +
-			'different cultures (hello, Turkish I). Why .ToLower()/.ToUpper() are the ' +
-			'wrong tools for comparisons and how StringComparison and StringComparer ' +
-			'give you fast, correct behavior'
-	},
-  { key: 'blog:tame-configuration-in-aspnet-core-with-ivalidateoptions' },
+  {
+    key: 'videos:CLByGM0iATY',
+    blurb:
+      'Queues, stacks and dictionaries are three of the most useful collections in C#, ' +
+      'but they solve different problems. Learn how each one behaves, when to reach ' +
+      'for it and how to avoid choosing the wrong tool out of habit.'
+  },
+  { key: 'blog:minimal-cqrs-for-net-small-interfaces-big-clarity' },
   { key: 'blog:repository-pattern-vs-dbcontext-in-entity-framework-core' },
   {
     key: 'videos:HAybBV-A1Gg',
