@@ -1850,7 +1850,7 @@ h6 {
   color: var(--white);
 }
 
-.detail-rail .share-menu a {
+.detail-rail .share-menu :is(a, button) {
   color: var(--white);
 }
 
