@@ -1,0 +1,290 @@
+---
+import type { brands } from '../config/homepage-designs';
+import { EXTERNAL, VISIBLE_TOPICS, topicBySlug } from '../config/site';
+import { isVideoKind, itemKindLabel, type Item } from '../lib/content';
+
+interface Props {
+  design: (typeof brands)[number];
+  items: Item[];
+}
+
+const { design: { slug }, items } = Astro.props;
+const feature = items[0];
+const videos = items.filter((item) => isVideoKind(item.kind)).slice(0, 3);
+const articles = items.filter((item) => item.kind === 'article').slice(0, 3);
+const topics = VISIBLE_TOPICS.slice(0, 4);
+const coverPortraits = ['/images/type-stage/point.webp', '/images/type-stage/shirt.webp', '/images/type-stage/think.webp'];
+const topicTitle = (topic: string) => topicBySlug(topic)?.title ?? topic;
+const opensYouTube = (item: Item) => isVideoKind(item.kind) && item.offsite;
+---
+
+<div class:list={['brand-home', slug]}>
+  {slug === 'apple' && (
+    <>
+      <header class="brand-nav">
+        <a class="brand-wordmark" href="/designs/apple/">Bald Bearded Builder</a>
+        <nav aria-label="Apple inspired navigation"><a href="/videos/">Watch</a><a href="/articles/">Read</a><a href="/about/">About</a></nav>
+      </header>
+      <main id="main">
+        <section class="apple-hero" aria-labelledby="apple-title">
+          <div class="apple-copy">
+            <p class="brand-eyebrow">Michael Jolley / Builder</p>
+            <h1 id="apple-title">Make good things with .NET.</h1>
+            <p>Real projects. Clear explanations. The good bits and the “hang on, why did that break?” bits.</p>
+            <a class="brand-button" href="/videos/">Watch me build <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="apple-portrait">
+            <img src="/images/type-stage/think.webp" alt="Michael Jolley thinking through a problem" width="1600" height="1139" fetchpriority="high" />
+          </div>
+        </section>
+        {feature && (
+          <section class="apple-feature" aria-labelledby="apple-feature-title">
+            <p class="brand-eyebrow">A good place to start</p>
+            <h2 id="apple-feature-title"><a href={feature.href} target={opensYouTube(feature) ? '_blank' : undefined} rel={opensYouTube(feature) ? 'noopener noreferrer' : undefined}>{feature.title}</a></h2>
+            <p>{feature.description}</p>
+            <a href={feature.href} target={opensYouTube(feature) ? '_blank' : undefined} rel={opensYouTube(feature) ? 'noopener noreferrer' : undefined}>{itemKindLabel(feature.kind)} / {topicTitle(feature.topic)} <span aria-hidden="true">↗</span></a>
+          </section>
+        )}
+      </main>
+      <footer class="brand-footer">Inspired by Apple’s quiet product pages. Unofficial concept, no Apple logos or assets.</footer>
+    </>
+  )}
+
+  {slug === 'spotify' && (
+    <>
+      <header class="brand-nav">
+        <a class="brand-wordmark" href="/designs/spotify/"><span class="spotify-disc" aria-hidden="true">B</span> build.fm</a>
+        <nav aria-label="Spotify inspired navigation"><a href="/videos/">Episodes</a><a href="/articles/">Show notes</a><a href={EXTERNAL.drip} target="_blank" rel="noopener noreferrer" title="Opens in a new tab">The Drip</a></nav>
+      </header>
+      <main id="main">
+        <section class="spotify-hero" aria-labelledby="spotify-title">
+          <div><p class="brand-eyebrow">A channel for curious builders</p><h1 id="spotify-title">Good stuff to build to.</h1><p>Put on a video. Grab an idea. See where it takes you.</p><a class="brand-button" href="/videos/">Explore the channel <span aria-hidden="true">↗</span></a></div>
+          <div class="spotify-orbit" aria-hidden="true"><span>BUILD</span><span>LEARN</span><span>REPEAT</span></div>
+        </section>
+        <section class="spotify-shelf" aria-labelledby="spotify-shelf-title">
+          <header><div><p class="brand-eyebrow">Fresh from the channel</p><h2 id="spotify-shelf-title">Press play on something.</h2></div><a href="/videos/">All videos <span aria-hidden="true">↗</span></a></header>
+          <div class="spotify-cards">
+            {videos.map((item, index) => (
+              <a class="spotify-card" href={item.href} target={opensYouTube(item) ? '_blank' : undefined} rel={opensYouTube(item) ? 'noopener noreferrer' : undefined}>
+                <span class={`spotify-cover cover-${index + 1}`}>
+                  <img src={coverPortraits[index]} alt="" width="1600" height="1139" loading="lazy" decoding="async" />
+                  <span class="spotify-play" aria-hidden="true">▶</span>
+                </span>
+                <strong>{item.title}</strong><span>{topicTitle(item.topic)} · {item.length}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+        <section class="spotify-now" aria-label="More from Michael">
+          <div><span class="spotify-now-icon" aria-hidden="true">♪</span><p><strong>On repeat</strong><br />Build along at your own pace.</p></div>
+          <a href="/articles/">Read the show notes <span aria-hidden="true">↗</span></a>
+        </section>
+      </main>
+      <footer class="brand-footer">Inspired by Spotify’s listening experience. Unofficial concept, no Spotify logos or assets.</footer>
+    </>
+  )}
+
+  {slug === 'microsoft' && (
+    <>
+      <header class="brand-nav microsoft-nav">
+        <a class="brand-wordmark" href="/designs/microsoft/"><span class="microsoft-mark" aria-hidden="true">B</span>Bald Bearded Builder</a>
+        <nav aria-label="Microsoft inspired navigation"><a href="/videos/">Videos</a><a href="/articles/">Articles</a><a href="/topics/">Topics</a><a href="/about/">About</a></nav>
+      </header>
+      <main id="main">
+        <section class="microsoft-hero" aria-labelledby="microsoft-title">
+          <div><p class="brand-eyebrow">Build something that matters to you</p><h1 id="microsoft-title">A little more is possible.</h1><p>Learn .NET, make useful things, and bring your questions along. We’ll figure it out together.</p><a class="brand-button" href="/topics/">Find your next step <span aria-hidden="true">→</span></a></div>
+          <div class="microsoft-art" aria-hidden="true"><span></span><span></span><span></span></div>
+        </section>
+        <section class="microsoft-grid" aria-label="Explore Bald Bearded Builder">
+          <a class="microsoft-tile tile-blue" href="/videos/"><span class="tile-icon" aria-hidden="true">▶</span><span>WATCH</span><strong>Build along, one step at a time.</strong><span class="tile-link">See the videos →</span></a>
+          <a class="microsoft-tile tile-lavender" href="/articles/"><span class="tile-icon" aria-hidden="true">✎</span><span>READ</span><strong>Get to the why behind the code.</strong><span class="tile-link">Browse articles →</span></a>
+          <a class="microsoft-tile tile-peach" href="/topics/"><span class="tile-icon" aria-hidden="true">⌕</span><span>EXPLORE</span><strong>Pick the thing you’re working on.</strong><span class="tile-link">Browse topics →</span></a>
+          {articles[0] && <a class="microsoft-tile tile-sky" href={articles[0].href}><span class="tile-icon" aria-hidden="true">↗</span><span>FROM THE NOTEBOOK</span><strong>{articles[0].title}</strong><span class="tile-link">Read the article →</span></a>}
+        </section>
+      </main>
+      <footer class="brand-footer">Inspired by Microsoft Fluent design. Unofficial concept, no Microsoft logos or assets.</footer>
+    </>
+  )}
+
+  {slug === 'lego' && (
+    <>
+      <header class="brand-nav lego-nav">
+        <a class="brand-wordmark" href="/designs/lego/"><span class="lego-stud" aria-hidden="true"></span>Bald Bearded Builder</a>
+        <nav aria-label="LEGO inspired navigation"><a href="/videos/">Build videos</a><a href="/articles/">Build notes</a><a href="/topics/">Pick a project</a></nav>
+      </header>
+      <main id="main">
+        <section class="lego-hero" aria-labelledby="lego-title">
+          <div class="lego-copy"><span class="lego-label">Your next project is waiting</span><h1 id="lego-title">Big ideas.<br />One brick at a time.</h1><p>Build with .NET, learn as you go, and don’t worry if you need to take it apart and start again.</p><a class="brand-button" href="/videos/">Start building <span aria-hidden="true">→</span></a></div>
+          <div class="lego-build" aria-hidden="true"><span class="brick brick-red"></span><span class="brick brick-blue"></span><span class="brick brick-yellow"></span><span class="brick brick-green"></span><span class="brick brick-orange"></span><span class="brick brick-white"></span><span class="brick brick-blue"></span></div>
+        </section>
+        <section class="lego-steps" aria-labelledby="lego-steps-title">
+          <header><p class="brand-eyebrow">Pick up a brick</p><h2 id="lego-steps-title">What do you want to make?</h2></header>
+          <div class="lego-cards">
+            <a href="/topics/"><span class="lego-piece piece-blue" aria-hidden="true"></span><strong>Learn the parts.</strong><span>Find a topic that fits what you’re building.</span></a>
+            <a href="/videos/"><span class="lego-piece piece-red" aria-hidden="true"></span><strong>Build it together.</strong><span>Watch a project come together in real time.</span></a>
+            <a href="/articles/"><span class="lego-piece piece-yellow" aria-hidden="true"></span><strong>Keep the instructions.</strong><span>Read the notes, the why, and the gotchas.</span></a>
+          </div>
+        </section>
+      </main>
+      <footer class="brand-footer">Inspired by LEGO’s playful building blocks. Unofficial concept, no LEGO logos or assets.</footer>
+    </>
+  )}
+</div>
+
+<style>
+  .brand-home { --ink: #1d1d1f; --muted: #555; --paper: #fff; min-height: calc(100vh - 3rem); color: var(--ink); background: var(--paper); font: 1rem/1.5 system-ui, sans-serif; }
+  .brand-home :is(h1, h2, p) { margin: 0; }
+  .brand-home :is(h1, h2) { line-height: 1.05; text-wrap: balance; }
+  .brand-home h1 { font-size: clamp(2.6rem, 6vw, 5.2rem); letter-spacing: -.055em; }
+  .brand-home a { color: inherit; text-underline-offset: .2em; }
+  .brand-home a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  .brand-home img { display: block; max-width: 100%; }
+  .brand-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; width: min(100% - 3rem, 76rem); min-height: 4.5rem; margin-inline: auto; }
+  .brand-wordmark { display: inline-flex; align-items: center; gap: .65rem; font-weight: 750; text-decoration: none; }
+  .brand-nav nav { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
+  .brand-nav nav a { min-height: 2.75rem; padding-block: .65rem; font-size: .9rem; text-decoration: none; }
+  .brand-nav nav a:hover, .brand-footer a:hover { text-decoration: underline; }
+  .brand-eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .brand-button { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.9rem; padding: .7rem 1.1rem; border-radius: 2rem; background: #1464d2; color: white !important; font-weight: 700; text-decoration: none; }
+  .brand-button:hover { background: #084fae; }
+  .brand-footer { width: min(100% - 3rem, 76rem); margin: 3rem auto 0; padding-block: 1rem; color: var(--muted); font-size: .78rem; }
+
+  .apple { --paper: #fff; --ink: #1d1d1f; --muted: #6e6e73; background: #fff; }
+  .apple .brand-wordmark { font-size: .95rem; }
+  .apple .apple-hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(18rem, 1.1fr); align-items: center; gap: 2rem; width: min(100% - 3rem, 76rem); min-height: 33rem; margin: 1rem auto 0; padding: clamp(1.5rem, 5vw, 4.5rem); overflow: hidden; border-radius: 1.5rem; background: #f5f5f7; }
+  .apple .apple-copy { display: grid; justify-items: start; gap: 1.2rem; }
+  .apple .apple-copy h1 { max-width: 10ch; font-size: clamp(3.2rem, 6.5vw, 6.4rem); }
+  .apple .apple-copy > p:not(.brand-eyebrow) { max-width: 38ch; color: var(--muted); font-size: 1.2rem; }
+  .apple .apple-portrait { align-self: stretch; position: relative; display: grid; align-items: end; min-height: 22rem; }
+  .apple .apple-portrait::before { content: ""; position: absolute; inset: 5% -12% -25% 1%; border-radius: 50%; background: linear-gradient(145deg, #d6e5f7, #f8d7c6 55%, #cbd9ef); }
+  .apple .apple-portrait img { position: relative; width: 100%; height: auto; max-height: 27rem; object-fit: contain; object-position: center bottom; mix-blend-mode: multiply; }
+  .apple .apple-feature { display: grid; justify-items: center; gap: .8rem; max-width: 44rem; margin: 2rem auto 0; padding-inline: 1.5rem; text-align: center; }
+  .apple .apple-feature h2 { font-size: clamp(1.6rem, 3.2vw, 2.5rem); }
+  .apple .apple-feature h2 a { text-decoration: none; }
+  .apple .apple-feature h2 a:hover { text-decoration: underline; }
+  .apple .apple-feature > p:not(.brand-eyebrow) { color: var(--muted); }
+  .apple .apple-feature > a { color: #1464d2; font-weight: 650; text-decoration: none; }
+
+  .spotify { --paper: #121212; --ink: #f5f5f5; --muted: #b3b3b3; color: var(--ink); background: #121212; }
+  .spotify .brand-nav { width: min(100% - 3rem, 74rem); }
+  .spotify .brand-wordmark { color: white; font-size: 1.2rem; }
+  .spotify .brand-wordmark:hover { text-decoration: none; }
+  .spotify .brand-nav nav a { color: #e7e7e7; }
+  .spotify-disc { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #1ed760; color: #121212; font-weight: 900; }
+  .spotify-hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 20rem; overflow: hidden; padding: clamp(1.5rem, 5vw, 4.5rem); background: linear-gradient(115deg, #315c2b, #17462f 46%, #153228); }
+  .spotify-hero > div:first-child { position: relative; z-index: 1; display: grid; justify-items: start; gap: 1rem; }
+  .spotify-hero h1 { max-width: 11ch; font-size: clamp(3rem, 7vw, 6.5rem); }
+  .spotify-hero > div:first-child > p:not(.brand-eyebrow) { color: #eff9ee; font-size: 1.1rem; }
+  .spotify .brand-button { background: #1ed760; color: #101010 !important; }
+  .spotify .brand-button:hover { background: #41e576; }
+  .spotify-orbit { position: absolute; right: 12%; display: grid; place-items: center; width: clamp(12rem, 27vw, 22rem); aspect-ratio: 1; border: 1px solid #d6ffd14f; border-radius: 50%; color: #d7ffd3; font-size: clamp(.85rem, 1.5vw, 1.2rem); font-weight: 800; transform: rotate(12deg); }
+  .spotify-orbit::before, .spotify-orbit::after { content: ""; position: absolute; border: 1px solid #d6ffd14f; border-radius: 50%; }
+  .spotify-orbit::before { inset: 15%; }
+  .spotify-orbit::after { inset: 31%; }
+  .spotify-orbit span { position: absolute; }
+  .spotify-orbit span:nth-child(1) { top: 4%; }
+  .spotify-orbit span:nth-child(2) { right: -7%; top: 53%; }
+  .spotify-orbit span:nth-child(3) { left: 7%; bottom: 10%; }
+  .spotify-shelf { width: min(100% - 3rem, 74rem); margin: 2rem auto 0; }
+  .spotify-shelf > header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .8rem; }
+  .spotify-shelf > header h2 { margin-top: .3rem; font-size: clamp(1.45rem, 3vw, 2.1rem); }
+  .spotify-shelf > header > a { color: var(--muted); font-size: .9rem; font-weight: 700; text-decoration: none; }
+  .spotify-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .spotify-card { display: grid; align-content: start; gap: .55rem; min-width: 0; padding: .9rem; border-radius: .5rem; background: #202020; text-decoration: none; }
+  .spotify-card:hover { background: #2a2a2a; }
+  .spotify-cover { position: relative; display: block; overflow: hidden; aspect-ratio: 1.45; background: #3357ac; }
+  .spotify-cover img { width: 100%; height: 100%; object-fit: cover; }
+  .spotify-cover > .spotify-play { position: absolute; right: .6rem; bottom: .6rem; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: #1ed760; color: #111; box-shadow: 0 3px 8px #0007; }
+  .cover-2 { background: #8841a8; }
+  .cover-3 { background: #27604c; }
+  .spotify-card strong { line-height: 1.25; }
+  .spotify-card > span:last-child { color: var(--muted); font-size: .8rem; }
+  .spotify-now { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; width: min(100% - 3rem, 74rem); margin: 1.2rem auto 0; padding: 1rem; background: #202020; }
+  .spotify-now > div { display: flex; align-items: center; gap: .8rem; }
+  .spotify-now-icon { color: #1ed760; font-size: 1.75rem; }
+  .spotify-now p { color: var(--muted); font-size: .85rem; }
+  .spotify-now p strong { color: white; }
+  .spotify-now > a { color: #1ed760; font-weight: 700; text-decoration: none; }
+  .spotify .brand-footer { color: #b3b3b3; }
+
+  .microsoft { --paper: #fff; --ink: #242424; --muted: #505050; background: #fff; }
+  .microsoft .concept-mark { background: #f3f3f3; }
+  .microsoft-mark { display: grid; place-items: center; width: 2rem; height: 2rem; background: #0067b8; color: white; font-size: .85rem; font-weight: 800; }
+  .microsoft-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, .8fr); gap: 2rem; align-items: center; width: min(100% - 3rem, 74rem); min-height: 23rem; margin: 1rem auto 0; padding: clamp(1.5rem, 5vw, 4rem); background: #f2f2f2; }
+  .microsoft-hero > div:first-child { display: grid; justify-items: start; gap: 1rem; }
+  .microsoft-hero h1 { max-width: 11ch; font-size: clamp(2.8rem, 5.5vw, 5rem); }
+  .microsoft-hero > div:first-child > p:not(.brand-eyebrow) { max-width: 40ch; color: var(--muted); font-size: 1.1rem; }
+  .microsoft .brand-button { border-radius: .2rem; background: #0067b8; }
+  .microsoft .brand-button:hover { background: #005da6; }
+  .microsoft-art { display: grid; grid-template-columns: 5rem 7rem 5rem; grid-template-rows: 4rem 5rem 4rem; justify-content: center; transform: rotate(-4deg); }
+  .microsoft-art span:nth-child(1) { grid-column: 2 / 4; grid-row: 1 / 3; background: #7354a5; border-radius: 2rem; }
+  .microsoft-art span:nth-child(2) { grid-column: 1 / 3; grid-row: 2 / 4; background: #4a9d8d; border-radius: 50%; }
+  .microsoft-art span:nth-child(3) { grid-column: 3; grid-row: 3; background: #0067b8; border-radius: 1.5rem; }
+  .microsoft-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; width: min(100% - 3rem, 74rem); margin: 1rem auto 0; }
+  .microsoft-tile { display: grid; align-content: start; justify-items: start; gap: .65rem; min-height: 13rem; padding: 1rem; text-decoration: none; }
+  .microsoft-tile:hover strong { text-decoration: underline; }
+  .microsoft-tile > span:nth-child(2) { font-size: .69rem; font-weight: 750; letter-spacing: .09em; }
+  .microsoft-tile strong { font-size: 1.12rem; line-height: 1.2; }
+  .microsoft-tile .tile-icon { font-size: 1.35rem; }
+  .microsoft-tile .tile-link { align-self: end; font-size: .85rem; font-weight: 700; }
+  .tile-blue { background: #dceef8; }
+  .tile-lavender { background: #ede5fa; }
+  .tile-peach { background: #fce4dd; }
+  .tile-sky { background: #e2efff; }
+
+  .lego { --paper: #fff; --ink: #1c1c1c; --muted: #484848; background: #fff; }
+  .lego .brand-wordmark { font-size: .95rem; }
+  .lego-stud { width: 1.35rem; height: 1.35rem; border-radius: .35rem; background: #e3000b; box-shadow: inset 0 3px 0 #ffffff60, 0 2px 3px #0004; }
+  .lego-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, .9fr); gap: 2rem; align-items: center; width: min(100% - 3rem, 74rem); min-height: 28rem; margin: 1rem auto 0; padding: clamp(1.5rem, 5vw, 4rem); border-radius: 1rem; background: #fff2c2; }
+  .lego-copy { display: grid; justify-items: start; gap: 1rem; }
+  .lego-label { color: #543c00; font-size: .8rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+  .lego-copy h1 { font-size: clamp(2.8rem, 6vw, 5.5rem); }
+  .lego-copy > p { max-width: 40ch; color: var(--muted); font-size: 1.1rem; }
+  .lego .brand-button { border-radius: .5rem; background: #d50000; box-shadow: inset 0 3px 0 #ffffff40, 0 3px 5px #0003; }
+  .lego .brand-button:hover { background: #b90000; }
+  .lego-build { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; align-content: center; transform: rotate(3deg); }
+  .brick { position: relative; display: block; grid-column: span 3; min-height: 4.5rem; border-radius: .55rem; box-shadow: inset 0 .4rem 0 #ffffff55, inset 0 -.3rem 0 #0002, 0 .35rem .5rem #0002; }
+  .brick::before { position: absolute; top: -.5rem; left: 8%; width: 84%; height: .95rem; content: ""; background: radial-gradient(ellipse at center, #ffffff50 0 35%, transparent 40%) 0 0 / 25% 100% repeat-x; }
+  .brick-red { grid-column: 2 / span 4; background: #d50000; }
+  .brick-blue { background: #006db7; }
+  .brick-yellow { grid-column: 2 / span 4; background: #ffcf00; }
+  .brick-green { grid-column: span 3; background: #00852b; }
+  .brick-orange { grid-column: span 3; background: #ff6d00; }
+  .brick-white { grid-column: 2 / span 4; background: #f5f5f5; }
+  .lego-steps { width: min(100% - 3rem, 74rem); margin: 2rem auto 0; }
+  .lego-steps h2 { margin-top: .35rem; font-size: clamp(1.5rem, 3vw, 2.4rem); }
+  .lego-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .lego-cards a { display: grid; justify-items: start; gap: .55rem; padding: 1.2rem; border-radius: .65rem; background: #f3f3f3; text-decoration: none; }
+  .lego-cards a:hover strong { text-decoration: underline; }
+  .lego-cards strong { font-size: 1.2rem; }
+  .lego-cards a > span:last-child { color: var(--muted); font-size: .92rem; }
+  .lego-piece { position: relative; display: block; width: 4.3rem; height: 2.5rem; border-radius: .4rem; box-shadow: inset 0 .3rem 0 #ffffff65, inset 0 -.25rem 0 #0002, 0 .2rem .35rem #0002; }
+  .lego-piece::before { position: absolute; top: -.4rem; left: 10%; width: 80%; height: .7rem; content: ""; background: radial-gradient(ellipse at center, #ffffff50 0 35%, transparent 40%) 0 0 / 50% 100% repeat-x; }
+  .piece-blue { background: #006db7; }
+  .piece-red { background: #d50000; }
+  .piece-yellow { background: #ffcf00; }
+
+  @media (max-width: 48rem) {
+    .apple .apple-hero, .microsoft-hero, .lego-hero { grid-template-columns: minmax(0, 1fr); }
+    .apple .apple-portrait { min-height: 15rem; }
+    .apple .apple-portrait img { max-height: 20rem; }
+    .spotify-orbit { right: 4%; opacity: .58; }
+    .microsoft-art { grid-row: 1; justify-self: end; }
+    .microsoft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lego-build { width: min(100%, 24rem); justify-self: center; }
+  }
+  @media (max-width: 34rem) {
+    .brand-nav { width: calc(100% - 2rem); padding-inline: 0; }
+    .brand-home .brand-nav nav { gap: .1rem .7rem; }
+    .apple .apple-hero, .microsoft-hero, .lego-hero { width: calc(100% - 2rem); padding: 1.3rem; }
+    .spotify-hero { min-height: 19rem; padding: 1.3rem; }
+    .spotify-orbit { right: -8%; opacity: .28; }
+    .spotify-shelf, .spotify-now { width: calc(100% - 2rem); }
+    .spotify-cards, .lego-cards { grid-template-columns: minmax(0, 1fr); }
+    .spotify-card { grid-template-columns: 6rem minmax(0, 1fr); align-items: center; }
+    .spotify-cover { grid-row: span 2; aspect-ratio: 1; }
+    .microsoft-grid { width: calc(100% - 2rem); gap: .5rem; }
+    .microsoft-tile { min-height: 12rem; padding: .75rem; }
+    .lego-steps { width: calc(100% - 2rem); }
+  }
+</style>

@@ -1,0 +1,36 @@
+.gh-home-panel { min-width: 0; border: 1px solid var(--gh-line); border-radius: var(--gh-radius); }
+.github-site .gh-pins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: .65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.gh-pin { display: flex; flex-direction: column; gap: .4rem; padding: .9rem; }
+.github-site .gh-pin h3 {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.gh-pin h3 svg { flex: 0 0 1rem; align-self: start; margin-top: .14rem; color: var(--gh-muted); }
+.gh-pin p { margin: 0; color: var(--gh-muted); font-size: .89rem; line-height: 1.45; overflow-wrap: anywhere; }
+.gh-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem .65rem;
+  margin-top: auto;
+  padding-top: .25rem;
+  color: var(--gh-muted);
+  font-size: .84rem;
+}
+.gh-pin-likes { display: inline-flex; align-items: center; gap: .25rem; margin-inline-start: auto; }
+
+@media (max-width: 33rem) {
+  .github-site .gh-pins { grid-template-columns: minmax(0, 1fr); }
+}

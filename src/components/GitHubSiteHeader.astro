@@ -1,0 +1,81 @@
+---
+import { SITE } from '../config/site';
+import { GITHUB_ACTIVITY, GITHUB_THEME_KEY, siteHref } from '../lib/github-preview';
+import GitHubHomeIcon from './GitHubHomeIcon.astro';
+import Mark from './Mark.astro';
+
+interface Props {
+  active?: string;
+  original: string;
+}
+
+const { active, original } = Astro.props;
+const hrefFor = (path: string) => siteHref(path, Astro.url.pathname);
+const links = [
+  ['/', 'Overview', 'overview', 'book'],
+  [GITHUB_ACTIVITY, 'Activity', 'activity', 'activity']
+] as const;
+const current = (path: string, key: string) =>
+  original === path ? 'page' : active === key ? 'location' : undefined;
+---
+
+<header class="gh-site-header">
+  <div class="gh-header-inner">
+    <a class="gh-wordmark" href={hrefFor('/')}><Mark class="gh-brand-mark" />{SITE.name}</a>
+    <div class="gh-header-actions">
+      <a class="gh-search-link" href={hrefFor('/search/')} aria-current={current('/search/', 'search')}>
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="7" cy="7" r="4.25" /><path d="m10 10 3.5 3.5" />
+        </svg>
+        Search
+      </a>
+      <button id="gh-appearance" type="button" aria-label="Appearance: System" hidden>
+        <GitHubHomeIcon name="monitor" />
+        <GitHubHomeIcon name="moon" />
+        <GitHubHomeIcon name="sun" />
+      </button>
+    </div>
+  </div>
+  <nav class="gh-site-tabs" aria-label="Profile sections">
+    {links.map(([href, label, key, icon]) => (
+      <a href={hrefFor(href)} aria-current={current(href, key)}>
+        <GitHubHomeIcon name={icon} />{label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<script is:inline define:vars={{ key: GITHUB_THEME_KEY }}>
+  const button = document.getElementById('gh-appearance');
+  const root = document.documentElement.dataset;
+  const modes = [
+    { value: 'system', label: 'System', icon: 'monitor' },
+    { value: 'dark', label: 'Dark', icon: 'moon' },
+    { value: 'light', label: 'Light', icon: 'sun' }
+  ];
+  let index = Math.max(0, modes.findIndex(({ value }) => value === root.githubTheme));
+  const nextIndex = () => (index + 1) % modes.length;
+  const syncButton = () => {
+    const current = modes[index];
+    button.querySelectorAll('.gh-home-icon').forEach((icon) => {
+      icon.style.display = icon.classList.contains(`gh-icon-${current.icon}`) ? '' : 'none';
+    });
+    button.setAttribute('aria-label', `Appearance: ${current.label}. Switch to ${modes[nextIndex()].label}.`);
+    button.title = `${current.label} appearance`;
+  };
+  syncButton();
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    index = nextIndex();
+    const { value } = modes[index];
+    if (value === 'system') delete root.githubTheme;
+    else root.githubTheme = value;
+    syncButton();
+    try {
+      if (value === 'system') localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch {
+      console.warn('Appearance preference could not be saved.');
+    }
+  });
+</script>

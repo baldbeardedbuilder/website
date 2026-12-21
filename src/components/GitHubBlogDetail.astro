@@ -1,0 +1,199 @@
+---
+import '../styles/github-issue.css';
+import { render, type CollectionEntry } from 'astro:content';
+import { SITE, topicBySlug } from '../config/site';
+import Base from '../layouts/Base.astro';
+import type { Item } from '../lib/content';
+import { GITHUB_ACTIVITY, isGitHubPreview, siteHref } from '../lib/github-preview';
+import GitHubHomeIcon from './GitHubHomeIcon.astro';
+import LikeButton from './islands/LikeButton';
+import RelatedContent from './RelatedContent.astro';
+import ShareMenu from './ShareMenu.astro';
+
+interface Props {
+  item: Item;
+  post: CollectionEntry<'blog'>;
+  socialImage?: string;
+}
+
+const { item, post, socialImage = post.data.image } = Astro.props;
+const { Content, headings } = await render(post);
+const sections = headings.filter(({ depth }) => depth === 2);
+const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(item.date);
+const tags = post.data.tags ?? [];
+const preview = isGitHubPreview(Astro.url.pathname);
+const activity = siteHref(GITHUB_ACTIVITY, Astro.url.pathname);
+const description = item.description || `Article about ${topicBySlug(item.topic)?.title ?? item.topic}.`;
+---
+
+<Base title={item.title} description={description} image={socialImage} canonical={post.data.canonicalUrl} noindex={item.draft}>
+  <main
+    id="main"
+    class="gh-issue"
+    data-pagefind-body={preview ? undefined : true}
+    data-pagefind-meta="kind:article"
+    data-pagefind-filter={`topic:${item.topic}`}
+  >
+    <article aria-labelledby="gh-issue-title">
+      <header class="gh-issue-heading" data-pagefind-filter="kind:article">
+        <h1 id="gh-issue-title">{item.title}</h1>
+        <span class:list={['gh-issue-status', { 'is-scheduled': item.draft }]}>
+          <GitHubHomeIcon name="issue-open" /> {item.draft ? 'Scheduled' : 'Published'}
+        </span>
+        <a class="gh-issue-back" href={activity}><GitHubHomeIcon name="arrow-left" /> Back to activity</a>
+      </header>
+
+      <div class="gh-issue-layout">
+        <aside class="gh-issue-sidebar" aria-label="Article details">
+          {tags.length > 0 && (
+            <section class="gh-issue-meta">
+              <h2>Labels</h2>
+              <ul class="gh-issue-labels" role="list">
+                {tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+            </section>
+          )}
+          <section class="gh-issue-meta">
+            <h2>Reading time</h2>
+            <p>{item.length}</p>
+          </section>
+          <div class="gh-issue-actions">
+            <ShareMenu path={item.href} title={item.title} kind="content" targetKey={item.key} />
+            <LikeButton
+              client:visible
+              kind="content"
+              targetKey={item.key}
+              initial={item.engagementLikes ?? 0}
+              label="this article"
+            />
+          </div>
+          {sections.length > 0 && (
+            <nav class="gh-issue-outline" aria-label="On this page">
+              <details>
+                <summary>On this page</summary>
+                <ul role="list">
+                  {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+                </ul>
+              </details>
+            </nav>
+          )}
+        </aside>
+
+        <div class="gh-issue-thread">
+          <div class="gh-issue-post">
+            <div class="gh-issue-byline">
+              <img src={SITE.authorAvatar} alt="" width="24" height="24" />
+              <span><strong>{SITE.author}</strong> {item.draft ? 'scheduled for' : 'published on'} <time datetime={item.date.toISOString().slice(0, 10)}>{date}</time></span>
+              <span class="gh-issue-author">Author</span>
+            </div>
+            <div class="prose gh-issue-prose">
+              {item.description && <p class="gh-issue-description">{item.description}</p>}
+              <Content />
+            </div>
+          </div>
+
+          <div class="gh-issue-end">
+            <span class="gh-issue-event"><GitHubHomeIcon name="activity" /></span>
+            <a href={activity}>Back to activity</a>
+          </div>
+        </div>
+      </div>
+    </article>
+    <RelatedContent {item} />
+  </main>
+</Base>
+
+<style>
+  .gh-issue-status.is-scheduled { background: var(--gh-surface); color: var(--gh-muted); }
+  .gh-issue-labels { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0; padding: 0; }
+  .gh-issue-labels li {
+    padding: .05rem .5rem;
+    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: 2rem;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    color: light-dark(#0550ae, #a8c7ff);
+    font-size: .75rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .gh-issue-actions {
+    position: relative;
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding-block: .75rem;
+    border-top: 1px solid var(--gh-line);
+  }
+  .gh-issue-actions :global(:is(.share-btn, .like)) {
+    min-height: 2.75rem;
+    margin: 0;
+    font: 600 .875rem var(--body);
+  }
+  .gh-issue-actions :global(.like[aria-pressed="true"]) {
+    border-color: var(--sev-error);
+    color: var(--sev-error);
+  }
+  .gh-issue-actions :global(.share) { position: static; }
+  .gh-issue-actions :global(.share-menu) {
+    top: calc(100% - .25rem);
+    width: min(13rem, 100%);
+    min-width: 0;
+  }
+  .gh-issue-prose :global(blockquote) {
+    margin: 1.35rem 0;
+    padding: 0 1em;
+    border: 0;
+    border-inline-start: .25em solid var(--gh-line);
+    color: var(--gh-muted);
+    font: inherit;
+    font-variation-settings: normal;
+  }
+  .gh-issue-prose :global(.expressive-code) {
+    --ec-codeBg: var(--bg-inset);
+    --ec-codeFg: var(--fg);
+    --ec-codeFontFml: var(--mono);
+    --ec-brdCol: var(--gh-line);
+    --ec-brdRad: var(--gh-radius);
+    --ec-focusBrd: var(--gh-link);
+    --ec-frm-edBg: var(--bg-inset);
+    --ec-frm-trmBg: var(--bg-inset);
+    --ec-frm-trmTtbBg: var(--gh-chrome);
+    --ec-frm-trmTtbFg: var(--gh-muted);
+    --ec-frm-trmTtbBrdBtmCol: var(--gh-line);
+    --ec-frm-trmTtbDotsFg: var(--gh-muted);
+    --ec-frm-frameBoxShdCssVal: none;
+    --ec-frm-inlBtnBg: var(--bg);
+    --ec-frm-inlBtnFg: var(--gh-muted);
+    --ec-frm-inlBtnBrd: var(--gh-line);
+    --ec-frm-tooltipSuccessBg: var(--bg);
+    --ec-frm-tooltipSuccessFg: var(--gh-ink);
+  }
+
+  .gh-issue-end {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-inline-start: .5rem;
+    padding-top: 1rem;
+    background: linear-gradient(var(--gh-line), var(--gh-line)) .95rem 0 / 2px 2rem no-repeat;
+    font-size: .875rem;
+  }
+  .gh-issue-event {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+    background: var(--gh-surface);
+    color: var(--gh-muted);
+  }
+  .gh-issue-end a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+</style>

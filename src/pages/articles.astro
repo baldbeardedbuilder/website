@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Drip from '../components/Drip.astro';
 import FeedItem from '../components/FeedItem.astro';
 import PageHero from '../components/PageHero.astro';
 import { allItems } from '../lib/content';
+import { siteHref } from '../lib/github-preview';
 
 const articles = (await allItems()).filter((item) => item.kind === 'article');
 const featured = articles[0];
@@ -31,7 +31,7 @@ const featured = articles[0];
         <p>Newest first. Pick the problem in front of you, or wander around until something useful falls out.</p>
       </header>
       {featured && (
-        <a class="archive-feature" href={featured.href}>
+        <a class="archive-feature" href={siteHref(featured.href, Astro.url.pathname)}>
           <div class="feature-visual"><div class="feature-code">{featured.topic}<br />ARTICLE</div></div>
           <div class="feature-copy">
             <span>Newest / {featured.topic} / {featured.length}</span>
@@ -45,6 +45,5 @@ const featured = articles[0];
         {articles.slice(1).map((item) => <FeedItem item={item} />)}
       </div>
     </section>
-    <Drip uid="articles" />
   </main>
 </Base>

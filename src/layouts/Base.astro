@@ -2,10 +2,12 @@
 import '../styles/fonts.generated.css';
 import '../styles/app.css';
 import '../styles/type-stage.css';
+import '../styles/github-site.css';
 
-import Masthead from '../components/Masthead.astro';
-import SiteFooter from '../components/SiteFooter.astro';
+import GitHubSiteFooter from '../components/GitHubSiteFooter.astro';
+import GitHubSiteHeader from '../components/GitHubSiteHeader.astro';
 import { SITE, SOCIAL_IMAGES } from '../config/site';
+import { GITHUB_PREVIEW, GITHUB_THEME_KEY, isGitHubPreview } from '../lib/github-preview';
 
 interface Props {
   title: string;
@@ -26,7 +28,11 @@ const {
 } = Astro.props;
 
 const pageTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
-const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+const preview = isGitHubPreview(Astro.url.pathname);
+const original = preview
+  ? Astro.url.pathname.slice(GITHUB_PREVIEW.length) || '/'
+  : Astro.url.pathname;
+const canonicalUrl = canonical ?? new URL(original, Astro.site).href;
 const socialImage = new URL(image, Astro.site).href;
 ---
 
@@ -38,30 +44,19 @@ const socialImage = new URL(image, Astro.site).href;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {(noindex || preview) && <meta name="robots" content="noindex, nofollow" />}
 
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline define:vars={{ key: GITHUB_THEME_KEY }}>
+      try {
+        const theme = localStorage.getItem(key);
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.githubTheme = theme;
+      } catch {
+        // The system theme still works when storage is disabled.
+      }
+    </script>
 
     <link rel="icon" href="/images/icons/bbb.svg" type="image/svg+xml" />
-    {/*
-      The two faces that paint above the fold on every page. Everything else, including
-      the latin-ext subsets and the mono face, is left to the normal cascade so the
-      browser only fetches what a given page actually needs.
-    */}
-    <link
-      rel="preload"
-      href="/fonts/chivo-latin-wght-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/archivo-black-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
@@ -78,10 +73,13 @@ const socialImage = new URL(image, Astro.site).href;
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
     <slot name="head" />
   </head>
-  <body>
+  <body
+    class="github-site"
+    data-pagefind-ignore={preview ? 'all' : undefined}
+  >
     <a class="skip" href="#main">Skip to content</a>
-    <Masthead active={active} />
+    <GitHubSiteHeader active={active} original={original} />
     <slot />
-    <SiteFooter />
+    <GitHubSiteFooter />
   </body>
 </html>

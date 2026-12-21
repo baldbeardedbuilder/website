@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import FeedItem from '../../components/FeedItem.astro';
 import { TOPICS, topicBySlug } from '../../config/site';
 import { itemKindLabel, itemsInTopic } from '../../lib/content';
+import { siteHref } from '../../lib/github-preview';
 
 export async function getStaticPaths() {
   return TOPICS.flatMap((topic) => [
@@ -12,8 +13,13 @@ export async function getStaticPaths() {
   ]);
 }
 
-const slug = String(Astro.params.topic ?? '');
-const filter = String(Astro.params.filter ?? '');
+interface Props {
+  topic?: string;
+  filter?: string;
+}
+
+const slug = Astro.props.topic ?? Astro.params.topic ?? '';
+const filter = Astro.props.filter ?? Astro.params.filter ?? '';
 const topic = topicBySlug(slug)!;
 const all = await itemsInTopic(slug);
 const items = all.filter((item) => {
@@ -43,9 +49,9 @@ const description = filter
         <div class="page-intro">
           <p>{topic.blurb}</p>
           <nav class="filter-nav" aria-label={`${topic.title} content filters`}>
-            <a href={`/${slug}/`} aria-current={filter === '' ? 'page' : undefined}>Everything</a>
-            <a href={`/${slug}/articles/`} aria-current={filter === 'articles' ? 'page' : undefined}>Articles</a>
-            <a href={`/${slug}/videos/`} aria-current={filter === 'videos' ? 'page' : undefined}>Videos</a>
+            <a href={siteHref(`/${slug}/`, Astro.url.pathname)} aria-current={filter === '' ? 'page' : undefined}>Everything</a>
+            <a href={siteHref(`/${slug}/articles/`, Astro.url.pathname)} aria-current={filter === 'articles' ? 'page' : undefined}>Articles</a>
+            <a href={siteHref(`/${slug}/videos/`, Astro.url.pathname)} aria-current={filter === 'videos' ? 'page' : undefined}>Videos</a>
           </nav>
         </div>
       </div>
@@ -58,7 +64,7 @@ const description = filter
       {items.length === 0
         ? <div class="empty-state"><h2>Nothing here yet.</h2><p>I have not published anything in this slice of the topic.</p></div>
         : <div class="archive-list">{items.map((item) => <FeedItem item={item} />)}</div>}
-      <a class="section-link" href="/topics/">Browse every topic <span>&rarr;</span></a>
+      <a class="section-link" href={siteHref('/topics/', Astro.url.pathname)}>Browse every topic <span>&rarr;</span></a>
     </section>
   </main>
 </Base>

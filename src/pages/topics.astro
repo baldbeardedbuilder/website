@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { VISIBLE_TOPICS } from '../config/site';
 import { itemsInTopic } from '../lib/content';
+import { siteHref } from '../lib/github-preview';
 
 const topics = await Promise.all(
   VISIBLE_TOPICS.map(async (topic) => ({ topic, items: await itemsInTopic(topic.slug) }))
@@ -22,7 +23,7 @@ const topics = await Promise.all(
     <section class="topics-directory-wrap">
       <div class="topic-directory">
         {topics.map(({ topic, items }) => (
-          <a href={`/${topic.slug}/`}>
+          <a href={siteHref(`/${topic.slug}/`, Astro.url.pathname)}>
             <span class="topic-meta">{items.length} {items.length === 1 ? 'piece' : 'pieces'}</span>
             <strong>{topic.title}</strong>
             <p>{topic.blurb}</p>

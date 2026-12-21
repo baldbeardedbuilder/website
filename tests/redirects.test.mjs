@@ -42,7 +42,6 @@ const pages = new Set([
   '/privacy/',
   '/search/',
   '/terms/',
-  '/uses/',
   '/videos/',
   /*
     Articles only.
@@ -117,13 +116,19 @@ test('wildcards sit last so they can never shadow a specific rule', () => {
   assert.equal(wildcards.length, 2, 'only /brain-dump/* and /posts/* should be wildcards');
 });
 
-test('every article has a redirect from its old blog URL', () => {
-  const sources = new Set(explicit.map((r) => r.from));
-  const missing = Object.keys(taxonomy.entries)
-    .filter((k) => k.startsWith('blog:'))
-    .map((k) => `/blog/${k.slice(5)}/`)
-    .filter((u) => !sources.has(u));
-  assert.deepEqual(missing, [], `articles with no redirect:\n  ${missing.join('\n  ')}`);
+test('articles stay at /blog/ and old topic URLs redirect there directly', () => {
+  const rules = new Map(explicit.map((r) => [r.from, r.to]));
+  for (const [key, entry] of Object.entries(taxonomy.entries)) {
+    if (!key.startsWith('blog:')) continue;
+    const url = `/blog/${key.slice(5)}/`;
+    assert.equal(entry.url, url);
+    assert.ok(!rules.has(url) && !rules.has(url.slice(0, -1)), url);
+    if (!entry.legacyTopicUrl) continue;
+    assert.equal(rules.get(entry.legacyTopicUrl), url);
+    assert.equal(rules.get(entry.legacyTopicUrl.slice(0, -1)), url);
+  }
+  assert.equal(rules.get('/csharp/field-unlocked-in-c-14-property-logic-without-the-boilerplate/'),
+    '/blog/field-unlocked-in-c-14-property-logic-without-the-boilerplate/');
 });
 
 test('renamed copilot topic URLs resolve without chains', () => {
@@ -135,9 +140,11 @@ test('renamed copilot topic URLs resolve without chains', () => {
 
   for (const [key, entry] of Object.entries(taxonomy.entries)) {
     if (entry.primaryTopic !== 'copilot-ai') continue;
+    const slug = key.startsWith('blog:') ? entry.legacyTopicUrl?.match(/^\/copilot-ai\/([^/]+)\/$/)?.[1] : entry.slug;
+    if (!slug) continue;
     const expected = key.startsWith('blog:') ? entry.url : topicUrl;
-    assert.equal(rules.get(`/copilot/${entry.slug}/`), expected);
-    assert.equal(rules.get(`/copilot/${entry.slug}`), expected);
+    assert.equal(rules.get(`/copilot/${slug}/`), expected);
+    assert.equal(rules.get(`/copilot/${slug}`), expected);
   }
 });
 
@@ -150,9 +157,9 @@ test('the legacy posts aliases measured on production are all still covered', ()
     '/posts/using-automapper-with-dotnetcore-3',
     '/posts/adding-hateoas-to-an-aspnetcore-rest-api'
   ];
-  const sources = new Set(explicit.map((r) => r.from));
-  const missing = live.filter((u) => !sources.has(u));
-  assert.deepEqual(missing, [], `live redirects that would break: ${missing.join(', ')}`);
+  const rules = new Map(explicit.map((r) => [r.from, r.to]));
+  for (const url of live) assert.match(rules.get(url) ?? '', /^\/blog\/[^/]+\/$/, url);
+  assert.equal(rules.get('/posts/adding-hateoas-to-an-asp-net-core-api/'), '/blog/adding-hateoas-to-an-asp-net-core-api/');
 });
 
 test('no taxonomy URL collides with a reserved top level path', () => {
@@ -161,7 +168,9 @@ test('no taxonomy URL collides with a reserved top level path', () => {
     'kitchen-sink', 'privacy', 'rss.xml', 'search', 'settings',
     'sitemap-index.xml', 'submit', 'terms', 'uses', 'videos'
   ]);
-  const clashes = Object.values(taxonomy.entries)
+  const clashes = Object.entries(taxonomy.entries)
+    .filter(([key]) => !key.startsWith('blog:'))
+    .map(([, e]) => e)
     .map((e) => e.url.split('/')[1])
     .filter((seg) => reserved.has(seg));
   assert.deepEqual([...new Set(clashes)], [], 'a topic shadows a reserved path');

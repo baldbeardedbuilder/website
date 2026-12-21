@@ -142,6 +142,7 @@ export const RESERVED_SLUGS = [
   'blog',
   'builders',
   'conduct',
+  'designs',
   'images',
   'kitchen-sink',
   'privacy',
@@ -168,13 +169,14 @@ export type StatusTone = (typeof STATUS_TONES)[number]['id'];
 export const SITE = {
   name: 'Bald Bearded Builder',
   author: 'Michael Jolley',
+  authorAvatar: '/images/michael-jolley-avatar.webp',
   tagline:
     'Bringing smiles to the syntax, because laughter is the best error handler.',
   url: 'https://baldbeardedbuilder.com',
   /** Shown on the code of conduct. Bump it whenever the rules actually change. */
   conductUpdated: '2026-08-31',
   /** Shown on the privacy page. */
-  privacyUpdated: '2026-08-31',
+  privacyUpdated: '2026-12-19',
   /** Shown on the terms page. */
   termsUpdated: '2026-08-31',
   /*

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Deepgram_Symbol" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="108 114 272 272">
+  <!-- Generator: Adobe Illustrator 30.8.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 1)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: none;
+      }
+
+      .st1 {
+        fill: #1d1d1d;
+      }
+
+      .st2 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="st0" y="0" width="500" height="500"/>
+    </clipPath>
+  </defs>
+  <g class="st2">
+    <path class="st1" d="M114.06,350.89c40.46-8.43,48.55-24.61,48.55-69.12v-64.06c0-44.5-8.09-60.69-48.55-69.12l7.42-23.6c31.02,6.74,45.52,6.74,60.01,6.74,11.8,0,23.6-1.35,35.06-2.7s22.93-2.7,35.06-2.7c69.79,0,122.72,51.92,122.72,123.4s-52.93,123.4-122.72,123.4c-12.14,0-23.6-1.35-35.06-2.7-11.46-1.35-23.26-2.7-35.06-2.7-14.5,0-29,0-60.01,6.74l-7.42-23.6v.02ZM251.62,346.51c46.87,0,74.17-36.08,74.17-96.76s-27.31-96.76-74.17-96.76c-28.99,0-47.2,15.85-47.2,64.73v64.06c0,48.89,18.21,64.73,47.2,64.73h0Z"/>
+  </g>
+</svg>

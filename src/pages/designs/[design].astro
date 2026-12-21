@@ -1,0 +1,242 @@
+---
+import '../../styles/homepage-previews.css';
+import BrandHomepage from '../../components/BrandHomepage.astro';
+import HistoricalHomepage from '../../components/HistoricalHomepage.astro';
+import { brands, designs, throwbacks } from '../../config/homepage-designs';
+import { SITE, VISIBLE_TOPICS, topicBySlug } from '../../config/site';
+import { allItems, isVideoKind, itemKindLabel } from '../../lib/content';
+
+export function getStaticPaths() {
+  return [...designs, ...throwbacks, ...brands.filter(({ slug }) => slug !== 'github')].map((design) => ({
+    params: { design: design.slug },
+    props: design
+  }));
+}
+
+const { slug, name, description } = Astro.props;
+const historical = throwbacks.find((design) => design.slug === slug);
+const brand = brands.find((design) => design.slug === slug);
+const activeSet = brand ? brands : historical ? throwbacks : designs;
+const setLinks = brand
+  ? [{ label: 'Early web', slug: throwbacks[0].slug }, { label: 'Earlier styles', slug: designs[0].slug }]
+  : historical
+    ? [{ label: 'Brand studies', slug: brands[0].slug }, { label: 'Current styles', slug: designs[0].slug }]
+    : [{ label: 'Other brands', slug: brands[0].slug }, { label: 'Early web', slug: throwbacks[0].slug }];
+const items = await allItems();
+const latest = items.slice(0, 3);
+const feature = items[0];
+const article = items.find((item) => item.kind === 'article');
+const video = items.find((item) => isVideoKind(item.kind));
+const topics = VISIBLE_TOPICS.slice(0, 4);
+const topicTitle = (topic: string) => topicBySlug(topic)?.title ?? topic;
+const opensYouTube = (item: (typeof items)[number]) => isVideoKind(item.kind) && item.offsite;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <title>{name}{historical || brand ? '-inspired' : ''} | {SITE.name} homepage preview</title>
+  </head>
+  <body class={slug} data-pagefind-ignore="all">
+    <a class="skip-preview" href="#main">Skip to content</a>
+    <nav class="preview-switcher" aria-label="Homepage previews">
+      <a class="original" href="/">Original site</a>
+      <ul>
+        {activeSet.map((design) => (
+          <li><a href={`/designs/${design.slug}/`} aria-current={design.slug === slug ? 'page' : undefined}>{design.name}</a></li>
+        ))}
+        {setLinks.map(({ label, slug: target }) => (
+          <li><a class="original" href={`/designs/${target}/`}>{label} <span aria-hidden="true">↗</span></a></li>
+        ))}
+      </ul>
+    </nav>
+
+    {brand ? (
+      <BrandHomepage design={brand} items={items} />
+    ) : historical ? (
+      <HistoricalHomepage design={historical} items={items} />
+    ) : (
+    <>
+    <header class="concept-nav frame">
+      <a class="concept-name" href={`/designs/${slug}/`}>
+        <span class="concept-mark" aria-hidden="true">B</span>
+        <span>{SITE.name}</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="/articles/">Read</a></li>
+          <li><a href="/videos/">Watch</a></li>
+          <li><a href="/topics/">Explore</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      {slug === 'neubrutalism' && (
+        <>
+          <section class="frame neo-hero" aria-labelledby="neo-title">
+            <div class="neo-copy">
+              <span class="neo-sticker">Good code. Good company.</span>
+              <h1 id="neo-title">I build things.<br /><span>You can too.</span></h1>
+              <p>I’m Michael Jolley. I build with .NET, Windows, and dev tools, and share the mistakes right alongside the wins.</p>
+              <a class="neo-button" href="/videos/">Come build with me <span aria-hidden="true">↗</span></a>
+              <span class="neo-caption">No secret sauce required.</span>
+            </div>
+            <div class="neo-art">
+              <img src="/images/type-stage/laugh-800.webp" alt="Michael Jolley laughing" width="800" height="777" fetchpriority="high" />
+              <span class="neo-burst" aria-hidden="true">BUILD<br />IT!</span>
+              <span class="neo-tag">Michael Jolley<br />Builder, learner, human</span>
+            </div>
+          </section>
+          <section class="frame neo-tiles" aria-label="Choose what you need">
+            <a href="/videos/"><span>01 / WATCH</span><strong>See how it’s built.</strong><span aria-hidden="true">↗</span></a>
+            <a href="/articles/"><span>02 / READ</span><strong>Find the why.</strong><span aria-hidden="true">↗</span></a>
+            <a href="/topics/"><span>03 / EXPLORE</span><strong>Pick your next step.</strong><span aria-hidden="true">↗</span></a>
+          </section>
+        </>
+      )}
+
+      {slug === 'bauhaus' && (
+        <>
+          <section class="frame bauhaus-hero" aria-labelledby="bauhaus-title">
+            <div class="bauhaus-copy">
+              <p class="bauhaus-kicker">Michael Jolley / Builder & teacher</p>
+              <h1 id="bauhaus-title"><span>Build.</span><span>Learn.</span><span>Repeat.</span></h1>
+              <p class="bauhaus-deck">Good code starts with good questions. Let’s find a few answers together.</p>
+              <a class="bauhaus-button" href="/topics/">Explore the work <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="bauhaus-poster" aria-hidden="true">
+              <span class="bauhaus-disc"></span>
+              <span class="bauhaus-square"></span>
+              <span class="bauhaus-beam"></span>
+              <span class="bauhaus-number">01</span>
+              <span class="bauhaus-small">LEARN<br />BY<br />BUILDING</span>
+            </div>
+            <span class="bauhaus-footnote">.NET&nbsp; / &nbsp;WINDOWS&nbsp; / &nbsp;DEV TOOLS</span>
+          </section>
+          {feature && (
+            <section class="frame bauhaus-feature" aria-labelledby="bauhaus-feature-title">
+              <span class="bauhaus-feature-index">CURRENTLY<br />ON THE BENCH</span>
+              <span class="bauhaus-rule" aria-hidden="true"></span>
+              <div><p>{itemKindLabel(feature.kind)} / {topicTitle(feature.topic)}</p><h2 id="bauhaus-feature-title"><a href={feature.href} target={opensYouTube(feature) ? '_blank' : undefined} rel={opensYouTube(feature) ? 'noopener noreferrer' : undefined}>{feature.title}</a></h2></div>
+              <a class="bauhaus-arrow" href={feature.href} target={opensYouTube(feature) ? '_blank' : undefined} rel={opensYouTube(feature) ? 'noopener noreferrer' : undefined} aria-label={`Open ${feature.title}`}>↗</a>
+            </section>
+          )}
+        </>
+      )}
+
+      {slug === 'pixel-art' && (
+        <>
+          <section class="frame pixel-hero" aria-labelledby="pixel-title">
+            <div class="pixel-copy">
+              <p class="pixel-label"><span aria-hidden="true">◆</span> PLAYER ONE / MICHAEL JOLLEY</p>
+              <h1 id="pixel-title">New quest:<br /><span>build something.</span></h1>
+              <p>I’m your guide. Grab a tool, pick a path, and learn .NET by seeing it come together.</p>
+              <a class="pixel-button" href="/topics/"><span aria-hidden="true">▶</span> Choose your quest</a>
+            </div>
+            <figure class="pixel-scene">
+              <svg viewBox="0 0 272 272" role="img" aria-labelledby="pixel-figure-title" shape-rendering="crispEdges">
+                <title id="pixel-figure-title">A pixel art builder ready for the next quest</title>
+                <rect width="272" height="272" fill="#192649" />
+                <path d="M16 40h8v8h-8zm224 16h8v8h-8zM40 24h8v8h-8zm168 24h8v8h-8zm-184 96h8v8h-8zm192 40h8v8h-8zm-40-144h8v8h-8z" fill="#f3dc73" />
+                <path d="M24 224h224v32H24z" fill="#386c50" />
+                <path d="M32 216h16v8H32zm32 8h16v8H64zm48-8h24v8h-24zm48 8h16v8h-16zm40-8h16v8h-16z" fill="#70ae62" />
+                <path d="M88 72h96v16h-96zm-16 16h128v16H72zm-8 16h144v32H64z" fill="#25304c" />
+                <path d="M88 104h96v48H88z" fill="#dfa16e" />
+                <path d="M72 120h16v48H72zm112 0h16v48h-16z" fill="#342343" />
+                <path d="M104 120h16v16h-16zm48 0h16v16h-16z" fill="#192649" />
+                <path d="M88 152h96v16h-96zm8 16h80v16H96zm-16 16h112v16H80z" fill="#342343" />
+                <path d="M48 192h48v24H48zm128 0h48v24h-48z" fill="#477ed0" />
+                <path d="M64 200h32v8H64zm112 0h32v8h-32z" fill="#64a3ee" />
+                <path d="M96 208h80v8H96z" fill="#d6554b" />
+                <path d="M96 216h80v8H96z" fill="#2c3c62" />
+                <path d="M112 224h48v8h-48z" fill="#f3dc73" />
+                <path d="M0 248h272v8H0z" fill="#b48448" />
+              </svg>
+              <figcaption class="pixel-caption"><span>READY TO BUILD</span><span>LVL .NET</span></figcaption>
+            </figure>
+          </section>
+          <section class="frame pixel-paths" aria-labelledby="pixel-paths-title">
+            <header><span class="pixel-label">SELECT A STARTING POINT</span><h2 id="pixel-paths-title">Where to, builder?</h2></header>
+            <ul>{topics.map((topic, index) => <li><a href={`/${topic.slug}/`}><span>0{index + 1}</span><strong>{topic.title}</strong><span aria-hidden="true">▶</span></a></li>)}</ul>
+          </section>
+        </>
+      )}
+
+      {slug === 'memphis' && (
+        <>
+          <section class="frame memphis-hero" aria-labelledby="memphis-title">
+            <span class="memphis-star memphis-star-one" aria-hidden="true">✳</span>
+            <span class="memphis-circle" aria-hidden="true"></span>
+            <span class="memphis-squiggle" aria-hidden="true">〰</span>
+            <div class="memphis-copy">
+              <p class="memphis-label">The internet’s friendliest build session</p>
+              <h1 id="memphis-title">Wait.<br /><span>What if</span><br />we just<br /><b>built it?</b></h1>
+              <p>Hi, I’m Michael. I make .NET things, explain the weird parts, and bring you along for the ride.</p>
+              <a class="memphis-button" href="/videos/">Let’s give it a go <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="memphis-figure">
+              <span class="memphis-sticker">MAKE<br />A MESS</span>
+              <img src="/images/type-stage/point-800.webp" alt="Michael Jolley pointing you toward the next project" width="800" height="570" fetchpriority="high" />
+              <span class="memphis-dots" aria-hidden="true"></span>
+            </div>
+          </section>
+          {latest.length > 0 && (
+            <section class="frame memphis-fresh" aria-labelledby="memphis-fresh-title">
+              <header><h2 id="memphis-fresh-title">Fresh from the brain.</h2><a href="/all/">More things I made <span aria-hidden="true">↗</span></a></header>
+              <ul>
+                {latest.map((item, index) => (
+                  <li><a href={item.href} target={opensYouTube(item) ? '_blank' : undefined} rel={opensYouTube(item) ? 'noopener noreferrer' : undefined}><span>{index === 0 ? 'New!' : topicTitle(item.topic)}</span><strong>{item.title}</strong><span aria-hidden="true">↗</span></a></li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
+      )}
+
+      {slug === 'anti-polish' && (
+        <>
+          <section class="frame raw-hero" aria-labelledby="raw-title">
+            <div class="raw-note">
+              <span class="raw-margin">not an expert.<br />just been here before.</span>
+              <p class="raw-greeting">Hey, I’m Michael.</p>
+              <h1 id="raw-title">I make things.<br />I break things.<br /><span>I show you both.</span></h1>
+              <p class="raw-deck">.NET, Windows, and all the stuff I’m still figuring out. Come learn with me.</p>
+              <a class="raw-button" href="/all/">See what’s on the bench <span aria-hidden="true">↗</span></a>
+              <span class="raw-arrow" aria-hidden="true">↗</span>
+            </div>
+            <figure class="raw-photo">
+              <img src="/images/type-stage/think-800.webp" alt="Michael Jolley thinking through a problem" width="800" height="570" fetchpriority="high" />
+              <span>thinking…</span>
+              <figcaption>There’s usually a reason the first try didn’t work.</figcaption>
+            </figure>
+            <span class="raw-tape raw-tape-one" aria-hidden="true"></span>
+            <span class="raw-tape raw-tape-two" aria-hidden="true"></span>
+          </section>
+          <section class="frame raw-latest" aria-labelledby="raw-latest-title">
+            <header><p class="raw-hand">Latest scribbles</p><a href="/all/">The whole pile <span aria-hidden="true">↗</span></a></header>
+            <h2 id="raw-latest-title">Things I just made.</h2>
+            <ol>
+              {latest.map((item, index) => (
+                <li><a href={item.href} target={opensYouTube(item) ? '_blank' : undefined} rel={opensYouTube(item) ? 'noopener noreferrer' : undefined}><span>0{index + 1} / {itemKindLabel(item.kind)} / {topicTitle(item.topic)}</span><strong>{item.title}</strong><span aria-hidden="true">↗</span></a></li>
+              ))}
+            </ol>
+            {article && <p class="raw-postscript">P.S. <a href={article.href}>Here’s a thing I wrote.</a></p>}
+            {video && <p class="raw-postscript">Or <a href={video.href}>watch me build this.</a></p>}
+          </section>
+        </>
+      )}
+    </main>
+
+    <footer class="concept-footer frame">
+      <span>{SITE.name} / Michael Jolley</span>
+      <a href="/about/">A little more about me <span aria-hidden="true">↗</span></a>
+    </footer>
+    </>
+    )}
+  </body>
+</html>

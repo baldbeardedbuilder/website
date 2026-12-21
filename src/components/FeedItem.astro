@@ -11,6 +11,7 @@
   somebody to find out by arriving there.
 */
 import { isVideoKind, itemKindLabel, type Item } from '../lib/content';
+import { siteHref } from '../lib/github-preview';
 
 interface Props {
   item: Item;
@@ -42,7 +43,7 @@ if (item.offsite) {
 
 <a
   class={`fitem archive-row${isVideoKind(item.kind) ? ' video-row' : ''}`}
-  href={item.href}
+  href={siteHref(item.href, Astro.url.pathname)}
   target={opensYouTube ? '_blank' : undefined}
   rel={opensYouTube ? 'noopener noreferrer' : undefined}
 >

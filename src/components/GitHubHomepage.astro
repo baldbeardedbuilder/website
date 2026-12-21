@@ -1,0 +1,85 @@
+---
+import '../styles/github-homepages.css';
+import Base from '../layouts/Base.astro';
+import { EXTERNAL, SITE, SOCIAL_IMAGES } from '../config/site';
+import { publishingActivity } from '../lib/publishing-activity';
+import { starterItems } from '../lib/starters';
+import GitHubHomeIcon from './GitHubHomeIcon.astro';
+import GitHubPublishingActivity from './GitHubPublishingActivity.astro';
+import GitHubWorkCard from './GitHubWorkCard.astro';
+
+const [activity, starters] = await Promise.all([publishingActivity(), starterItems()]);
+const employers: { name: string; href: string; logo: string }[] = [
+  { name: 'Moultrie', href: 'https://www.moultrie.com/', logo: '/images/employers/moultrie.svg' },
+  { name: 'Microsoft', href: 'https://www.microsoft.com/', logo: '/images/employers/microsoft.svg' },
+  { name: 'Deepgram', href: 'https://deepgram.com/', logo: '/images/employers/deepgram.svg' },
+  { name: 'Vonage', href: 'https://www.vonage.com/', logo: '/images/employers/vonage.svg' }
+];
+---
+
+<Base title={SITE.name} image={SOCIAL_IMAGES.home}>
+  <main id="main" class="gh-homepage gh-home-profile">
+    <div class="gh-home-split gh-profile-layout">
+      <aside class="gh-person" aria-labelledby="gh-person-title">
+        <div class="gh-person-identity">
+          <img class="gh-portrait" src={SITE.authorAvatar} width="460" height="460" alt="" fetchpriority="high" />
+          <div>
+            <h1 id="gh-person-title">{SITE.author}</h1>
+            <a class="gh-handle" href={EXTERNAL.github}>michaeljolley</a>
+          </div>
+        </div>
+        <p>{SITE.tagline}</p>
+        <a class="gh-home-button" href={EXTERNAL.youtube}>Watch me build</a>
+        <ul class="gh-person-links">
+          <li>
+            <a href={EXTERNAL.youtube} aria-label="@baldbeardedbuilder on YouTube">
+              <span class="gh-home-icon gh-icon-youtube" aria-hidden="true"></span>@baldbeardedbuilder
+            </a>
+          </li>
+          <li>
+            <a href={EXTERNAL.twitch} aria-label="@baldbeardedbuilder on Twitch">
+              <span class="gh-home-icon gh-icon-twitch" aria-hidden="true"></span>@baldbeardedbuilder
+            </a>
+          </li>
+          <li><a href={EXTERNAL.drip} target="_blank" rel="noopener noreferrer" title="Opens in a new tab"><GitHubHomeIcon name="mail" />The .NET Drip</a></li>
+        </ul>
+
+        <section class="gh-employers" aria-labelledby="gh-employers-title">
+          <h2 id="gh-employers-title">Organizations</h2>
+          <ul class="gh-employer-list" role="list">
+            {employers.map(({ name, href, logo }) => (
+              <li>
+                <a href={href} aria-label={name} title={`${name} (opens in a new tab)`} target="_blank" rel="noopener noreferrer">
+                  <span class="gh-employer-logo" style={`--employer-logo: url("${logo}")`} aria-hidden="true"></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </aside>
+
+      <div class="gh-home-stack">
+        <section class="gh-home-panel gh-readme" aria-labelledby="gh-profile-readme">
+          <div class="gh-readme-body">
+            <p class="gh-readme-path"><a href={EXTERNAL.github}>michaeljolley</a> / README.md</p>
+            <h2 id="gh-profile-readme">Hey, I’m Michael.</h2>
+            <p class="gh-readme-alias">You might know me as the Bald Bearded Builder.</p>
+            <p>I've been building software with C# and .NET for more than 20 years. I learn better out loud, so I write about what I'm building and bring folks along on YouTube and Twitch. If the demo breaks halfway through, we get to find out why.</p>
+            <p>Pull up a chair. We'll write some real code and talk through when a pattern earns its keep. If you've only got a few minutes, I share short .NET lessons in The .NET Drip.</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="gh-pins-title">
+          <header class="gh-section-head"><h2 id="gh-pins-title">Pinned work</h2></header>
+          <ul class="gh-pins" role="list">
+            {starters.slice(0, 4).map((item) => (
+              <GitHubWorkCard {item} href={item.external ?? item.href} />
+            ))}
+          </ul>
+        </section>
+
+        <GitHubPublishingActivity items={activity} />
+      </div>
+    </div>
+  </main>
+</Base>

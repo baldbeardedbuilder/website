@@ -1,7 +1,7 @@
 /*
   Taxonomy, generated once and then hand reviewed.
 
-  Decision 20 gives the site eleven topics and decision 18 makes URLs topic first, which
+  Decision 20 gives the site eleven topics, which
   means every article and video needs exactly one owning topic. The content submodule is
   read only from this repo and videos carry no tags at all, so the map lives here.
 
@@ -319,13 +319,7 @@ for (const item of items) {
   };
 }
 
-// Resolve the final URL for every item. Topic first per decision 18, so the owning
-// topic and the slug together are the address. Articles keep the slug they already have
-// because those URLs are live. Videos get one derived from the title.
-//
-// Two items can collide inside a topic, most likely a video that restates an article
-// title. The loser takes a numeric suffix rather than either item silently vanishing,
-// and the collision is printed so a better title can be chosen deliberately.
+// Articles use their content ID regardless of topic. Video slugs still live within a topic.
 const taken = new Map();
 const collisions = [];
 
@@ -339,7 +333,19 @@ for (const topic of Object.keys(SIGNALS)) {
 for (const item of items) {
   const key = `${item.collection}:${item.id}`;
   const entry = entries[key];
-  const base = item.collection === 'videos' ? slugify(item.title) : item.id;
+  if (item.collection === 'blog') {
+    const prior = existing.entries?.[key];
+    entry.slug = item.id;
+    entry.url = `/blog/${item.id}/`;
+    const legacyTopicUrl = prior?.legacyTopicUrl ?? (prior?.url && !prior.url.startsWith('/blog/') ? prior.url : undefined);
+    if (legacyTopicUrl) {
+      entry.legacyTopicUrl = legacyTopicUrl;
+      taken.set(legacyTopicUrl.slice(1, -1), key);
+    }
+    continue;
+  }
+
+  const base = slugify(item.title);
   let slug = base || key.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 
   const inTopic = `${entry.primaryTopic}/${slug}`;

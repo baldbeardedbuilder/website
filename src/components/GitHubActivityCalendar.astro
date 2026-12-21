@@ -1,0 +1,58 @@
+---
+import type { ActivityItem } from '../lib/publishing-activity';
+
+interface Props {
+  items: ActivityItem[];
+  year: number;
+}
+
+const { items, year } = Astro.props;
+const dayMs = 86_400_000;
+const today = new Date();
+today.setUTCHours(0, 0, 0, 0);
+const current = year === today.getUTCFullYear();
+const end = current ? today : new Date(Date.UTC(year, 11, 31));
+const start = current ? new Date(end.getTime() - (52 * 7 - 1) * dayMs) : new Date(Date.UTC(year, 0, 1));
+const dayCount = (end.getTime() - start.getTime()) / dayMs + 1;
+const padding = start.getUTCDay();
+const weeks = Math.ceil((dayCount + padding) / 7);
+const byDate = new Map<string, number>();
+const dayKey = (date: Date) => date.toISOString().slice(0, 10);
+for (const item of items) {
+  const key = dayKey(item.date);
+  byDate.set(key, (byDate.get(key) ?? 0) + 1);
+}
+const days = Array.from({ length: dayCount }, (_, index) => {
+  const date = new Date(start.getTime() + index * dayMs);
+  const count = byDate.get(dayKey(date)) ?? 0;
+  const level = count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : count <= 5 ? 3 : 4;
+  return { date, count, level, week: Math.floor((index + padding) / 7) + 1 };
+});
+const months = days.filter(({ date, week }) => date.getUTCDate() === 1 && week < weeks);
+if (months[0]?.week > 3) months.unshift(days[0]);
+const total = days.reduce((sum, { count }) => sum + count, 0);
+const postCount = `${total} ${total === 1 ? 'post' : 'posts'}`;
+const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
+const dayFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+---
+
+<h2 class="gh-calendar-title">{postCount} published {current ? 'in the last year' : `in ${year}`}</h2>
+<div class="gh-home-panel gh-calendar">
+  <div class="gh-calendar-scroll" tabindex="0" role="group" aria-label="Publishing calendar. Scroll to see all weeks.">
+    <div class="gh-calendar-inner" style={`--weeks:${weeks}`}>
+      <div class="gh-calendar-months" aria-hidden="true">
+        {months.map(({ date, week }) => <span style={`grid-column:${week}`}>{monthFormat.format(date)}</span>)}
+      </div>
+      <div class="gh-calendar-weekdays" aria-hidden="true">
+        <span>Mon</span><span>Wed</span><span>Fri</span>
+      </div>
+      <div class="gh-calendar-grid" role="img" aria-label={`${postCount} published from ${dayFormat.format(start)} to ${dayFormat.format(end)}`}>
+        {Array.from({ length: padding }, () => <span aria-hidden="true"></span>)}
+        {days.map(({ date, count, level }) => (
+          <span data-level={level} aria-hidden="true" title={`${count} ${count === 1 ? 'post' : 'posts'} on ${dayFormat.format(date)}`}></span>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="gh-calendar-key" aria-hidden="true">Less {[0, 1, 2, 3, 4].map((level) => <span data-level={level}></span>)} More</div>
+</div>

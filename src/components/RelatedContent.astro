@@ -1,0 +1,36 @@
+---
+import { allItems, type Item } from '../lib/content';
+import GitHubWorkCard from './GitHubWorkCard.astro';
+
+interface Props {
+  item: Item;
+}
+
+const { item } = Astro.props;
+const related = (await allItems())
+  .filter((candidate) => candidate.key !== item.key && (
+    candidate.topic === item.topic ||
+    candidate.alsoFiled.includes(item.topic) ||
+    item.alsoFiled.includes(candidate.topic)
+  ))
+  .slice(0, 3);
+---
+
+{related.length > 0 && (
+  <section class="gh-related" aria-labelledby="gh-related-title" data-pagefind-ignore>
+    <h2 id="gh-related-title">Related pieces</h2>
+    <ul class="gh-pins" role="list">
+      {related.map((candidate) => <GitHubWorkCard item={candidate} opensYouTube={candidate.offsite} />)}
+    </ul>
+  </section>
+)}
+
+<style>
+  .gh-related { width: min(100% - 2rem, var(--shell)); margin: 1.5rem auto; }
+  :global(.gh-issue) .gh-related { width: 100%; margin-bottom: 0; }
+  .gh-related h2 { margin: 0; font-size: 1.18rem; }
+
+  @media (min-width: 64rem) {
+    .gh-related .gh-pins { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

@@ -1,0 +1,161 @@
+.gh-homepage {
+  --gh-cell-0: light-dark(#eaeef2, #2d3340);
+  --gh-cell-1: light-dark(#aceebb, #26451b);
+  --gh-cell-2: light-dark(#4ac26b, #386421);
+  --gh-cell-3: light-dark(#25883e, #518e2f);
+  --gh-cell-4: light-dark(#116329, #83c75a);
+  width: min(100% - 2rem, var(--shell));
+  min-width: 0;
+  margin-inline: auto;
+  padding-block: clamp(1rem, 3vw, 2rem) clamp(2rem, 5vw, 4rem);
+}
+.gh-homepage :is(h1, h2, h3, h4, p, ul) { margin: 0; }
+.gh-homepage ul { list-style: none; padding: 0; }
+.gh-homepage h1 { font-size: clamp(1.7rem, 4vw, 2.45rem); letter-spacing: -.035em; }
+.gh-homepage h2 { font-size: 1.18rem; }
+.gh-homepage :is(h3, h4) { font-size: 1rem; line-height: 1.4; }
+.gh-homepage a { overflow-wrap: anywhere; }
+.gh-home-icon { flex: 0 0 1rem; vertical-align: middle; color: var(--gh-muted); }
+
+.gh-home-split,
+.gh-home-stack { display: grid; align-items: start; gap: clamp(1rem, 2.5vw, 1.75rem); }
+.gh-home-stack { min-width: 0; }
+.gh-profile-layout { grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); gap: 1.5rem; }
+.gh-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; }
+.gh-section-head > a { font-size: .9rem; }
+.gh-section-head p { color: var(--gh-muted); font-size: .84rem; }
+.gh-homepage .gh-home-button {
+  display: inline-flex; gap: .45rem; align-items: center; justify-content: center;
+  min-height: 2.75rem; padding: .35rem .85rem; border: 1px solid var(--gh-line);
+  border-radius: var(--gh-radius); background: var(--gh-surface); color: var(--gh-ink); font-size: .9rem; font-weight: 650; text-decoration: none;
+}
+.gh-homepage .gh-home-button:hover { background: var(--gh-hover); }
+
+.gh-person { min-width: 0; padding-top: .35rem; }
+.gh-person-identity { display: grid; gap: 1rem; align-items: center; }
+.gh-portrait {
+  display: block; width: 100%; height: auto; aspect-ratio: 1;
+  object-fit: cover; background: var(--gh-surface); border: 1px solid var(--gh-line); border-radius: 50%;
+}
+.gh-person h1 { font-size: clamp(1.45rem, 3vw, 1.8rem); }
+.gh-homepage .gh-handle { color: var(--gh-muted); font-size: 1.02rem; text-decoration: none; }
+.gh-homepage .gh-handle:hover { text-decoration: underline; }
+.gh-homepage .gh-person p { margin-block: .85rem; line-height: 1.5; }
+.gh-person .gh-home-button { width: 100%; }
+.gh-homepage .gh-person-links { display: grid; margin-top: .8rem; font-size: .875rem; }
+.gh-homepage .gh-person-links a {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 1.75rem;
+  color: var(--gh-ink); text-decoration: none;
+}
+.gh-homepage .gh-person-links a:is(:hover, :focus-visible) { color: var(--gh-link); text-decoration: underline; }
+.gh-person-links :is(.gh-icon-youtube, .gh-icon-twitch) {
+  width: 1rem; height: 1rem; background: currentColor;
+  mask: var(--gh-social-icon) center / contain no-repeat;
+}
+.gh-person-links .gh-icon-youtube { --gh-social-icon: url("/images/icons/youtube.svg"); }
+.gh-person-links .gh-icon-twitch { --gh-social-icon: url("/images/icons/twitch.svg"); }
+.gh-employers { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--gh-line); }
+.gh-homepage .gh-employers h2 { font-size: 1rem; }
+.gh-homepage .gh-employer-list { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .75rem; }
+.gh-homepage .gh-employer-list a {
+  display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .4rem;
+  border: 1px solid color-mix(in srgb, var(--gh-line), var(--gh-muted) 25%);
+  border-radius: var(--gh-radius); background: var(--gh-surface);
+  color: var(--gh-ink); font-size: .75rem; font-weight: 600; text-decoration: none;
+}
+.gh-homepage .gh-employer-list a:hover { background: var(--gh-hover); }
+.gh-homepage .gh-employer-list a:active { border-color: var(--gh-muted); }
+.gh-employer-logo {
+  width: 1.8rem; height: 1.6rem; background: currentColor;
+  mask: var(--employer-logo) center / contain no-repeat;
+}
+@media (forced-colors: active) {
+  .gh-person-links :is(.gh-icon-youtube, .gh-icon-twitch),
+  .gh-employer-logo { forced-color-adjust: none; background: LinkText; }
+}
+.gh-readme-body { padding: clamp(1rem, 3vw, 1.65rem); }
+.gh-readme h2 { padding-bottom: .55rem; border-bottom: 1px solid var(--gh-line); font-size: clamp(1.38rem, 3vw, 1.85rem); }
+.gh-homepage .gh-readme-body p { margin-top: .8rem; }
+.gh-homepage .gh-readme-body .gh-readme-path { margin: 0 0 1.25rem; color: var(--gh-muted); font: .78rem/1.5 var(--mono); }
+.gh-readme-alias { padding-inline-start: .7rem; border-inline-start: .2rem solid var(--gh-line); color: var(--gh-muted); }
+
+.gh-publishing {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(5rem, 12%, 7.5rem);
+  align-items: start; gap: .75rem clamp(1rem, 3vw, 2rem); min-width: 0; padding-block-start: 1rem;
+}
+.gh-activity-years { grid-area: 1 / 2; display: grid; gap: .3rem; }
+.gh-activity-years a {
+  display: flex; align-items: center; min-height: 2.75rem; padding-inline: .85rem;
+  border-radius: var(--gh-radius); color: var(--gh-muted); font-size: .85rem; text-decoration: none;
+}
+.gh-activity-years a:hover { background: var(--gh-hover); color: var(--gh-ink); }
+.gh-activity-years a[aria-current] { background: light-dark(#0969da, #5458ca); color: #fff; }
+.gh-activity-panels { grid-area: 1 / 1; min-width: 0; }
+.gh-activity-panel:not(:first-child),
+.gh-activity-panels:has(> :target) > .gh-activity-panel:not(:target) { display: none; }
+.gh-activity-panel:target { display: block; }
+.gh-homepage .gh-calendar-title, .gh-homepage .gh-timeline > h2 {
+  font-size: 1rem; font-weight: 500;
+}
+.gh-homepage .gh-calendar-title { margin: .55rem 0 .65rem; }
+.gh-timeline { min-width: 0; margin-top: 1.5rem; }
+.gh-timeline-month { margin-top: 1rem; }
+.gh-homepage .gh-timeline-month h3 {
+  display: flex; gap: .8rem; align-items: center; margin: 0 0 .5rem .3rem; font-size: .82rem;
+}
+.gh-timeline-month h3::after { content: ""; flex: 1; border-top: 1px solid var(--gh-line); }
+.gh-timeline-events { margin-inline-start: .88rem; border-inline-start: 2px solid var(--gh-line); }
+.gh-timeline-event { position: relative; padding: .8rem 0 .9rem 1.45rem; }
+.gh-homepage .gh-timeline-event h4 { font-size: .95rem; font-weight: 500; margin: 0 0 .25rem; }
+.gh-timeline-entry {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: .1rem .75rem; padding-block: .2rem; font-size: .88rem;
+}
+.gh-timeline-entry time { color: var(--gh-muted); font-size: .76rem; white-space: nowrap; }
+.gh-timeline-icon {
+  width: 1.8rem; height: 1.8rem; display: grid; place-items: center;
+  position: absolute; inset: .65rem auto auto -1rem;
+  background: var(--gh-surface); border: 2px solid var(--bg); border-radius: 50%;
+}
+.gh-activity-more {
+  width: 100%; justify-content: center; margin-top: 1rem; font-family: inherit; cursor: pointer;
+}
+.gh-homepage .gh-activity-more[hidden] { display: none; }
+
+.gh-calendar { padding: .85rem; }
+/* Start narrow calendars on the newest weeks without reversing the dates. */
+.gh-calendar-scroll { direction: rtl; overflow-x: auto; padding-block: .15rem .45rem; }
+.gh-calendar-inner {
+  direction: ltr; --gh-day: .55rem; --gh-day-gap: .17rem;
+  display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); column-gap: .3rem;
+  min-width: calc(2rem + var(--weeks) * (var(--gh-day) + var(--gh-day-gap)) - var(--gh-day-gap));
+}
+.gh-calendar-months, .gh-calendar-grid { display: grid; grid-template-columns: repeat(var(--weeks), minmax(0, 1fr)); gap: var(--gh-day-gap); }
+.gh-calendar-months { grid-column: 2; min-height: 1.25rem; color: var(--gh-ink); font-size: .72rem; }
+.gh-calendar-weekdays { display: grid; grid-template-rows: repeat(7, minmax(0, 1fr)); gap: var(--gh-day-gap); align-items: center; color: var(--gh-ink); font-size: .7rem; line-height: 1; }
+.gh-calendar-weekdays span:nth-child(1) { grid-row: 2; }
+.gh-calendar-weekdays span:nth-child(2) { grid-row: 4; }
+.gh-calendar-weekdays span:nth-child(3) { grid-row: 6; }
+.gh-calendar-grid { grid-auto-flow: column; grid-template-rows: repeat(7, auto); }
+.gh-calendar-grid > span { aspect-ratio: 1; }
+.gh-calendar-key { display: flex; align-items: center; justify-content: end; gap: .25rem; color: var(--gh-muted); font-size: .75rem; }
+.gh-calendar-key > span { width: .68rem; height: .68rem; }
+.gh-calendar [data-level] { border-radius: 2px; }
+.gh-calendar [data-level="0"] { background: var(--gh-cell-0); }
+.gh-calendar [data-level="1"] { background: var(--gh-cell-1); }
+.gh-calendar [data-level="2"] { background: var(--gh-cell-2); }
+.gh-calendar [data-level="3"] { background: var(--gh-cell-3); }
+.gh-calendar [data-level="4"] { background: var(--gh-cell-4); }
+
+@media (max-width: 48rem) {
+  .gh-home-split { grid-template-columns: minmax(0, 1fr); }
+  .gh-person-identity { grid-template-columns: auto minmax(0, 1fr); }
+  .gh-person .gh-portrait { width: 5rem; }
+  .gh-person .gh-home-button { width: fit-content; }
+}
+
+@media (max-width: 33rem) {
+  .gh-publishing { grid-template-columns: minmax(0, 1fr); }
+  .gh-activity-years { grid-area: auto; display: flex; overflow-x: auto; padding: .2rem; }
+  .gh-activity-panels { grid-area: auto; }
+}

@@ -30,7 +30,7 @@ test('retired account, submission, and report routes stay retired', () => {
 });
 
 test('shared navigation and bylines do not link to retired account routes', () => {
-  const footer = read('src', 'components', 'SiteFooter.astro');
+  const footer = read('src', 'components', 'GitHubSiteFooter.astro');
 
   assert.doesNotMatch(footer, /\/account\/|\/signin\/|\/builders\/|\/submit\//);
 });

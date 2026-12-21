@@ -1,7 +1,7 @@
 # baldbeardedbuilder.com
 
-The personal site of Michael Jolley, the Bald Bearded Builder. Articles, videos
-and the .NET Drip signup. Built with Astro, deployed on Netlify,
+The personal site of Michael Jolley, the Bald Bearded Builder. Articles, videos,
+and links to The .NET Drip. Built with Astro, deployed on Netlify,
 with Supabase behind the parts that need an account.
 
 ## Running it
@@ -13,12 +13,33 @@ pnpm dev
 
 That serves on `localhost:4321`. Use pnpm, not npm.
 
+Employer links under Organizations open in a new tab or window. Pinned work shows like counts when they're available.
+The timeline below the publishing calendar groups articles, videos, and .NET Drip editions by month. Drip entries
+come from the content submodule and link to the newsletter archive. All .NET Drip
+links open in a new tab or window. Pick a year to browse its posts, or use
+**Show more activity** to reveal older months.
+The appearance button starts at **System** and cycles through **Dark** and **Light**.
+Articles live at `/blog/{slug}/`. Old topic and `/posts/` links go straight to
+the article. Articles, Privacy, Terms, and the Code of Conduct use the issue-style
+layout. You can jump to a section from the sidebar. Articles also have
+Share and Like buttons there. Related pieces use the same cards as Pinned work
+and can link directly to YouTube. If a link goes nowhere, you can search from the
+404 page. Existing archive and video links still work. Design previews under
+`/designs/` stay out of search and the sitemap.
+The Uses page is parked for now. Its gear data stays in the content collection.
+
+The Moultrie logo uses the supplied vector. The other logos come from
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Microsoft_logo.svg) for Microsoft,
+the [Deepgram media kit](https://deepgram.com/company/newsroom), and
+[Simple Icons](https://simpleicons.org/) for Vonage. The logos match the site's
+colors in light and dark mode.
+
 Versions are pinned in two places on purpose and they have to agree: `packageManager`
 in `package.json` (currently `pnpm@9.1.1`) and `PNPM_VERSION` in `netlify.toml`
 (currently `9`). Bumping one without the other means local and production build
 with different tooling, which is the kind of difference that shows up as a broken
 deploy and nothing else. `netlify.toml` also pins `NODE_VERSION = "24"`, while
-`engines` asks only for Node 22 or newer, so local can be older than production.
+`engines` allows Node 22.23.4 or newer, the minimum Astro needs.
 
 ## The content is a submodule
 

@@ -122,8 +122,7 @@ h6 {
 }
 
 .signal-label,
-.section-header > span,
-.drip-copy > span {
+.section-header > span {
   color: var(--red);
   font-family: var(--mono);
   font-size: 0.63rem;
@@ -332,16 +331,14 @@ h6 {
 .hero,
 .page-hero,
 .about-stage,
-.story-head,
-.not-found {
+.story-head {
   isolation: isolate;
 }
 
 .hero::after,
 .page-hero::after,
 .about-stage::after,
-.story-head::after,
-.not-found::after {
+.story-head::after {
   position: absolute;
   z-index: 20;
   inset: 0;
@@ -472,8 +469,7 @@ h6 {
 
 .start-here,
 .most-read,
-.latest-feed,
-.related-content {
+.latest-feed {
   max-width: var(--shell);
   margin: 0 auto;
   padding: clamp(6rem, 10vw, 10rem) 2rem;
@@ -1268,128 +1264,6 @@ h6 {
   text-transform: uppercase;
 }
 
-.drip {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr minmax(22rem, 0.8fr);
-  min-height: 36rem;
-  align-items: end;
-  gap: 3rem;
-  padding: clamp(5rem, 9vw, 9rem) max(2rem, calc((100vw - var(--shell)) / 2));
-  overflow: hidden;
-  background: var(--red);
-  color: var(--black);
-}
-
-.drip-word {
-  position: absolute;
-  z-index: 1;
-  top: -5%;
-  left: -1%;
-  color: rgba(0, 0, 0, 0.16);
-  font-family: var(--display);
-  font-size: clamp(14rem, 31vw, 33rem);
-  letter-spacing: -0.1em;
-  line-height: 0.8;
-}
-
-.drip-copy,
-.drip-form {
-  position: relative;
-  z-index: 3;
-}
-
-.drip-copy > span {
-  color: var(--black);
-}
-
-.drip-copy h2 {
-  max-width: 10ch;
-  margin: 1rem 0;
-  font-family: var(--display);
-  font-size: clamp(3.3rem, 6vw, 6.5rem);
-  letter-spacing: -0.06em;
-  line-height: 0.88;
-  text-transform: uppercase;
-}
-
-.drip-copy p {
-  max-width: 42ch;
-  margin: 0;
-  color: var(--black);
-}
-
-.drip .drip-form {
-  display: block;
-}
-
-.drip-form label {
-  display: block;
-  margin-bottom: 0.6rem;
-  font-family: var(--mono);
-  font-size: 0.58rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.drip-input-row {
-  display: flex;
-  border: 2px solid var(--black);
-  box-shadow: 8px 8px 0 var(--black);
-}
-
-.drip-form input {
-  min-width: 0;
-  min-height: 3.625rem;
-  flex: 1;
-  padding: 0 1rem;
-  background: var(--white);
-  border: 0;
-  color: var(--black);
-}
-
-.drip-form input::placeholder {
-  color: #666;
-}
-
-.drip-form button {
-  min-height: 3.625rem;
-  padding: 0 1.2rem;
-  background: var(--black);
-  border: 0;
-  color: #fff;
-  cursor: pointer;
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.drip-form .fine {
-  color: var(--black);
-}
-
-.drip .form-message,
-.drip .form-message a,
-.drip .drip-archive,
-.drip .drip-archive a,
-.drip .fine,
-.drip p {
-  color: var(--black);
-}
-
-.drip .form-message {
-  margin-top: 0.8rem;
-}
-
-.drip .drip-archive {
-  margin-top: 0.3rem;
-}
-
-.drip-form .fine a {
-  font-weight: 700;
-}
-
 .about-stage {
   position: relative;
   min-height: 54rem;
@@ -1970,35 +1844,6 @@ h6 {
   margin-top: 3rem;
 }
 
-.related-content {
-  max-width: none;
-  background: var(--black);
-}
-
-.related-content > * {
-  max-width: var(--shell);
-  margin-right: auto;
-  margin-left: auto;
-}
-
-.related-content .archive-list {
-  border-top-color: var(--white);
-}
-
-.related-content .archive-row {
-  color: var(--white);
-  border-color: var(--line);
-}
-
-.related-content .archive-row:hover {
-  background: var(--black-soft);
-}
-
-.related-content .archive-row .date,
-.related-content .archive-row .length {
-  color: var(--gray);
-}
-
 .share-menu {
   background: var(--black-raised);
   border-color: var(--line);
@@ -2015,80 +1860,6 @@ h6 {
   color: var(--white);
 }
 
-.not-found {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(16rem, 0.8fr) minmax(20rem, 1fr);
-  min-height: calc(100svh - var(--header));
-  align-items: end;
-  gap: 2rem;
-  overflow: hidden;
-  padding: 4rem max(1.25rem, calc((100vw - var(--shell)) / 2)) 0;
-}
-
-.not-found-code {
-  position: absolute;
-  z-index: 1;
-  top: 1%;
-  left: -2%;
-  color: #1b1b1b;
-  font-family: var(--display);
-  font-size: clamp(20rem, 53vw, 58rem);
-  letter-spacing: -0.12em;
-  line-height: 0.75;
-}
-
-.not-found img {
-  position: relative;
-  z-index: 4;
-  align-self: end;
-  width: 100%;
-  max-height: 42rem;
-  object-fit: contain;
-  object-position: bottom;
-  filter: grayscale(1) contrast(1.08);
-}
-
-.not-found-copy {
-  position: relative;
-  z-index: 4;
-  align-self: center;
-  padding-bottom: 4rem;
-}
-
-.not-found h1 {
-  max-width: 10ch;
-  margin: 1rem 0;
-  font-family: var(--display);
-  font-size: clamp(4.5rem, 9vw, 9rem);
-  letter-spacing: -0.07em;
-  line-height: 0.82;
-  text-transform: uppercase;
-}
-
-.not-found p {
-  max-width: 42ch;
-  color: var(--gray);
-  font-size: 1.1rem;
-}
-
-.not-found-actions,
-.not-found nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-.not-found nav a {
-  min-height: 2.75rem;
-  padding: 0.75rem 0;
-  border-bottom: 2px solid var(--red);
-  font-family: var(--mono);
-  font-size: 0.58rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
 
 .search-page {
   padding-top: clamp(4rem, 8vw, 8rem);
@@ -2328,7 +2099,6 @@ body > main .read .storyhead {
   .start-here,
   .most-read,
   .latest-feed,
-  .related-content,
   .most-watched,
   .topics {
     padding: 5.5rem 1.25rem;
@@ -2444,8 +2214,7 @@ body > main .read .storyhead {
   }
 
   .page-hero h1,
-  .about-stage h1,
-  .not-found h1 {
+  .about-stage h1 {
     font-size: clamp(3.7rem, 18vw, 5.6rem);
   }
 
@@ -2592,25 +2361,6 @@ body > main .read .storyhead {
     grid-column: 1 / -1;
   }
 
-  .not-found {
-    grid-template-columns: 1fr;
-    align-content: end;
-    padding-top: 6rem;
-  }
-
-  .not-found img {
-    position: absolute;
-    z-index: 2;
-    right: -32%;
-    bottom: 0;
-    width: 110%;
-    opacity: 0.55;
-  }
-
-  .not-found-copy {
-    padding-bottom: 2rem;
-  }
-
   .search-page {
     grid-template-columns: 1fr;
     padding: 4rem 1.25rem;
@@ -2629,30 +2379,6 @@ body > main .read .storyhead {
   body > main .read .rail {
     position: static;
     order: 2;
-  }
-
-  .drip {
-    display: block;
-    min-height: auto;
-    padding: 5.5rem 1.25rem;
-  }
-
-  .drip-word {
-    top: 5%;
-    font-size: 12rem;
-  }
-
-  .drip-form {
-    margin-top: 2.5rem;
-  }
-
-  .drip-input-row {
-    display: block;
-  }
-
-  .drip-form input,
-  .drip-form button {
-    width: 100%;
   }
 
   .site-footer {
