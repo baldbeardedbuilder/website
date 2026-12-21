@@ -1,0 +1,36 @@
+---
+import '../styles/github-work-cards.css';
+import { topicBySlug } from '../config/site';
+import { isVideoKind, itemKindLabel, type Item } from '../lib/content';
+import GitHubHomeIcon from './GitHubHomeIcon.astro';
+
+interface Props {
+  item: Item;
+  href?: string;
+  opensYouTube?: boolean;
+}
+
+const { item, href = item.href, opensYouTube = false } = Astro.props;
+---
+
+<li class="gh-home-panel gh-pin">
+  <h3>
+    <GitHubHomeIcon name={isVideoKind(item.kind) ? 'play' : 'file'} />
+    <a href={href} target={opensYouTube ? '_blank' : undefined} rel={opensYouTube ? 'noopener noreferrer' : undefined}>
+      {item.title}{opensYouTube && <span class="vh"> (opens on YouTube in a new tab)</span>}
+    </a>
+  </h3>
+  {item.description && <p>{item.description}</p>}
+  <div class="gh-item-meta">
+    <span>{itemKindLabel(item.kind)}</span>
+    <span>{topicBySlug(item.topic)?.title ?? item.topic}</span>
+    <span>{item.length}</span>
+    {opensYouTube && <span>YouTube</span>}
+    {item.engagementLikes !== null && (
+      <span class="gh-pin-likes" title="Likes">
+        <GitHubHomeIcon name="heart" />{item.engagementLikes.toLocaleString('en-US')}
+        <span class="vh"> {item.engagementLikes === 1 ? 'like' : 'likes'}</span>
+      </span>
+    )}
+  </div>
+</li>

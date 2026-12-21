@@ -1,0 +1,158 @@
+.gh-issue {
+  width: min(100% - 2rem, var(--shell));
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 3vw, 2rem) clamp(2rem, 5vw, 4rem);
+}
+.gh-issue-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'title title' 'status back';
+  align-items: center;
+  gap: .7rem 1rem;
+  margin-bottom: 1.5rem;
+}
+.github-site .gh-issue-heading h1 {
+  grid-area: title;
+  margin: 0;
+  font-size: clamp(1.6rem, 3.2vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.gh-issue-status, .gh-issue-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  justify-self: start;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.gh-issue-status {
+  grid-area: status;
+  min-height: 2rem;
+  padding: .25rem .7rem;
+  border-radius: 2rem;
+  background: light-dark(#1a7f37, #347d39);
+  color: #fff;
+}
+.gh-issue-status svg { color: inherit; }
+.gh-issue-heading .gh-issue-back {
+  grid-area: back;
+  min-height: 2.75rem;
+  padding: .25rem .75rem;
+  border: 1px solid var(--gh-line);
+  border-radius: var(--gh-radius);
+  background: var(--gh-surface);
+  color: var(--gh-ink);
+  text-decoration: none;
+}
+.gh-issue-heading .gh-issue-back:hover { background: var(--gh-hover); }
+
+.gh-issue-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.gh-issue-sidebar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  column-gap: 1rem;
+  align-self: start;
+  color: var(--gh-muted);
+  font-size: .875rem;
+}
+.gh-issue-meta { padding-block: .5rem .75rem; }
+.github-site .gh-issue-meta h2 {
+  margin: 0 0 .4rem;
+  font-size: inherit;
+  font-weight: 600;
+}
+.gh-issue-meta p { margin: 0; }
+.gh-issue-outline {
+  grid-column: 1 / -1;
+  border-block: 1px solid var(--gh-line);
+}
+.gh-issue-outline summary {
+  min-height: 2.75rem;
+  padding-block: .65rem;
+  color: var(--gh-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.gh-issue-outline ul { list-style: none; margin: 0; padding: 0 0 .5rem; }
+.github-site .gh-issue-outline a {
+  display: block;
+  padding: .35rem .5rem;
+  border-radius: var(--gh-radius);
+  color: var(--gh-muted);
+  line-height: 1.4;
+  text-decoration: none;
+}
+.gh-issue-outline a:hover, .gh-issue-outline a:focus-visible {
+  background: var(--gh-hover);
+  color: var(--gh-ink);
+  text-decoration: underline;
+}
+
+.gh-issue-post {
+  border: 1px solid var(--gh-line);
+  border-radius: var(--gh-radius);
+}
+.gh-issue-byline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem .75rem;
+  border-bottom: 1px solid var(--gh-line);
+  border-radius: var(--gh-radius) var(--gh-radius) 0 0;
+  background: color-mix(in srgb, var(--gh-surface) 60%, var(--bg));
+  color: var(--gh-muted);
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+.gh-issue-byline strong { color: var(--gh-ink); }
+.gh-issue-byline img {
+  border: 1px solid var(--gh-line);
+  border-radius: 50%;
+  background: var(--gh-surface);
+  object-fit: cover;
+}
+.gh-issue-author {
+  padding: .05rem .5rem;
+  border: 1px solid var(--gh-line);
+  border-radius: 2rem;
+  font-size: .75rem;
+}
+.gh-issue-prose {
+  padding: clamp(.85rem, 2vw, 1.25rem);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.gh-issue-description { color: var(--gh-muted); }
+.github-site .gh-issue-prose h2 {
+  scroll-margin-top: 1.25rem;
+  border-bottom: 1px solid var(--gh-line);
+  padding-bottom: .35em;
+  font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+}
+.gh-issue-prose img { max-width: 100%; height: auto; }
+
+@media (min-width: 48rem) {
+  .gh-issue-heading { grid-template-areas: 'title back' 'status .'; align-items: start; }
+  .gh-issue-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(11.5rem, 24vw, 17.5rem);
+    align-items: start;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .gh-issue-sidebar { display: block; grid-area: 1 / 2; }
+  .gh-issue-meta { padding-block: .8rem; }
+  .gh-issue-meta:first-child { padding-top: .35rem; }
+  .gh-issue-meta + .gh-issue-meta { border-top: 1px solid var(--gh-line); }
+  .gh-issue-thread { grid-area: 1 / 1; }
+}
+@media (min-width: 48rem) and (min-height: 44rem) {
+  .gh-issue-sidebar { position: sticky; top: 1.25rem; }
+}

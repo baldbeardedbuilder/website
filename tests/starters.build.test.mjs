@@ -1,14 +1,5 @@
 /*
-  The lead card on the front page always has something to say.
-
-  The widest slot on the homepage holds a thumbnail, a two line title and a meta line. With
-  no summary between them the card is mostly empty, and no layout change fixes that because
-  the missing thing is words. Dropping aspect-ratio on the thumb was measured as an answer
-  and it cuts 30.8 percent off the picture while leaving the summary gap at exactly the size
-  it already was. See the .card.wide note in src/styles/app.css.
-
-  So the rule is about content: the lead is the first Start here pick that has a summary,
-  and a bare pick moves down the rail rather than putting a hole on the front page.
+  The first pinned pick has a summary and the pins point at published work.
 
   Two of these read the built page rather than the source, because what matters is the
   paragraph a visitor sees, not the code that was supposed to produce it. They skip when
@@ -39,21 +30,13 @@ if (!hasBuild && process.env.REQUIRE_DIST) {
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const starters = read(path.join('src', 'lib', 'starters.ts'));
 const content = read(path.join('src', 'lib', 'content.ts'));
-const index = read(path.join('src', 'pages', 'index.astro'));
+const homepage = read(path.join('src', 'components', 'GitHubHomepage.astro'));
 
-/* The first Start here card is the video. Pull it out of the built markup and look inside it. */
 function leadCard() {
   const html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
-  const open = html.indexOf('start-watch');
-  assert.notEqual(open, -1, 'no Start here video card was built on the homepage');
-  const start = html.lastIndexOf('<', open);
-  /*
-    Cards are anchors and do not nest, so the next closing tag of the same kind ends it.
-    Matching on </a> rather than counting depth keeps this readable and is safe here.
-  */
-  const end = html.indexOf('</a>', start);
-  assert.notEqual(end, -1, 'the lead card never closed');
-  return html.slice(start, end);
+  const card = html.match(/<li class="gh-home-panel gh-pin"[^>]*>[\s\S]*?<\/li>/)?.[0];
+  assert.ok(card, 'no pinned card was built on the homepage');
+  return card;
 }
 
 test('the lead card on the built homepage has a summary', { skip: !hasBuild }, () => {
@@ -69,10 +52,9 @@ test('the lead card on the built homepage has a summary', { skip: !hasBuild }, (
   );
 });
 
-test('the lead card still draws its thumbnail and its meta line', { skip: !hasBuild }, () => {
+test('the lead pin includes its content kind and duration', { skip: !hasBuild }, () => {
   const card = leadCard();
-  assert.match(card, /<img/, 'the lead card lost its thumbnail');
-  assert.match(card, /Watch this first/, 'the lead card lost its meta line');
+  assert.match(card, /class="gh-item-meta"><span>Video<\/span>[\s\S]*?<span>\d+:\d{2}<\/span>/);
 });
 
 test('the lead is chosen by having prose, not by being first', () => {
@@ -118,16 +100,11 @@ test('an authored line wins over whatever the collection supplied', () => {
   that quietly matches nothing passes every assertion inside a loop that never runs, which
   is a green test asserting zero. That has already happened twice on this branch.
 */
-test('no Start here card points at an unpublished page', { skip: !hasBuild }, () => {
+test('no pin points at an unpublished page', { skip: !hasBuild }, () => {
   const html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
-
-  const heading = html.indexOf('start-grid');
-  assert.notEqual(heading, -1, 'the Start here heading is gone from the homepage');
-  /* The rail ends where the next section heading begins. */
-  const next = html.indexOf('<h2', heading + 12);
-  const rail = html.slice(heading, next === -1 ? html.length : next);
-
-  const hrefs = [...rail.matchAll(/<a class="start-[^"]*" href="([^"]+)"/g)].map((m) => m[1]);
+  const pins = html.match(/<ul\b(?=[^>]*\bclass="gh-pins")[^>]*>[\s\S]*?<\/ul>/)?.[0];
+  assert.ok(pins, 'no pinned work was built on the homepage');
+  const hrefs = [...pins.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(
     hrefs.length >= 2,
     `only ${hrefs.length} cards were found in the Start here rail, so this test is ` +
@@ -140,7 +117,7 @@ test('no Start here card points at an unpublished page', { skip: !hasBuild }, ()
     if (!href.startsWith('/')) continue;
 
     const file = path.join(DIST, href.replace(/^\/|\/$/g, ''), 'index.html');
-    assert.ok(fs.existsSync(file), `the Start here rail links to ${href}, which was not built`);
+    assert.ok(fs.existsSync(file), `a pin links to ${href}, which was not built`);
 
     const page = fs.readFileSync(file, 'utf8');
     assert.doesNotMatch(
@@ -189,12 +166,12 @@ test('an unpublished pick fails the build rather than being dropped', () => {
 
 test('the homepage resolves the rail through starterItems', () => {
   assert.match(
-    index,
-    /starters = await starterItems\(\)/,
-    'index.astro no longer calls starterItems, so the lead rule is not applied'
+    homepage,
+    /starterItems\(\)/,
+    'the homepage no longer calls starterItems'
   );
   assert.doesNotMatch(
-    index,
+    homepage,
     /START_HERE\[\s*n\s*\]/,
     'index.astro is mapping blurbs by array position again, which bypasses the lead rule'
   );

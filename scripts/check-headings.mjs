@@ -1,6 +1,5 @@
 /*
-  The Type Stage reading surface uses one fixed palette. This gate checks the real cascade
-  on an article, including contrast and the heading size hierarchy.
+  Check contrast and heading hierarchy on the issue-style reading surface in both palettes.
 */
 
 import { chromium } from 'playwright';
@@ -52,48 +51,51 @@ try {
     prose.appendChild(probe);
   });
 
-  const result = await page.evaluate(() => {
-    const values = {};
-    for (const level of ['h2', 'h3', 'h4', 'h5', 'h6', 'p']) {
-      const style = getComputedStyle(document.querySelector(`#heading-probe ${level}`));
-      values[level] = {
-        color: style.color,
-        size: parseFloat(style.fontSize),
-        weight: Number(style.fontWeight),
-        family: style.fontFamily
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme });
+    const result = await page.evaluate(() => {
+      const values = {};
+      for (const level of ['h2', 'h3', 'h4', 'h5', 'h6', 'p']) {
+        const style = getComputedStyle(document.querySelector(`#heading-probe ${level}`));
+        values[level] = {
+          color: style.color,
+          size: parseFloat(style.fontSize),
+          weight: Number(style.fontWeight),
+          family: style.fontFamily
+        };
+      }
+      const surface = getComputedStyle(document.body).backgroundColor;
+      const real = document.querySelector('.prose > h2');
+      return {
+        values,
+        surface,
+        realH2: real ? getComputedStyle(real).color : null
       };
+    });
+
+    const background = parse(result.surface);
+    for (const level of ['h2', 'h3', 'h4', 'h5', 'h6']) {
+      const value = result.values[level];
+      const ratio = contrast(parse(value.color), background);
+      if (ratio < 4.5) failures.push(`${level} contrast is ${ratio.toFixed(2)}:1 in ${scheme} mode.`);
+      if (value.family !== result.values.p.family) failures.push(`${level} does not use the article font.`);
     }
-    const surface = getComputedStyle(document.querySelector('.detail-shell')).backgroundColor;
-    const real = document.querySelector('.prose > h2');
-    return {
-      values,
-      surface,
-      realH2: real ? getComputedStyle(real).color : null
-    };
-  });
 
-  const background = parse(result.surface);
-  for (const level of ['h2', 'h3', 'h4', 'h5', 'h6']) {
-    const value = result.values[level];
-    const ratio = contrast(parse(value.color), background);
-    if (ratio < 4.5) failures.push(`${level} contrast is ${ratio.toFixed(2)}:1 on the reading surface.`);
-    if (!value.family.includes('Anybody')) failures.push(`${level} does not use the Type Stage supporting display face.`);
-  }
-
-  if (!result.realH2) {
-    failures.push(`${articleLabel} has no real prose h2 to compare with the probe.`);
-  } else if (result.realH2 !== result.values.h2.color) {
-    failures.push('the real prose h2 does not match the checked heading rule.');
-  }
-
-  const sizes = ['h2', 'h3', 'h4', 'h5', 'h6'].map((level) => result.values[level].size);
-  for (let index = 1; index < sizes.length; index += 1) {
-    if (sizes[index] > sizes[index - 1]) {
-      failures.push(`h${index + 2} is larger than h${index + 1} on the reading surface.`);
+    if (!result.realH2) {
+      failures.push(`${articleLabel} has no real prose h2 to compare with the probe.`);
+    } else if (result.realH2 !== result.values.h2.color) {
+      failures.push('the real prose h2 does not match the checked heading rule.');
     }
-  }
-  if (result.values.h2.weight < 700 || result.values.h3.weight < 700) {
-    failures.push('the main prose headings are not visually stronger than the body.');
+
+    const sizes = ['h2', 'h3', 'h4', 'h5', 'h6'].map((level) => result.values[level].size);
+    for (let index = 1; index < sizes.length; index += 1) {
+      if (sizes[index] > sizes[index - 1]) {
+        failures.push(`h${index + 2} is larger than h${index + 1} on the reading surface.`);
+      }
+    }
+    if (result.values.h2.weight <= result.values.p.weight || result.values.h3.weight <= result.values.p.weight) {
+      failures.push('the main prose headings are not visually stronger than the body.');
+    }
   }
 } finally {
   await browser.close();
@@ -101,9 +103,9 @@ try {
 }
 
 if (failures.length) {
-  console.error('\ncheck:headings found Type Stage heading problems:\n');
+  console.error('\ncheck:headings found article heading problems:\n');
   failures.forEach((failure) => console.error(`  ${failure}`));
   process.exit(1);
 }
 
-console.log(`Type Stage prose headings are clean on ${articleLabel}.${provenanceSuffix()}`);
+console.log(`Prose headings are clean on ${articleLabel} in light and dark mode.${provenanceSuffix()}`);

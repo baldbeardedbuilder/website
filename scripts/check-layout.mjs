@@ -1,8 +1,7 @@
 /*
-  Browser layout gate for the Type Stage shell.
+  Browser layout gate for the site.
 
-  It measures the desktop and phone layouts that carry the most risk: the portrait stage,
-  mobile navigation, editorial archive rows, and the article reading grid.
+  It measures the Profile and publishing feed, archive rows, and issue reading grid.
 */
 
 import { chromium } from 'playwright';
@@ -34,30 +33,20 @@ for (const width of [1280, 390]) {
       return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height };
     };
     const doc = document.documentElement;
-    const portrait = document.querySelector('.hero-person');
-    const portraitStyle = portrait ? getComputedStyle(portrait) : null;
     return {
       overflow: doc.scrollWidth - doc.clientWidth,
-      hero: box('.hero'),
-      portrait: box('.hero-person'),
-      latest: box('.hero-latest'),
-      start: box('.start-grid'),
-      topics: box('.topic-list'),
-      footer: box('.site-footer'),
-      menuDisplay: getComputedStyle(document.querySelector('.menu-button')).display,
-      navDisplay: getComputedStyle(document.querySelector('.site-nav')).display,
-      portraitVisible: portraitStyle?.visibility !== 'hidden' && portraitStyle?.display !== 'none'
+      boxes: Object.fromEntries([
+        '.gh-site-tabs', '.gh-portrait', '.gh-pins', '.gh-activity-panel:first-child .gh-calendar',
+        '.gh-activity-panel:first-child .gh-timeline', '.gh-footer'
+      ].map((selector) => [selector, box(selector)])),
+      navigation: [...document.querySelectorAll('.gh-site-tabs a')].map((link) => ({
+        text: link.textContent.trim(), height: link.getBoundingClientRect().height
+      }))
     };
   });
 
   if (home.overflow > 1) failures.push(`home scrolls sideways by ${home.overflow}px at ${width}px.`);
-  for (const [name, box] of Object.entries({
-    hero: home.hero,
-    latest: home.latest,
-    start: home.start,
-    topics: home.topics,
-    footer: home.footer
-  })) {
+  for (const [name, box] of Object.entries(home.boxes)) {
     if (!box || box.width <= 0 || box.height <= 0) {
       failures.push(`home ${name} has no measurable box at ${width}px.`);
       continue;
@@ -65,36 +54,9 @@ for (const width of [1280, 390]) {
     insideViewport(box, width, `home ${name}`);
     measurements++;
   }
-  if (!home.portraitVisible || !home.portrait) {
-    failures.push(`the Michael portrait is hidden at ${width}px.`);
-  } else {
-    const visibleWidth = Math.min(home.portrait.right, width) - Math.max(home.portrait.left, 0);
-    if (visibleWidth / home.portrait.width < 0.75) {
-      failures.push(`less than 75% of the Michael portrait remains visible at ${width}px.`);
-    }
+  for (const link of home.navigation) {
+    if (link.height < 44) failures.push(`profile tab "${link.text}" is only ${link.height.toFixed(1)}px tall at ${width}px.`);
     measurements++;
-  }
-
-  if (width === 1280) {
-    if (home.menuDisplay !== 'none') failures.push('the mobile menu button is visible on desktop.');
-    if (home.navDisplay === 'none') failures.push('the primary navigation is hidden on desktop.');
-  } else {
-    if (home.menuDisplay === 'none') failures.push('the mobile menu button is hidden at 390px.');
-    await page.locator('.menu-button').click();
-    const menu = await page.locator('.site-nav').evaluate((nav) => {
-      const rect = nav.getBoundingClientRect();
-      const links = [...nav.querySelectorAll('a')].map((link) => {
-        const box = link.getBoundingClientRect();
-        return { text: link.textContent.trim(), height: box.height };
-      });
-      return { display: getComputedStyle(nav).display, left: rect.left, right: rect.right, links };
-    });
-    if (menu.display === 'none') failures.push('the mobile menu did not open at 390px.');
-    insideViewport(menu, width, 'mobile menu');
-    for (const link of menu.links) {
-      if (link.height < 44) failures.push(`mobile navigation link "${link.text}" is only ${link.height.toFixed(1)}px tall.`);
-      measurements++;
-    }
   }
 
   await page.close();
@@ -135,9 +97,13 @@ if (!articlePath) {
     await page.goto(base + articlePath, { waitUntil: 'networkidle' });
     const reading = await page.evaluate(() => {
       const doc = document.documentElement;
-      const selectors = ['.story-head-inner', '.detail-shell', '.detail-rail', '.story'];
+      const selectors = ['.gh-issue-heading', '.gh-issue-sidebar', '.gh-issue-post', '.gh-issue-prose'];
+      const card = document.querySelector('.gh-issue-post');
+      const body = document.querySelector('.gh-issue-prose');
       return {
         overflow: doc.scrollWidth - doc.clientWidth,
+        cardWidth: card?.clientWidth,
+        bodyWidth: body?.getBoundingClientRect().width,
         boxes: selectors.map((selector) => {
           const element = document.querySelector(selector);
           if (!element) return { selector, box: null };
@@ -147,6 +113,9 @@ if (!articlePath) {
       };
     });
     if (reading.overflow > 1) failures.push(`article scrolls sideways by ${reading.overflow}px at ${width}px.`);
+    if (Math.abs(reading.bodyWidth - reading.cardWidth) > 1) {
+      failures.push(`article body does not fill the issue card at ${width}px.`);
+    }
     for (const { selector, box } of reading.boxes) {
       if (!box || box.width <= 0 || box.height <= 0) {
         failures.push(`article ${selector} has no measurable box at ${width}px.`);
@@ -168,4 +137,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`layout clean across ${measurements} Type Stage measurements.${provenanceSuffix()}`);
+console.log(`layout clean across ${measurements} measurements.${provenanceSuffix()}`);

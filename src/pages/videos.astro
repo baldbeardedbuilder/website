@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Drip from '../components/Drip.astro';
 import FeedItem from '../components/FeedItem.astro';
 import PageHero from '../components/PageHero.astro';
 import { allItems, isVideoKind } from '../lib/content';
+import { siteHref } from '../lib/github-preview';
 
 const videos = (await allItems()).filter((item) => isVideoKind(item.kind));
 const long = videos.filter((video) => video.kind === 'video');
@@ -40,7 +40,7 @@ function byYear(items: typeof videos) {
       {featured && (
         <a
           class="archive-feature"
-          href={featured.href}
+          href={siteHref(featured.href, Astro.url.pathname)}
           target={featured.offsite ? '_blank' : undefined}
           rel={featured.offsite ? 'noopener noreferrer' : undefined}
         >
@@ -78,6 +78,5 @@ function byYear(items: typeof videos) {
         </>
       )}
     </section>
-    <Drip uid="videos" />
   </main>
 </Base>

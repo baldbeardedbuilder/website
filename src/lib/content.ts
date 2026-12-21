@@ -1,5 +1,5 @@
 /*
-  The bridge between the content submodule and the topic first URLs.
+  The bridge between the content submodule, topic listings, and content URLs.
 
   Content lives in michaeljolley/content and is read only from here. taxonomy.json says
   which topic owns each item and what its slug is. Nothing else in the site should read

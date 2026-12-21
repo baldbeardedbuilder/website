@@ -8,7 +8,8 @@
       "reviewed": false,
       "title": "10 VS Code Extensions You Need Today",
       "slug": "10-visual-studio-code-extensions-you-need-today",
-      "url": "/vscode/10-visual-studio-code-extensions-you-need-today/"
+      "url": "/blog/10-visual-studio-code-extensions-you-need-today/",
+      "legacyTopicUrl": "/vscode/10-visual-studio-code-extensions-you-need-today/"
     },
     "blog:adding-command-aliases-to-power-shell": {
       "primaryTopic": "windows",
@@ -19,7 +20,8 @@
       "reviewed": false,
       "title": "Adding command aliases to Powershell",
       "slug": "adding-command-aliases-to-power-shell",
-      "url": "/windows/adding-command-aliases-to-power-shell/"
+      "url": "/blog/adding-command-aliases-to-power-shell/",
+      "legacyTopicUrl": "/windows/adding-command-aliases-to-power-shell/"
     },
     "blog:adding-hateoas-to-an-asp-net-core-api": {
       "primaryTopic": "aspnetcore",
@@ -32,7 +34,8 @@
       "reviewed": false,
       "title": "Adding HATEOAS to an ASP.NET Core API",
       "slug": "adding-hateoas-to-an-asp-net-core-api",
-      "url": "/aspnetcore/adding-hateoas-to-an-asp-net-core-api/"
+      "url": "/blog/adding-hateoas-to-an-asp-net-core-api/",
+      "legacyTopicUrl": "/aspnetcore/adding-hateoas-to-an-asp-net-core-api/"
     },
     "blog:alias-any-type-in-csharp-12": {
       "primaryTopic": "csharp",
@@ -43,7 +46,8 @@
       "reviewed": false,
       "title": "Alias any Type with C# 12",
       "slug": "alias-any-type-in-csharp-12",
-      "url": "/csharp/alias-any-type-in-csharp-12/"
+      "url": "/blog/alias-any-type-in-csharp-12/",
+      "legacyTopicUrl": "/csharp/alias-any-type-in-csharp-12/"
     },
     "blog:automating-release-notes-with-git-hub-app-veyor-and-octopus-deploy": {
       "primaryTopic": "cloud",
@@ -54,7 +58,8 @@
       "reviewed": false,
       "title": "Automating release notes with GitHub, AppVeyor and Octopus Deploy",
       "slug": "automating-release-notes-with-git-hub-app-veyor-and-octopus-deploy",
-      "url": "/cloud/automating-release-notes-with-git-hub-app-veyor-and-octopus-deploy/"
+      "url": "/blog/automating-release-notes-with-git-hub-app-veyor-and-octopus-deploy/",
+      "legacyTopicUrl": "/cloud/automating-release-notes-with-git-hub-app-veyor-and-octopus-deploy/"
     },
     "blog:building-404-pages-that-bring-joy": {
       "primaryTopic": "dev-life",
@@ -63,7 +68,8 @@
       "reviewed": false,
       "title": "Building 404 Pages That Bring Joy",
       "slug": "building-404-pages-that-bring-joy",
-      "url": "/dev-life/building-404-pages-that-bring-joy/"
+      "url": "/blog/building-404-pages-that-bring-joy/",
+      "legacyTopicUrl": "/dev-life/building-404-pages-that-bring-joy/"
     },
     "blog:building-a-discord-bot-to-improve-inclusive-language": {
       "primaryTopic": "dev-life",
@@ -76,7 +82,8 @@
       "reviewed": false,
       "title": "Building a Discord Bot to Improve Inclusive Language",
       "slug": "building-a-discord-bot-to-improve-inclusive-language",
-      "url": "/dev-life/building-a-discord-bot-to-improve-inclusive-language/"
+      "url": "/blog/building-a-discord-bot-to-improve-inclusive-language/",
+      "legacyTopicUrl": "/dev-life/building-a-discord-bot-to-improve-inclusive-language/"
     },
     "blog:building-my-ultimate-rustic-developers-desk": {
       "primaryTopic": "dev-life",
@@ -87,7 +94,8 @@
       "reviewed": false,
       "title": "Building my Ultimate Rustic Developers Desk",
       "slug": "building-my-ultimate-rustic-developers-desk",
-      "url": "/dev-life/building-my-ultimate-rustic-developers-desk/"
+      "url": "/blog/building-my-ultimate-rustic-developers-desk/",
+      "legacyTopicUrl": "/dev-life/building-my-ultimate-rustic-developers-desk/"
     },
     "blog:c-14s-unbound-generics-in-nameof-explained": {
       "primaryTopic": "csharp",
@@ -98,7 +106,8 @@
       "reviewed": false,
       "title": "C# 14's Unbound Generics in nameof Explained",
       "slug": "c-14s-unbound-generics-in-nameof-explained",
-      "url": "/csharp/c-14s-unbound-generics-in-nameof-explained/"
+      "url": "/blog/c-14s-unbound-generics-in-nameof-explained/",
+      "legacyTopicUrl": "/csharp/c-14s-unbound-generics-in-nameof-explained/"
     },
     "blog:choosing-between-blazor-server-or-web-assembly": {
       "primaryTopic": "blazor",
@@ -109,7 +118,8 @@
       "reviewed": false,
       "title": "Choosing Between Blazor Server or WebAssembly",
       "slug": "choosing-between-blazor-server-or-web-assembly",
-      "url": "/blazor/choosing-between-blazor-server-or-web-assembly/"
+      "url": "/blog/choosing-between-blazor-server-or-web-assembly/",
+      "legacyTopicUrl": "/blazor/choosing-between-blazor-server-or-web-assembly/"
     },
     "blog:choosing-between-dotnet-controllers-and-minimal-apis": {
       "primaryTopic": "aspnetcore",
@@ -122,7 +132,8 @@
       "reviewed": false,
       "title": "Choosing Between Controllers and Minimal API for .NET APIs",
       "slug": "choosing-between-dotnet-controllers-and-minimal-apis",
-      "url": "/aspnetcore/choosing-between-dotnet-controllers-and-minimal-apis/"
+      "url": "/blog/choosing-between-dotnet-controllers-and-minimal-apis/",
+      "legacyTopicUrl": "/aspnetcore/choosing-between-dotnet-controllers-and-minimal-apis/"
     },
     "blog:cleaner-joins-in-ef-core-10-with-leftjoin-and-rightjoin": {
       "primaryTopic": "data",
@@ -133,7 +144,8 @@
       "reviewed": false,
       "title": "Cleaner Joins in EF Core 10 with LeftJoin and RightJoin",
       "slug": "cleaner-joins-in-ef-core-10-with-leftjoin-and-rightjoin",
-      "url": "/data/cleaner-joins-in-ef-core-10-with-leftjoin-and-rightjoin/"
+      "url": "/blog/cleaner-joins-in-ef-core-10-with-leftjoin-and-rightjoin/",
+      "legacyTopicUrl": "/data/cleaner-joins-in-ef-core-10-with-leftjoin-and-rightjoin/"
     },
     "blog:code-of-conduct-and-contributions-in-public-repositories": {
       "primaryTopic": "github",
@@ -144,7 +156,8 @@
       "reviewed": false,
       "title": "Using a Code of Conduct and Contributing Guidelines in Public Repositories",
       "slug": "code-of-conduct-and-contributions-in-public-repositories",
-      "url": "/github/code-of-conduct-and-contributions-in-public-repositories/"
+      "url": "/blog/code-of-conduct-and-contributions-in-public-repositories/",
+      "legacyTopicUrl": "/github/code-of-conduct-and-contributions-in-public-repositories/"
     },
     "blog:communication-between-containers-using-docker-compose-in-windows": {
       "primaryTopic": "cloud",
@@ -157,7 +170,8 @@
       "reviewed": false,
       "title": "Communication between containers using docker compose in Windows",
       "slug": "communication-between-containers-using-docker-compose-in-windows",
-      "url": "/cloud/communication-between-containers-using-docker-compose-in-windows/"
+      "url": "/blog/communication-between-containers-using-docker-compose-in-windows/",
+      "legacyTopicUrl": "/cloud/communication-between-containers-using-docker-compose-in-windows/"
     },
     "blog:cross-platform-nuget-dotnet": {
       "primaryTopic": "csharp",
@@ -168,7 +182,8 @@
       "reviewed": false,
       "title": "Building a Cross Platform NuGet Package",
       "slug": "cross-platform-nuget-dotnet",
-      "url": "/csharp/cross-platform-nuget-dotnet/"
+      "url": "/blog/cross-platform-nuget-dotnet/",
+      "legacyTopicUrl": "/csharp/cross-platform-nuget-dotnet/"
     },
     "blog:current-twitch-live-coding-stream-setup": {
       "primaryTopic": "dev-life",
@@ -179,7 +194,8 @@
       "reviewed": false,
       "title": "Current Twitch live-coding stream setup",
       "slug": "current-twitch-live-coding-stream-setup",
-      "url": "/dev-life/current-twitch-live-coding-stream-setup/"
+      "url": "/blog/current-twitch-live-coding-stream-setup/",
+      "legacyTopicUrl": "/dev-life/current-twitch-live-coding-stream-setup/"
     },
     "blog:ef-core-audit-logging-with-interceptors-that-do-not-clutter-your-dbcontext": {
       "primaryTopic": "data",
@@ -190,7 +206,8 @@
       "reviewed": false,
       "title": "EF Core Audit Logging with Interceptors that do not Clutter Your DbContext",
       "slug": "ef-core-audit-logging-with-interceptors-that-do-not-clutter-your-dbcontext",
-      "url": "/data/ef-core-audit-logging-with-interceptors-that-do-not-clutter-your-dbcontext/"
+      "url": "/blog/ef-core-audit-logging-with-interceptors-that-do-not-clutter-your-dbcontext/",
+      "legacyTopicUrl": "/data/ef-core-audit-logging-with-interceptors-that-do-not-clutter-your-dbcontext/"
     },
     "blog:ef-core-query-performance-tips-for-everyone": {
       "primaryTopic": "data",
@@ -199,7 +216,8 @@
       "reviewed": false,
       "title": "EF Core Query Performance Tips for Everyone",
       "slug": "ef-core-query-performance-tips-for-everyone",
-      "url": "/data/ef-core-query-performance-tips-for-everyone/"
+      "url": "/blog/ef-core-query-performance-tips-for-everyone/",
+      "legacyTopicUrl": "/data/ef-core-query-performance-tips-for-everyone/"
     },
     "blog:email-phone-call-transcripts-with-twilio-studio-and-pipedream": {
       "primaryTopic": "cloud",
@@ -210,7 +228,8 @@
       "reviewed": false,
       "title": "How to Email Phone Call Transcripts with Twilio Studio and Pipedream",
       "slug": "email-phone-call-transcripts-with-twilio-studio-and-pipedream",
-      "url": "/cloud/email-phone-call-transcripts-with-twilio-studio-and-pipedream/"
+      "url": "/blog/email-phone-call-transcripts-with-twilio-studio-and-pipedream/",
+      "legacyTopicUrl": "/cloud/email-phone-call-transcripts-with-twilio-studio-and-pipedream/"
     },
     "blog:environment-variables-in-azure-functions-with-key-vault": {
       "primaryTopic": "cloud",
@@ -221,7 +240,8 @@
       "reviewed": false,
       "title": "Environment Variables in Azure Functions with Key Vault",
       "slug": "environment-variables-in-azure-functions-with-key-vault",
-      "url": "/cloud/environment-variables-in-azure-functions-with-key-vault/"
+      "url": "/blog/environment-variables-in-azure-functions-with-key-vault/",
+      "legacyTopicUrl": "/cloud/environment-variables-in-azure-functions-with-key-vault/"
     },
     "blog:field-unlocked-in-c-14-property-logic-without-the-boilerplate": {
       "primaryTopic": "csharp",
@@ -232,7 +252,8 @@
       "reviewed": false,
       "title": "Field Unlocked in C# 14: Property Logic Without the Boilerplate",
       "slug": "field-unlocked-in-c-14-property-logic-without-the-boilerplate",
-      "url": "/csharp/field-unlocked-in-c-14-property-logic-without-the-boilerplate/"
+      "url": "/blog/field-unlocked-in-c-14-property-logic-without-the-boilerplate/",
+      "legacyTopicUrl": "/csharp/field-unlocked-in-c-14-property-logic-without-the-boilerplate/"
     },
     "blog:five-di-anti-patterns-haunting-net-apps-and-how-to-fix-them": {
       "primaryTopic": "aspnetcore",
@@ -243,7 +264,8 @@
       "reviewed": false,
       "title": "Five DI Anti-Patterns Haunting .NET Apps and how to fix Them",
       "slug": "five-di-anti-patterns-haunting-net-apps-and-how-to-fix-them",
-      "url": "/aspnetcore/five-di-anti-patterns-haunting-net-apps-and-how-to-fix-them/"
+      "url": "/blog/five-di-anti-patterns-haunting-net-apps-and-how-to-fix-them/",
+      "legacyTopicUrl": "/aspnetcore/five-di-anti-patterns-haunting-net-apps-and-how-to-fix-them/"
     },
     "blog:from-layers-to-slices-how-i-ship-faster-aspnet-core-apis": {
       "primaryTopic": "aspnetcore",
@@ -254,7 +276,8 @@
       "reviewed": false,
       "title": "From Layers to Slices: How I Ship Faster ASP.NET Core APIs",
       "slug": "from-layers-to-slices-how-i-ship-faster-aspnet-core-apis",
-      "url": "/aspnetcore/from-layers-to-slices-how-i-ship-faster-aspnet-core-apis/"
+      "url": "/blog/from-layers-to-slices-how-i-ship-faster-aspnet-core-apis/",
+      "legacyTopicUrl": "/aspnetcore/from-layers-to-slices-how-i-ship-faster-aspnet-core-apis/"
     },
     "blog:from-sln-to-slnx-in-minutes-cleaner-diffs-faster-merges": {
       "primaryTopic": "windows",
@@ -265,7 +288,8 @@
       "reviewed": false,
       "title": "From sln to slnx in Minutes: Cleaner Diffs, Faster Merges",
       "slug": "from-sln-to-slnx-in-minutes-cleaner-diffs-faster-merges",
-      "url": "/windows/from-sln-to-slnx-in-minutes-cleaner-diffs-faster-merges/"
+      "url": "/blog/from-sln-to-slnx-in-minutes-cleaner-diffs-faster-merges/",
+      "legacyTopicUrl": "/windows/from-sln-to-slnx-in-minutes-cleaner-diffs-faster-merges/"
     },
     "blog:girls-who-code": {
       "primaryTopic": "dev-life",
@@ -276,7 +300,8 @@
       "reviewed": false,
       "title": "Girls Who Code",
       "slug": "girls-who-code",
-      "url": "/dev-life/girls-who-code/"
+      "url": "/blog/girls-who-code/",
+      "legacyTopicUrl": "/dev-life/girls-who-code/"
     },
     "blog:how-net-10-speeds-up-api-validation-without-code-changes": {
       "primaryTopic": "aspnetcore",
@@ -287,7 +312,8 @@
       "reviewed": false,
       "title": "How .NET 10 speeds up API validation without code changes",
       "slug": "how-net-10-speeds-up-api-validation-without-code-changes",
-      "url": "/aspnetcore/how-net-10-speeds-up-api-validation-without-code-changes/"
+      "url": "/blog/how-net-10-speeds-up-api-validation-without-code-changes/",
+      "legacyTopicUrl": "/aspnetcore/how-net-10-speeds-up-api-validation-without-code-changes/"
     },
     "blog:how-to-update-notion-cover-image-with-javascript": {
       "primaryTopic": "cloud",
@@ -300,7 +326,8 @@
       "reviewed": false,
       "title": "Updating Notion Cover Images with Pipedream and JavaScript",
       "slug": "how-to-update-notion-cover-image-with-javascript",
-      "url": "/cloud/how-to-update-notion-cover-image-with-javascript/"
+      "url": "/blog/how-to-update-notion-cover-image-with-javascript/",
+      "legacyTopicUrl": "/cloud/how-to-update-notion-cover-image-with-javascript/"
     },
     "blog:how-to-use-whisper-openais-speech-recognition-model-in-1-minute": {
       "primaryTopic": "copilot-ai",
@@ -311,7 +338,8 @@
       "reviewed": false,
       "title": "Try Whisper: OpenAI's Speech Recognition Model in 1 Minute",
       "slug": "how-to-use-whisper-openais-speech-recognition-model-in-1-minute",
-      "url": "/copilot-ai/how-to-use-whisper-openais-speech-recognition-model-in-1-minute/"
+      "url": "/blog/how-to-use-whisper-openais-speech-recognition-model-in-1-minute/",
+      "legacyTopicUrl": "/copilot-ai/how-to-use-whisper-openais-speech-recognition-model-in-1-minute/"
     },
     "blog:integrating-notion-with-astro-sites": {
       "primaryTopic": "dev-life",
@@ -321,7 +349,8 @@
       "title": "Integrating a Notion Database with an Astro Site",
       "note": "No topic covers Astro or front end web. Same gap as the Apollo post.",
       "slug": "integrating-notion-with-astro-sites",
-      "url": "/dev-life/integrating-notion-with-astro-sites/"
+      "url": "/blog/integrating-notion-with-astro-sites/",
+      "legacyTopicUrl": "/dev-life/integrating-notion-with-astro-sites/"
     },
     "blog:less-prose-more-signal-a-c-guide-to-honest-logs": {
       "primaryTopic": "csharp",
@@ -332,7 +361,8 @@
       "reviewed": false,
       "title": "Less Prose, More Signal: a C# Guide to Honest Logs",
       "slug": "less-prose-more-signal-a-c-guide-to-honest-logs",
-      "url": "/csharp/less-prose-more-signal-a-c-guide-to-honest-logs/"
+      "url": "/blog/less-prose-more-signal-a-c-guide-to-honest-logs/",
+      "legacyTopicUrl": "/csharp/less-prose-more-signal-a-c-guide-to-honest-logs/"
     },
     "blog:live-coding-to-learn-share-and-encourage": {
       "primaryTopic": "dev-life",
@@ -343,7 +373,8 @@
       "reviewed": false,
       "title": "Live-Coding to Learn, Share and Encourage",
       "slug": "live-coding-to-learn-share-and-encourage",
-      "url": "/dev-life/live-coding-to-learn-share-and-encourage/"
+      "url": "/blog/live-coding-to-learn-share-and-encourage/",
+      "legacyTopicUrl": "/dev-life/live-coding-to-learn-share-and-encourage/"
     },
     "blog:making-a-man-lessons-learned-from-my-single-mother": {
       "primaryTopic": "dev-life",
@@ -354,7 +385,8 @@
       "reviewed": false,
       "title": "Making a Man: Lessons Learned from My Single Mother",
       "slug": "making-a-man-lessons-learned-from-my-single-mother",
-      "url": "/dev-life/making-a-man-lessons-learned-from-my-single-mother/"
+      "url": "/blog/making-a-man-lessons-learned-from-my-single-mother/",
+      "legacyTopicUrl": "/dev-life/making-a-man-lessons-learned-from-my-single-mother/"
     },
     "blog:measure-twice-allocate-once-faster-lists-in-net": {
       "primaryTopic": "csharp",
@@ -365,7 +397,8 @@
       "reviewed": false,
       "title": "Measure Twice Allocate Once: Faster Lists in .NET",
       "slug": "measure-twice-allocate-once-faster-lists-in-net",
-      "url": "/csharp/measure-twice-allocate-once-faster-lists-in-net/"
+      "url": "/blog/measure-twice-allocate-once-faster-lists-in-net/",
+      "legacyTopicUrl": "/csharp/measure-twice-allocate-once-faster-lists-in-net/"
     },
     "blog:minimal-cqrs-for-net-small-interfaces-big-clarity": {
       "primaryTopic": "csharp",
@@ -376,7 +409,8 @@
       "reviewed": false,
       "title": "Minimal CQRS for .NET: Small Interfaces, Big Clarity",
       "slug": "minimal-cqrs-for-net-small-interfaces-big-clarity",
-      "url": "/csharp/minimal-cqrs-for-net-small-interfaces-big-clarity/"
+      "url": "/blog/minimal-cqrs-for-net-small-interfaces-big-clarity/",
+      "legacyTopicUrl": "/csharp/minimal-cqrs-for-net-small-interfaces-big-clarity/"
     },
     "blog:primary-constructors-in-csharp-12-dotnet": {
       "primaryTopic": "csharp",
@@ -387,7 +421,8 @@
       "reviewed": false,
       "title": "Using Primary Constructors in C# 12 & .NET 8",
       "slug": "primary-constructors-in-csharp-12-dotnet",
-      "url": "/csharp/primary-constructors-in-csharp-12-dotnet/"
+      "url": "/blog/primary-constructors-in-csharp-12-dotnet/",
+      "legacyTopicUrl": "/csharp/primary-constructors-in-csharp-12-dotnet/"
     },
     "blog:repository-pattern-vs-dbcontext-in-entity-framework-core": {
       "primaryTopic": "data",
@@ -398,7 +433,8 @@
       "reviewed": false,
       "title": "Repository Pattern vs DbContext in Entity Framework Core",
       "slug": "repository-pattern-vs-dbcontext-in-entity-framework-core",
-      "url": "/data/repository-pattern-vs-dbcontext-in-entity-framework-core/"
+      "url": "/blog/repository-pattern-vs-dbcontext-in-entity-framework-core/",
+      "legacyTopicUrl": "/data/repository-pattern-vs-dbcontext-in-entity-framework-core/"
     },
     "blog:sealed-by-default-in-net-when-it-shines-and-when-it-bites": {
       "primaryTopic": "csharp",
@@ -409,7 +445,8 @@
       "reviewed": false,
       "title": "Sealed by Default in .NET: when it Shines and when it Bites",
       "slug": "sealed-by-default-in-net-when-it-shines-and-when-it-bites",
-      "url": "/csharp/sealed-by-default-in-net-when-it-shines-and-when-it-bites/"
+      "url": "/blog/sealed-by-default-in-net-when-it-shines-and-when-it-bites/",
+      "legacyTopicUrl": "/csharp/sealed-by-default-in-net-when-it-shines-and-when-it-bites/"
     },
     "blog:sentiment-analysis-with-opentok-and-azure-face-api": {
       "primaryTopic": "cloud",
@@ -420,7 +457,8 @@
       "reviewed": false,
       "title": "I See What You're Saying: Sentiment Analysis With OpenTok and Azure Face API",
       "slug": "sentiment-analysis-with-opentok-and-azure-face-api",
-      "url": "/cloud/sentiment-analysis-with-opentok-and-azure-face-api/"
+      "url": "/blog/sentiment-analysis-with-opentok-and-azure-face-api/",
+      "legacyTopicUrl": "/cloud/sentiment-analysis-with-opentok-and-azure-face-api/"
     },
     "blog:setting-up-raspberry-pi-for-use-in-kiosk-mode-with-chromium": {
       "primaryTopic": "dev-life",
@@ -431,7 +469,8 @@
       "reviewed": false,
       "title": "Setting up Raspberry Pi for use in kiosk mode with Chromium",
       "slug": "setting-up-raspberry-pi-for-use-in-kiosk-mode-with-chromium",
-      "url": "/dev-life/setting-up-raspberry-pi-for-use-in-kiosk-mode-with-chromium/"
+      "url": "/blog/setting-up-raspberry-pi-for-use-in-kiosk-mode-with-chromium/",
+      "legacyTopicUrl": "/dev-life/setting-up-raspberry-pi-for-use-in-kiosk-mode-with-chromium/"
     },
     "blog:smarter-error-handling-in-c-try-result-and-fewer-tears": {
       "primaryTopic": "csharp",
@@ -442,7 +481,8 @@
       "reviewed": false,
       "title": "Smarter Error Handling in C#: Try, Result and Fewer Tears",
       "slug": "smarter-error-handling-in-c-try-result-and-fewer-tears",
-      "url": "/csharp/smarter-error-handling-in-c-try-result-and-fewer-tears/"
+      "url": "/blog/smarter-error-handling-in-c-try-result-and-fewer-tears/",
+      "legacyTopicUrl": "/csharp/smarter-error-handling-in-c-try-result-and-fewer-tears/"
     },
     "blog:stop-breaking-clocks-in-aspnet-core-with-utc-and-timezoneinfo": {
       "primaryTopic": "aspnetcore",
@@ -453,7 +493,8 @@
       "reviewed": false,
       "title": "Stop Breaking Clocks in ASP.NET Core with UTC and TimeZoneInfo",
       "slug": "stop-breaking-clocks-in-aspnet-core-with-utc-and-timezoneinfo",
-      "url": "/aspnetcore/stop-breaking-clocks-in-aspnet-core-with-utc-and-timezoneinfo/"
+      "url": "/blog/stop-breaking-clocks-in-aspnet-core-with-utc-and-timezoneinfo/",
+      "legacyTopicUrl": "/aspnetcore/stop-breaking-clocks-in-aspnet-core-with-utc-and-timezoneinfo/"
     },
     "blog:stop-guessing-types-in-c-typeof-gettype-and-isassignablefrom-explained": {
       "primaryTopic": "csharp",
@@ -464,7 +505,8 @@
       "reviewed": false,
       "title": "Stop Guessing Types in C#: typeof, GetType and IsAssignableFrom Explained",
       "slug": "stop-guessing-types-in-c-typeof-gettype-and-isassignablefrom-explained",
-      "url": "/csharp/stop-guessing-types-in-c-typeof-gettype-and-isassignablefrom-explained/"
+      "url": "/blog/stop-guessing-types-in-c-typeof-gettype-and-isassignablefrom-explained/",
+      "legacyTopicUrl": "/csharp/stop-guessing-types-in-c-typeof-gettype-and-isassignablefrom-explained/"
     },
     "blog:stop-parallelizing-everything-a-practical-guide-to-parallelforeach": {
       "primaryTopic": "csharp",
@@ -475,7 +517,8 @@
       "reviewed": false,
       "title": "Stop Parallelizing Everything: A Practical Guide to Parallel.ForEach",
       "slug": "stop-parallelizing-everything-a-practical-guide-to-parallelforeach",
-      "url": "/csharp/stop-parallelizing-everything-a-practical-guide-to-parallelforeach/"
+      "url": "/blog/stop-parallelizing-everything-a-practical-guide-to-parallelforeach/",
+      "legacyTopicUrl": "/csharp/stop-parallelizing-everything-a-practical-guide-to-parallelforeach/"
     },
     "blog:stop-sprinkling-async-on-everything-in-aspnet-core": {
       "primaryTopic": "csharp",
@@ -486,7 +529,8 @@
       "reviewed": false,
       "title": "Stop sprinkling async on everything in ASP.NET Core",
       "slug": "stop-sprinkling-async-on-everything-in-aspnet-core",
-      "url": "/csharp/stop-sprinkling-async-on-everything-in-aspnet-core/"
+      "url": "/blog/stop-sprinkling-async-on-everything-in-aspnet-core/",
+      "legacyTopicUrl": "/csharp/stop-sprinkling-async-on-everything-in-aspnet-core/"
     },
     "blog:tame-configuration-in-aspnet-core-with-ivalidateoptions": {
       "primaryTopic": "aspnetcore",
@@ -497,7 +541,8 @@
       "reviewed": false,
       "title": "Tame Configuration in ASP.NET Core with IValidateOptions",
       "slug": "tame-configuration-in-aspnet-core-with-ivalidateoptions",
-      "url": "/aspnetcore/tame-configuration-in-aspnet-core-with-ivalidateoptions/"
+      "url": "/blog/tame-configuration-in-aspnet-core-with-ivalidateoptions/",
+      "legacyTopicUrl": "/aspnetcore/tame-configuration-in-aspnet-core-with-ivalidateoptions/"
     },
     "blog:taming-app-settings-in-net-with-the-options-pattern": {
       "primaryTopic": "csharp",
@@ -508,7 +553,8 @@
       "reviewed": false,
       "title": "Taming App Settings in .NET with the Options Pattern",
       "slug": "taming-app-settings-in-net-with-the-options-pattern",
-      "url": "/csharp/taming-app-settings-in-net-with-the-options-pattern/"
+      "url": "/blog/taming-app-settings-in-net-with-the-options-pattern/",
+      "legacyTopicUrl": "/csharp/taming-app-settings-in-net-with-the-options-pattern/"
     },
     "blog:the-traps-of-nullable-in-c-sharp": {
       "primaryTopic": "csharp",
@@ -519,7 +565,8 @@
       "reviewed": false,
       "title": "The Traps of Nullable<T> in C#: a Practical Guide with Tiny Examples",
       "slug": "the-traps-of-nullable-in-c-sharp",
-      "url": "/csharp/the-traps-of-nullable-in-c-sharp/"
+      "url": "/blog/the-traps-of-nullable-in-c-sharp/",
+      "legacyTopicUrl": "/csharp/the-traps-of-nullable-in-c-sharp/"
     },
     "blog:unit-of-work-with-entity-framework-core-done-right": {
       "primaryTopic": "data",
@@ -530,7 +577,8 @@
       "reviewed": false,
       "title": "Unit of Work with Entity Framework Core Done Right",
       "slug": "unit-of-work-with-entity-framework-core-done-right",
-      "url": "/data/unit-of-work-with-entity-framework-core-done-right/"
+      "url": "/blog/unit-of-work-with-entity-framework-core-done-right/",
+      "legacyTopicUrl": "/data/unit-of-work-with-entity-framework-core-done-right/"
     },
     "blog:using-apollo-to-query-graph-ql-from-node-js": {
       "primaryTopic": "dev-life",
@@ -540,7 +588,8 @@
       "title": "Using Apollo to Query GraphQL from Node.js",
       "note": "No topic covers Node and GraphQL. Filed under dev-life as the least wrong home. See the topic coverage gap.",
       "slug": "using-apollo-to-query-graph-ql-from-node-js",
-      "url": "/dev-life/using-apollo-to-query-graph-ql-from-node-js/"
+      "url": "/blog/using-apollo-to-query-graph-ql-from-node-js/",
+      "legacyTopicUrl": "/dev-life/using-apollo-to-query-graph-ql-from-node-js/"
     },
     "blog:using-auto-mapper-with-asp-net-core-3": {
       "primaryTopic": "aspnetcore",
@@ -551,7 +600,8 @@
       "reviewed": false,
       "title": "Using AutoMapper with ASP.NET Core 3",
       "slug": "using-auto-mapper-with-asp-net-core-3",
-      "url": "/aspnetcore/using-auto-mapper-with-asp-net-core-3/"
+      "url": "/blog/using-auto-mapper-with-asp-net-core-3/",
+      "legacyTopicUrl": "/aspnetcore/using-auto-mapper-with-asp-net-core-3/"
     },
     "blog:using-azure-file-storage-as-container-volume-mounts-in-app-services": {
       "primaryTopic": "cloud",
@@ -562,7 +612,8 @@
       "reviewed": false,
       "title": "Using Azure File Storage as Container Volume Mounts in App Services",
       "slug": "using-azure-file-storage-as-container-volume-mounts-in-app-services",
-      "url": "/cloud/using-azure-file-storage-as-container-volume-mounts-in-app-services/"
+      "url": "/blog/using-azure-file-storage-as-container-volume-mounts-in-app-services/",
+      "legacyTopicUrl": "/cloud/using-azure-file-storage-as-container-volume-mounts-in-app-services/"
     },
     "blog:using-netlify-functions-faunadb-for-short-urls": {
       "primaryTopic": "cloud",
@@ -573,7 +624,8 @@
       "reviewed": false,
       "title": "Creating Short URLs with Netlify Functions and FaunaDb",
       "slug": "using-netlify-functions-faunadb-for-short-urls",
-      "url": "/cloud/using-netlify-functions-faunadb-for-short-urls/"
+      "url": "/blog/using-netlify-functions-faunadb-for-short-urls/",
+      "legacyTopicUrl": "/cloud/using-netlify-functions-faunadb-for-short-urls/"
     },
     "blog:using-polywork-to-break-unconscious-biases": {
       "primaryTopic": "dev-life",
@@ -584,7 +636,8 @@
       "reviewed": false,
       "title": "Using Polywork to Break My Unconscious Biases",
       "slug": "using-polywork-to-break-unconscious-biases",
-      "url": "/dev-life/using-polywork-to-break-unconscious-biases/"
+      "url": "/blog/using-polywork-to-break-unconscious-biases/",
+      "legacyTopicUrl": "/dev-life/using-polywork-to-break-unconscious-biases/"
     },
     "blog:using-sql-server-in-docker-containers-for-basic-tasks": {
       "primaryTopic": "cloud",
@@ -595,7 +648,8 @@
       "reviewed": false,
       "title": "Using SQL Server in Docker containers for basic tasks",
       "slug": "using-sql-server-in-docker-containers-for-basic-tasks",
-      "url": "/cloud/using-sql-server-in-docker-containers-for-basic-tasks/"
+      "url": "/blog/using-sql-server-in-docker-containers-for-basic-tasks/",
+      "legacyTopicUrl": "/cloud/using-sql-server-in-docker-containers-for-basic-tasks/"
     },
     "blog:virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples": {
       "primaryTopic": "csharp",
@@ -606,7 +660,8 @@
       "reviewed": false,
       "title": "Virtual vs Override vs Partial in C# Explained with Small Runnable Examples",
       "slug": "virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples",
-      "url": "/csharp/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/"
+      "url": "/blog/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/",
+      "legacyTopicUrl": "/csharp/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/"
     },
     "blog:yield-return-vs-return-in-c-when-to-stream-and-when-to-deliver": {
       "primaryTopic": "csharp",
@@ -617,7 +672,8 @@
       "reviewed": false,
       "title": "Yield return vs return in C#: when to stream and when to deliver",
       "slug": "yield-return-vs-return-in-c-when-to-stream-and-when-to-deliver",
-      "url": "/csharp/yield-return-vs-return-in-c-when-to-stream-and-when-to-deliver/"
+      "url": "/blog/yield-return-vs-return-in-c-when-to-stream-and-when-to-deliver/",
+      "legacyTopicUrl": "/csharp/yield-return-vs-return-in-c-when-to-stream-and-when-to-deliver/"
     },
     "videos:-uGeyE1TSs8": {
       "primaryTopic": "vscode",

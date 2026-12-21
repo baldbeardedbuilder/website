@@ -8,17 +8,22 @@
 
   If a claim here stops matching the code, the code wins and this page is wrong. The
   places to check are src/lib/likes.ts for the like token and address hash,
-  src/components/VideoEmbed.astro for YouTube, src/components/Drip.astro for the
-  newsletter, and src/layouts/Base.astro for the fonts.
+  src/components/VideoEmbed.astro for YouTube, and src/layouts/Base.astro for the fonts.
 */
-import Base from '../layouts/Base.astro';
-import { SITE } from '../config/site';
+import GitHubPolicy from '../components/GitHubPolicy.astro';
+import { EXTERNAL, SITE } from '../config/site';
+import { isGitHubPreview, siteHref } from '../lib/github-preview';
 
-const lastChanged = new Date(SITE.privacyUpdated).toLocaleDateString('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric'
-});
+const outline = {
+  'what-i-hold': 'What I hold, and how to get rid of it',
+  likes: 'The like button, in detail',
+  'other-services': 'Who else your browser talks to',
+  'retired-features': 'Records from retired features',
+  newsletter: 'Newsletter',
+  location: 'Where you live',
+  children: 'Children',
+  updates: 'When this changes'
+};
 
 /*
   One row per thing the site stores about a person, so somebody can find the one they
@@ -49,160 +54,139 @@ const held = [
 ];
 ---
 
-<Base
+<GitHubPolicy
   title="Privacy"
+  heading="You can read this whole site without telling me anything."
   description="What this site stores about you, why, and how to get rid of it. Short, because there is not much."
+  updated={SITE.privacyUpdated}
+  {outline}
 >
-  <main id="main">
-    <div class="shell read">
-      <aside class="rail">
-        <dl>
-          <div><dt>Who runs this</dt><dd><a href="/about/">Michael Jolley</a></dd></div>
-          <div><dt>Ad trackers</dt><dd>None</dd></div>
-          <div><dt>Last changed</dt><dd>{lastChanged}</dd></div>
-        </dl>
-      </aside>
+  <Fragment slot="details">
+    <section class="gh-issue-meta">
+      <h2>Who runs this</h2>
+      <p>{isGitHubPreview(Astro.url.pathname) ? 'Michael Jolley' : <a href="/about/">Michael Jolley</a>}</p>
+    </section>
+    <section class="gh-issue-meta">
+      <h2>Ad trackers</h2>
+      <p>None</p>
+    </section>
+  </Fragment>
 
-      <article data-pagefind-body data-pagefind-filter="kind:page">
-        <header class="storyhead">
-          <span class="path">privacy</span>
-          <h1>
-            You can read this whole site
-            <span class="squiggle"><span>without telling me anything.</span></span>
-          </h1>
-          <p class="lede">
-            Reading needs no account, cookie banner, or consent dialog. Everything below
-            covers the small amount of data the site still uses, plus records left by
-            features that have been retired.
-          </p>
-        </header>
+  <p class="gh-issue-description">
+    Reading needs no account, cookie banner, or consent dialog. Everything below
+    covers the small amount of data the site still uses, plus records left by
+    features that have been retired.
+  </p>
+  <div class="callout">
+    <span class="tag">The short version</span>
+    <p>
+      I keep the least I can get away with, and I never sell it. If an old record
+      still belongs to you, email me and I will remove it.
+    </p>
+  </div>
 
-        <div class="prose privacy-body">
-          <div class="callout">
-            <span class="tag">The short version</span>
-            <p>
-              I keep the least I can get away with, and I never sell it. If an old record
-              still belongs to you, email me and I will remove it.
-            </p>
-          </div>
+  <h2 id="what-i-hold">{outline['what-i-hold']}</h2>
+  <p>
+    Nothing in this table exists until you do the thing in the second column.
+  </p>
 
-          <h2>What I hold, and how to get rid of it</h2>
-          <p>
-            Nothing in this table exists until you do the thing in the second column.
-          </p>
+  <div class="crows privacy-rows">
+    {held.map((h) => (
+      <div class="crow">
+        <span class="eyebrow">{h.tag}</span>
+        <div>
+          <h3>{h.what}</h3>
+          <p><b>Created when:</b> {h.when}</p>
+          <p><b>Why:</b> {h.why}</p>
+          <p><b>Getting rid of it:</b> {h.gone}</p>
         </div>
+      </div>
+    ))}
+  </div>
 
-        <div class="crows privacy-rows">
-          {
-            held.map((h) => (
-              <div class="crow">
-                <span class="eyebrow">{h.tag}</span>
-                <div>
-                  <h3>{h.what}</h3>
-                  <p><b>Created when:</b> {h.when}</p>
-                  <p><b>Why:</b> {h.why}</p>
-                  <p><b>Getting rid of it:</b> {h.gone}</p>
-                </div>
-              </div>
-            ))
-          }
-        </div>
+  <h2 id="likes">{outline.likes}</h2>
+  <p>
+    Likes need no account, which means the site has to recognise a browser somehow
+    or the count is meaningless. It does two things. It puts a random identifier in
+    a cookie, which knows nothing about you beyond being the same browser as last
+    time. And it runs your address through a keyed hash and keeps only the result,
+    which is 32 characters that cannot be turned back into an address and cannot be
+    compared against anybody else's records.
+  </p>
+  <p>
+    I want to be straight about the second one rather than hide behind the word
+    hashed: your address is briefly in memory on my server at the moment you press
+    the button, the same as it is for every request to every website. What is
+    different is that it is never written down. Change the key and the site forgets
+    which browsers liked what, permanently, which is the property that makes it a
+    dedupe token rather than a record of where readers live.
+  </p>
 
-        <div class="prose privacy-tail">
-          <h2>The like button, in detail</h2>
-          <p>
-            Likes need no account, which means the site has to recognise a browser somehow
-            or the count is meaningless. It does two things. It puts a random identifier in
-            a cookie, which knows nothing about you beyond being the same browser as last
-            time. And it runs your address through a keyed hash and keeps only the result,
-            which is 32 characters that cannot be turned back into an address and cannot be
-            compared against anybody else's records.
-          </p>
-          <p>
-            I want to be straight about the second one rather than hide behind the word
-            hashed: your address is briefly in memory on my server at the moment you press
-            the button, the same as it is for every request to every website. What is
-            different is that it is never written down. Change the key and the site forgets
-            which browsers liked what, permanently, which is the property that makes it a
-            dedupe token rather than a record of where readers live.
-          </p>
+  <h2 id="other-services">{outline['other-services']}</h2>
+  <p>
+    Fonts are served from this site, not from Google. There is no analytics script,
+    no advertising network, no session recorder, and no tag manager. The site sets
+    no cookie at all until you like something.
+  </p>
+  <p>
+    The exception, and it is a real one: video thumbnails are served by Google from <code>i.ytimg.com</code>,
+    so on any page showing a video your browser makes a request to Google to fetch
+    that image, and Google sees it. The player itself does not load until you press
+    play. At that point your browser connects to <code>youtube-nocookie.com</code>, and YouTube's rules
+    apply to the player.
+  </p>
+  <p>
+    The pages are hosted by Netlify and the database is Supabase. Both process
+    requests on my behalf, and neither gets that data to use for themselves.
+  </p>
 
-          <h2>Who else your browser talks to</h2>
-          <p>
-            Fonts are served from this site, not from Google. There is no analytics script,
-            no advertising network, no session recorder, and no tag manager. The site sets
-            no cookie at all until you like something.
-          </p>
-          <p>
-            The exception, and it is a real one: video thumbnails are served by Google from
-            <code>i.ytimg.com</code>, so on any page showing a video your browser makes a
-            request to Google to fetch that image, and Google sees it. The player itself
-            does not load until you press play. At that point your browser connects to
-            <code>youtube-nocookie.com</code>, and YouTube's rules apply to the player.
-          </p>
-          <p>
-            The pages are hosted by Netlify and the database is Supabase. Both process
-            requests on my behalf, and neither gets that data to use for themselves.
-          </p>
+  <h2 id="retired-features">{outline['retired-features']}</h2>
+  <p>
+    If you had an account, wrote a comment, or submitted a story before those
+    features were retired, an old record may still exist.{' '}
+    <a href={`mailto:${SITE.privacyEmail}`}>Email the privacy inbox</a> and I will
+    remove what belongs to you.
+  </p>
 
-          <h2>Records from retired features</h2>
-          <p>
-            If you had an account, wrote a comment, or submitted a story before those
-            features were retired, an old record may still exist.
-            <a href={`mailto:${SITE.privacyEmail}`}>Email the privacy inbox</a> and I will
-            remove what belongs to you.
-          </p>
+  <h2 id="newsletter">{outline.newsletter}</h2>
+  <p>
+    You can sign up on <a href={EXTERNAL.drip} target="_blank" rel="noopener noreferrer" title="Opens in a new tab">The .NET Drip website</a>.
+    This site no longer collects email addresses for the newsletter.
+    To unsubscribe, use the link in any issue.
+  </p>
 
-          <h2>Newsletter</h2>
-          <p>
-            The .NET Drip is opt in. Its signup box is the only place here that asks you to
-            type an email address. If you use it, that address goes to the Drip newsletter,
-            which I send from another service. Every issue carries its own unsubscribe link.
-          </p>
+  <h2 id="location">{outline.location}</h2>
+  <p>
+    If you are in the UK, the EU, or somewhere with similar law, you have rights to
+    see what I hold, correct it, take it elsewhere and have it deleted.{' '}
+    <a href={`mailto:${SITE.privacyEmail}`}>Email the privacy inbox</a> and I will do
+    it by hand.
+  </p>
 
-          <h2>Where you live</h2>
-          <p>
-            If you are in the UK, the EU, or somewhere with similar law, you have rights to
-            see what I hold, correct it, take it elsewhere and have it deleted.
-            <a href={`mailto:${SITE.privacyEmail}`}>Email the privacy inbox</a> and I will do
-            it by hand.
-          </p>
+  <h2 id="children">{outline.children}</h2>
+  <p>
+    This is a site about professional software. It is not aimed at children. The
+    newsletter is not intended for anyone under 16.
+  </p>
 
-          <h2>Children</h2>
-          <p>
-            This is a site about professional software. It is not aimed at children. The
-            newsletter is not intended for anyone under 16.
-          </p>
+  <h2 id="updates">{outline.updates}</h2>
+  <p>
+    The date is in the sidebar and it only moves when something actually changed.
+    If a change means I hold something new, that is not a quiet edit and I will say
+    so before it starts.
+  </p>
 
-          <h2>When this changes</h2>
-          <p>
-            The date is in the sidebar and it only moves when something actually changed.
-            If a change means I hold something new, that is not a quiet edit and I will say
-            so before it starts.
-          </p>
-        </div>
-
-        <div class="hero-actions privacy-acts">
-          <a class="btn primary" href={`mailto:${SITE.privacyEmail}`}>Ask about your data</a>
-          <a class="btn" href="/terms/">Terms</a>
-        </div>
-      </article>
-    </div>
-  </main>
-</Base>
+  <div class="hero-actions">
+    <a class="btn primary" href={`mailto:${SITE.privacyEmail}`}>Ask about your data</a>
+    <a class="btn" href={siteHref('/terms/', Astro.url.pathname)}>Terms</a>
+  </div>
+</GitHubPolicy>
 
 <style>
-  .privacy-body {
-    margin-top: 2rem;
-  }
   .privacy-rows .crow h3 {
     margin-bottom: 0.4rem;
   }
   .privacy-rows .crow p {
     margin: 0.2rem 0;
-  }
-  .privacy-tail,
-  .privacy-acts {
-    margin-top: 2.5rem;
   }
 </style>

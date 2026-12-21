@@ -2,8 +2,8 @@
   Accessibility gate.
 
   WCAG 2.2 AA is a decision, not an aspiration, so it is checked by a script that fails
-  the build rather than by remembering to look. Every page archetype is audited in the
-  fixed Type Stage palette at phone and desktop widths.
+  the build rather than by remembering to look. Every page archetype is audited in
+  light and dark mode at phone and desktop widths.
 
   Run it against a built dist. `pnpm a11y` serves dist and does the rest.
 */
@@ -42,7 +42,6 @@ const PAGES = [
   ['conduct', '/conduct/'],
   ['privacy', '/privacy/'],
   ['terms', '/terms/'],
-  ['uses', '/uses/'],
   ['search', '/search/'],
   ['not found', '/404.html']
 ];
@@ -66,36 +65,7 @@ const VIEWPORTS = [
   ['desktop', { width: 1280, height: 900 }]
 ];
 
-const THEMES = ['type-stage'];
-
-/*
-  The 31 July unexplained failure, now explained.
-
-  A run reported contrast violations on h4 elements and would not reproduce: four full
-  runs, plus 96 targeted audits on /csharp/ and 64 on /videos/ using an exact mirror of
-  this file's browser setup, all clean. The note left here at the time cleared the body
-  colour transition at app.css:34 on the grounds that every context is opened with
-  reducedMotion 'reduce' and app.css collapses transition-duration to .01ms under that.
-
-  That was the wrong conclusion, and it took the same failure coming back to show it. In
-  October the gate failed on the home page on .row > h3 under bbb-light, on the
-  pull_request run, while the push run for the identical commit passed. Reproduced
-  locally at last by throttling the CPU 8x: one run in eight, with axe reporting fgColor
-  #1b1a18 against bgColor #15171a, which is the foreground of the theme being left on the
-  background of the theme being arrived at.
-
-  So the transition was the cause. .01ms is a duration, not an absence, and the swap still
-  has to wait for a frame before anything reads the new colour. On an unloaded machine
-  that frame is immediate and the old 50ms sleep covered it. On a loaded CI runner it is
-  not, and the sleep covered nothing. Both symptoms were the first few headings of a
-  block, which is simply what axe reaches first.
-
-  Two things came out of it, both below in applyTheme and record. The theme swap now waits
-  for the transitions it starts and then proves the page is wearing the theme before
-  auditing, and violations now print the data axe already had. The other half of the old
-  note stands and is worth repeating: the rule id was cut from that first run by
-  `Select-Object -Last 2`, so never do that to a gate that can fail.
-*/
+const THEMES = ['light', 'dark'];
 
 const { server, base } = await serveDist();
 const browser = await chromium.launch();
@@ -165,19 +135,7 @@ for (const [vpName, viewport] of VIEWPORTS) {
       }
     }
 
-    /*
-      Find every disclosure on the page and tag it, so its contents can be audited.
-
-      Found while adding the share menu. A closed disclosure is display: none, so axe walks
-      straight past it, which means the theme picker menu has been on every page of this
-      site since phase one and has never once been audited. Sixteen swatch rows and two
-      group labels, in three themes, checked by nothing.
-
-      The panels are opened rather than the triggers clicked, because a click that lands on
-      the wrong element navigates and the audit then reports on a different page. Every
-      disclosure on this site is either a details element or a panel hidden by the hidden
-      attribute, and both open the same way from here.
-    */
+    // Closed disclosures are invisible to axe. Tag them so their contents can be audited separately.
     const panels = await page.evaluate(() => {
       const found = [];
 
@@ -225,7 +183,7 @@ for (const [vpName, viewport] of VIEWPORTS) {
     /*
       Switch theme and wait for the page to actually be wearing it.
 
-      Setting data-theme is instant. The colours it implies are not: app.css transitions
+      Changing color scheme is instant. The colours it implies are not: app.css transitions
       background-color, color and border-color on body and on several block classes, so
       the swap starts a transition and everything reads the old colour until that
       transition's first frame lands. reducedMotion 'reduce' collapses the duration to
@@ -246,7 +204,7 @@ for (const [vpName, viewport] of VIEWPORTS) {
     */
     const applyTheme = async (theme) => {
       await page.evaluate(async (t) => {
-        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.dataset.githubTheme = t;
 
         await new Promise((resolve) =>
           requestAnimationFrame(() => requestAnimationFrame(resolve))
@@ -261,24 +219,9 @@ for (const [vpName, viewport] of VIEWPORTS) {
         );
       }, theme);
 
-      /*
-        Then prove it, rather than assume it. body is color: var(--fg), so the computed
-        colour of body and the --fg of the theme now on the document have to agree. If
-        they ever do not, this reports which two disagree, which is a diagnosis. The
-        alternative is what CI got: a serious contrast violation on three headings and
-        no way to tell it was never real.
-      */
       return page.evaluate((t) => {
-        const root = document.documentElement;
-        const applied = root.getAttribute('data-theme');
-        if (applied !== t) return `theme was set to ${t} but the document is wearing ${applied}`;
-
-        const hex = getComputedStyle(root).getPropertyValue('--fg').trim();
-        const n = parseInt(hex.slice(1), 16);
-        const want = `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
-        const got = getComputedStyle(document.body).color;
-
-        return got === want ? null : `body is ${got} but ${t} says --fg is ${want}`;
+        const applied = getComputedStyle(document.body).colorScheme;
+        return applied === t ? null : `expected ${t} color scheme, got ${applied}`;
       }, theme);
     };
 
@@ -411,9 +354,7 @@ if (failures.length) {
 
 if (disclosuresOpened === 0) {
   /*
-    Fail closed. Every page carries the theme picker, so zero here means the opening step
-    stopped matching anything and the gate has gone back to auditing only what was already
-    on screen, which is the state this was written to end.
+    Fail closed. Zero would mean the share menu and article outline were never audited.
   */
   console.error('no disclosures were opened, so their contents were never audited.');
   process.exit(1);

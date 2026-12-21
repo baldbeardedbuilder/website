@@ -1,0 +1,55 @@
+---
+import { GITHUB_BLOG_SAMPLE, siteHref } from '../lib/github-preview';
+import type { ActivityItem } from '../lib/publishing-activity';
+import GitHubHomeIcon from './GitHubHomeIcon.astro';
+
+interface Props {
+  items: ActivityItem[];
+}
+
+const { items } = Astro.props;
+const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const months = Map.groupBy(items, (item) => monthFormat.format(item.date));
+function postHref(item: ActivityItem) {
+  if (item.kind === 'drip') return item.href;
+  return item.key === `blog:${GITHUB_BLOG_SAMPLE}` ? siteHref(item.href, Astro.url.pathname) : item.external ?? item.href;
+}
+const groups = {
+  article: { verb: 'Published', noun: 'article', icon: 'file' },
+  video: { verb: 'Posted', noun: 'video', icon: 'play' },
+  short: { verb: 'Posted', noun: 'short', icon: 'play' },
+  drip: { verb: 'Published', noun: '.NET Drip edition', icon: 'mail' }
+} as const;
+---
+
+{[...months].map(([month, rows]) => (
+  <div class="gh-timeline-month">
+    <h3>{month}</h3>
+    <div class="gh-timeline-events">
+      {[...Map.groupBy(rows, (item) => item.kind)].map(([kind, posts]) => {
+        const { verb, noun, icon } = groups[kind];
+        const newTab = kind === 'drip';
+        return (
+          <div class="gh-timeline-event">
+            <span class="gh-timeline-icon"><GitHubHomeIcon name={icon} /></span>
+            <h4>{verb} {posts.length} {noun}{posts.length === 1 ? '' : 's'}</h4>
+            <ul>
+              {posts.map((item) => (
+                <li class="gh-timeline-entry">
+                  <a
+                    href={postHref(item)}
+                    target={newTab ? '_blank' : undefined}
+                    rel={newTab ? 'noopener noreferrer' : undefined}
+                    title={newTab ? 'Opens in a new tab' : undefined}
+                  >{item.title}</a>
+                  <time datetime={item.date.toISOString()}>{dayFormat.format(item.date)}</time>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+))}

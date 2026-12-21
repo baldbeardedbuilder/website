@@ -1,6 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
+import GitHubPolicy from '../components/GitHubPolicy.astro';
 import { SITE } from '../config/site';
+import { GITHUB_ACTIVITY, isGitHubPreview, siteHref } from '../lib/github-preview';
 
 const consequences = [
   {
@@ -31,139 +32,118 @@ const consequences = [
   }
 ];
 
-const lastChanged = new Date(SITE.conductUpdated).toLocaleDateString('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric'
-});
+const outline = {
+  'in-practice': 'What that looks like in practice',
+  'what-does-not-belong': 'What does not belong here',
+  scope: 'Where this applies',
+  enforcement: 'What happens when somebody breaks the rule',
+  'if-i-get-it-wrong': 'If I get it wrong',
+  'if-its-about-me': "If it's about me"
+};
 ---
 
-<Base
+<GitHubPolicy
   title="Code of conduct"
+  heading="Be the person you'd want reading your worst commit."
   description="How people are expected to treat one another in the spaces Michael runs."
+  updated={SITE.conductUpdated}
+  {outline}
 >
-  <main id="main">
-    <div class="shell read">
-      <aside class="rail">
-        <dl>
-          <div><dt>Applies to</dt><dd>Spaces I run and direct contact</dd></div>
-          <div><dt>Enforced by</dt><dd><a href="/about/">Michael Jolley</a></dd></div>
-          <div><dt>Last changed</dt><dd>{lastChanged}</dd></div>
-        </dl>
-      </aside>
+  <Fragment slot="details">
+    <section class="gh-issue-meta">
+      <h2>Applies to</h2>
+      <p>Spaces I run and direct contact</p>
+    </section>
+    <section class="gh-issue-meta">
+      <h2>Enforced by</h2>
+      <p>{isGitHubPreview(Astro.url.pathname) ? 'Michael Jolley' : <a href="/about/">Michael Jolley</a>}</p>
+    </section>
+  </Fragment>
 
-      <article data-pagefind-body data-pagefind-filter="kind:page">
-        <header class="storyhead">
-          <span class="path">conduct</span>
-          <h1>
-            Be the person you'd want
-            <span class="squiggle"><span>reading your worst commit.</span></span>
-          </h1>
-          <p class="lede">
-            This site points to a few places where people build and learn together. Those
-            places only work when nobody has to brace for cruelty before joining in.
-          </p>
-        </header>
+  <p class="gh-issue-description">
+    This site points to a few places where people build and learn together. Those
+    places only work when nobody has to brace for cruelty before joining in.
+  </p>
+  <div class="callout">
+    <span class="tag">The rule</span>
+    <p>
+      Treat people like people. Critique the idea, code, or decision without treating
+      the person as the problem.
+    </p>
+  </div>
 
-        <div class="prose conduct-body">
-          <div class="callout">
-            <span class="tag">The rule</span>
-            <p>
-              Treat people like people. Critique the idea, code, or decision without treating
-              the person as the problem.
-            </p>
-          </div>
+  <h2 id="in-practice">{outline['in-practice']}</h2>
+  <p>
+    Be curious before you are certain. Ask about the constraints, explain the tradeoff
+    you see, and leave room for context you do not have.
+  </p>
+  <p>
+    Disagreement is welcome. Say what you think, show your work, and let the other
+    person make their own call. Winning the exchange is not the goal.
+  </p>
+  <p>
+    Respect names, pronouns, experience, privacy, and boundaries. Give credit when
+    somebody else's work helped you.
+  </p>
 
-          <h2>What that looks like in practice</h2>
-          <p>
-            Be curious before you are certain. Ask about the constraints, explain the tradeoff
-            you see, and leave room for context you do not have.
-          </p>
-          <p>
-            Disagreement is welcome. Say what you think, show your work, and let the other
-            person make their own call. Winning the exchange is not the goal.
-          </p>
-          <p>
-            Respect names, pronouns, experience, privacy, and boundaries. Give credit when
-            somebody else's work helped you.
-          </p>
+  <h2 id="what-does-not-belong">{outline['what-does-not-belong']}</h2>
+  <p>
+    Harassment, slurs, threats, stalking, intimidation, or unwanted sexual attention.
+    Nothing clever to say about these. They are out.
+  </p>
+  <p>
+    Publishing private information about somebody else. That includes addresses,
+    phone numbers, private messages, and anything shared in confidence.
+  </p>
+  <p>
+    Sustained disruption. Honest criticism is useful. Following somebody around,
+    piling on, or making it impossible for everyone else to participate is not.
+  </p>
+  <p>
+    Spam and disguised advertising. A useful link is fine. Turning every exchange
+    into a sales pitch is not.
+  </p>
 
-          <h2>What does not belong here</h2>
-          <p>
-            Harassment, slurs, threats, stalking, intimidation, or unwanted sexual attention.
-            Nothing clever to say about these. They are out.
-          </p>
-          <p>
-            Publishing private information about somebody else. That includes addresses,
-            phone numbers, private messages, and anything shared in confidence.
-          </p>
-          <p>
-            Sustained disruption. Honest criticism is useful. Following somebody around,
-            piling on, or making it impossible for everyone else to participate is not.
-          </p>
-          <p>
-            Spam and disguised advertising. A useful link is fine. Turning every exchange
-            into a sales pitch is not.
-          </p>
+  <h2 id="scope">{outline.scope}</h2>
+  <p>
+    This covers the spaces I control and direct contact connected to them. Behavior
+    elsewhere may matter when it creates a real safety problem here.
+  </p>
 
-          <h2>Where this applies</h2>
-          <p>
-            This covers the spaces I control and direct contact connected to them. Behavior
-            elsewhere may matter when it creates a real safety problem here.
-          </p>
+  <h2 id="enforcement">{outline.enforcement}</h2>
+  <p>
+    There is no committee. It is me. I usually start small, but this is not a promise
+    to walk through every step when somebody is in danger.
+  </p>
 
-          <h2>What happens when somebody breaks the rule</h2>
-          <p>
-            There is no committee. It is me. I usually start small, but this is not a promise
-            to walk through every step when somebody is in danger.
-          </p>
+  <div class="crows">
+    {consequences.map((c) => (
+      <div class="crow">
+        <span class={`sev sev-${c.sev}`}>{c.label}</span>
+        <div>
+          <h3>{c.what}</h3>
+          <p>{c.detail}</p>
         </div>
+      </div>
+    ))}
+  </div>
 
-        <div class="crows">
-          {
-            consequences.map((c) => (
-              <div class="crow">
-                <span class={`sev sev-${c.sev}`}>{c.label}</span>
-                <div>
-                  <h3>{c.what}</h3>
-                  <p>{c.detail}</p>
-                </div>
-              </div>
-            ))
-          }
-        </div>
+  <h2 id="if-i-get-it-wrong">{outline['if-i-get-it-wrong']}</h2>
+  <p>
+    <a href={`mailto:${SITE.conductEmail}`}>Email the conduct inbox</a>. I have
+    reversed moderation calls before and I will do it again. I will not argue about
+    somebody's safety in public.
+  </p>
 
-        <div class="prose conduct-tail">
-          <h2>If I get it wrong</h2>
-          <p>
-            <a href={`mailto:${SITE.conductEmail}`}>Email the conduct inbox</a>. I have
-            reversed moderation calls before and I will do it again. I will not argue about
-            somebody's safety in public.
-          </p>
+  <h2 id="if-its-about-me">{outline['if-its-about-me']}</h2>
+  <p>
+    I'm the one who runs this, which makes the conversation awkward. Email the conduct
+    inbox anyway. If you do not want me to handle it alone, say so and I will ask
+    somebody I trust to read it first.
+  </p>
 
-          <h2>If it's about me</h2>
-          <p>
-            I'm the one who runs this, which makes the conversation awkward. Email the conduct
-            inbox anyway. If you do not want me to handle it alone, say so and I will ask
-            somebody I trust to read it first.
-          </p>
-        </div>
-
-        <div class="hero-actions conduct-acts">
-          <a class="btn primary" href={`mailto:${SITE.conductEmail}`}>Email about conduct</a>
-          <a class="btn" href="/all/">Browse articles and videos</a>
-        </div>
-      </article>
-    </div>
-  </main>
-</Base>
-
-<style>
-  .conduct-body {
-    margin-top: 2rem;
-  }
-  .conduct-tail,
-  .conduct-acts {
-    margin-top: 2.5rem;
-  }
-</style>
+  <div class="hero-actions">
+    <a class="btn primary" href={`mailto:${SITE.conductEmail}`}>Email about conduct</a>
+    <a class="btn" href={siteHref(GITHUB_ACTIVITY, Astro.url.pathname)}>Browse articles and videos</a>
+  </div>
+</GitHubPolicy>

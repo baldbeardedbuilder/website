@@ -408,30 +408,6 @@ html:not(.js) .themer { display: none; }
    the same visual job of making the count secondary without dropping the contrast. */
 .chip .n { font-size: .6875rem; font-variant-numeric: tabular-nums; }
 
-/* ---------- drip ---------- */
-
-.drip {
-  display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center;
-  border: 1px solid var(--line); border-radius: var(--r);
-  background: var(--bg-raised);
-  padding: 2.25rem;
-}
-.drip h2 { font-size: 1.75rem; margin: .5rem 0 .75rem; max-width: 20ch; }
-.drip .promise {
-  font-family: var(--display); font-variation-settings: "SOFT" 28, "WONK" 1;
-  font-size: 1.75rem; line-height: 1.15; font-weight: 600;
-  color: var(--fg); margin: 0 0 .75rem; max-width: 24ch;
-}
-.drip p { color: var(--fg-dim); margin: 0; font-size: .9688rem; }
-.drip form { display: flex; gap: .5rem; }
-.drip input {
-  flex: 1; min-width: 0;
-  background: var(--bg); border: 1px solid var(--line); border-radius: var(--r);
-  color: var(--fg); font: inherit; font-size: .9375rem; padding: .65rem .8rem;
-}
-.drip input::placeholder { color: var(--fg-dim); }
-.drip .fine { font-family: var(--mono); font-size: .6875rem; color: var(--fg-dim); margin-top: .7rem; }
-
 /* ---------- reading layout ---------- */
 
 .read {
@@ -1181,7 +1157,6 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
   .grid { grid-template-columns: 1fr 1fr; }
   .grid > .card:last-child { grid-column: span var(--fill-2, 1); }
   .card.wide { grid-column: span 2; }
-  .drip { grid-template-columns: 1fr; gap: 1.75rem; }
   .masthead .shell { flex-wrap: wrap; height: auto; padding-top: .75rem; padding-bottom: .75rem; gap: .75rem 1.25rem; }
   .masthead nav { order: 3; width: 100%; margin-left: 0; }
   .nav {

@@ -1,24 +1,124 @@
 ---
 import Base from '../layouts/Base.astro';
+import GitHubHomeIcon from '../components/GitHubHomeIcon.astro';
+import Mark from '../components/Mark.astro';
+import { GITHUB_ACTIVITY, siteHref } from '../lib/github-preview';
+
+const hrefFor = (path: string) => siteHref(path, Astro.url.pathname);
 ---
 
-<Base title="Page not found" description="That page is not here." noindex={true}>
+<Base title="Page not found" description="Find your way back to articles, videos, and publishing activity." noindex={true}>
   <main id="main" class="not-found">
-    <div class="not-found-code" aria-hidden="true">404</div>
-    <img src="/images/type-stage/shrug.webp" alt="Michael Jolley shrugging" width="1600" height="1139" />
-    <div class="not-found-copy">
-      <span class="signal-label">Well, that did not compile.</span>
-      <h1>This page wandered off.</h1>
-      <p>The link may be old, the URL may have a typo, or I moved something and missed a redirect. Either way, there is plenty of useful stuff still here.</p>
-      <div class="not-found-actions">
-        <a class="button primary" href="/">Back home</a>
-        <a class="button secondary" href="/search/">Search the site</a>
+    <div class="not-found-panel">
+      <header class="not-found-bar">
+        <GitHubHomeIcon name="file" />
+        <span>Page not found</span>
+        <span class="not-found-code">404</span>
+      </header>
+      <div class="not-found-copy">
+        <div class="not-found-intro">
+          <div>
+            <h1>That page isn't here.</h1>
+            <p>The link might be old, or I might've missed a redirect. Try a topic or a few words from the title.</p>
+          </div>
+          <Mark class="not-found-mark" />
+        </div>
+        <form class="not-found-search" method="get" action={hrefFor('/search/')} role="search" aria-label="Find a page">
+          <label for="not-found-query">Search the site</label>
+          <div class="not-found-search-controls">
+            <input id="not-found-query" name="q" type="search" enterkeyhint="search" placeholder="Try Blazor or async" spellcheck="false" required />
+            <button type="submit" class="button primary">Search</button>
+          </div>
+        </form>
       </div>
-      <nav aria-label="Helpful links">
-        <a href="/articles/">Articles</a>
-        <a href="/videos/">Videos</a>
-        <a href="/topics/">Topics</a>
+      <nav class="not-found-actions" aria-label="Helpful links">
+        <a href={hrefFor('/')}><GitHubHomeIcon name="arrow-left" /> Back to overview</a>
+        <a href={hrefFor(GITHUB_ACTIVITY)}><GitHubHomeIcon name="activity" /> Browse activity</a>
       </nav>
     </div>
   </main>
 </Base>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('#not-found-query');
+  const slug = window.location.pathname.split('/').filter(Boolean).at(-1);
+  if (search && !search.value && slug && slug.length <= 100 && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$/i.test(slug)) {
+    search.value = slug.replaceAll('-', ' ');
+  }
+</script>
+
+<style>
+  .not-found {
+    width: min(100% - 2rem, 42rem);
+    margin-inline: auto;
+    padding-block: clamp(2rem, 7vw, 5rem);
+  }
+  .not-found-panel { border: 1px solid var(--gh-line); border-radius: var(--gh-radius); }
+  .not-found-bar {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .65rem 1rem;
+    border-bottom: 1px solid var(--gh-line);
+    border-radius: var(--gh-radius) var(--gh-radius) 0 0;
+    background: var(--gh-surface);
+    color: var(--gh-muted);
+    font-size: .875rem;
+    font-weight: 600;
+  }
+  .not-found-code {
+    margin-inline-start: auto;
+    padding: .1rem .5rem;
+    border: 1px solid var(--gh-line);
+    border-radius: 2rem;
+    font: 600 .8rem/1.4 var(--mono);
+  }
+  .not-found-copy { padding: clamp(1rem, 4vw, 2rem); }
+  .not-found-intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
+  .not-found-intro h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    letter-spacing: -.035em;
+  }
+  .not-found-intro p { margin: .55rem 0 0; color: var(--gh-muted); }
+  .not-found-intro :global(.not-found-mark) { flex: none; width: 4.5rem; color: var(--gh-muted); }
+  .not-found-search { margin-top: 1.5rem; }
+  .not-found-search label { display: block; margin-bottom: .45rem; font-weight: 600; }
+  .not-found-search-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+  .not-found-search input {
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: .45rem .65rem;
+    border: 1px solid var(--gh-line);
+    border-radius: var(--gh-radius);
+    background: var(--bg);
+    color: var(--gh-ink);
+    font: inherit;
+  }
+  .not-found-search input::placeholder { color: var(--gh-muted); opacity: 1; }
+  .not-found-search button {
+    padding: .45rem .85rem;
+    border-color: transparent;
+    font: 600 .875rem/1.3 var(--body);
+    text-transform: none;
+    cursor: pointer;
+  }
+  .not-found-search button:hover { filter: brightness(.92); }
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    padding: .25rem clamp(1rem, 4vw, 2rem);
+    border-top: 1px solid var(--gh-line);
+  }
+  .not-found-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 2.75rem;
+    font-size: .875rem;
+  }
+  @media (max-width: 34rem) {
+    .not-found-intro :global(.not-found-mark) { display: none; }
+  }
+</style>

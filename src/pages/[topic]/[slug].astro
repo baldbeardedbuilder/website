@@ -1,7 +1,8 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import FeedItem from '../../components/FeedItem.astro';
+import GitHubBlogDetail from '../../components/GitHubBlogDetail.astro';
+import RelatedContent from '../../components/RelatedContent.astro';
 import VideoEmbed from '../../components/VideoEmbed.astro';
 import LikeButton from '../../components/islands/LikeButton';
 import ShareMenu from '../../components/ShareMenu.astro';
@@ -31,7 +32,7 @@ export async function getStaticPaths() {
     if (!socialImage) throw new Error(`No social image generated for ${item.key}.`);
 
     return {
-      params: { topic: item.topic, slug: item.slug },
+      params: { topic: item.kind === 'article' ? 'blog' : item.topic, slug: item.slug },
       props: {
         item,
         socialImage,
@@ -43,9 +44,9 @@ export async function getStaticPaths() {
 
 type Post = Awaited<ReturnType<typeof getCollection<'blog'>>>[number];
 const { item, post, socialImage } = Astro.props as { item: Item; post?: Post; socialImage: string };
+if (item.kind === 'article' && !post) throw new Error(`Missing article content for ${item.key}.`);
 const pageUrl = item.url!;
 const topic = topicBySlug(item.topic)!;
-const Content = post ? (await render(post)).Content : null;
 const video = isVideoKind(item.kind);
 
 const dateLabel = item.date.toLocaleDateString('en-US', {
@@ -55,13 +56,6 @@ const dateLabel = item.date.toLocaleDateString('en-US', {
 });
 const alsoFiled = item.alsoFiled.map((slug) => topicBySlug(slug)).filter(Boolean);
 const transcript = video ? (await videoTranscripts()).get(item.key.slice(7)) : undefined;
-const related = (await pagedItems())
-  .filter((candidate) => candidate.key !== item.key && (
-    candidate.topic === item.topic ||
-    candidate.alsoFiled.includes(item.topic) ||
-    item.alsoFiled.includes(candidate.topic)
-  ))
-  .slice(0, 3);
 
 function timestamp(seconds: number): string {
   const whole = Math.floor(seconds);
@@ -84,16 +78,16 @@ const transcriptHint = transcript
     ? `${transcript.topicCount} ${transcript.topicCount === 1 ? 'topic' : 'topics'}`
     : `${transcript.paragraphCount} paragraphs`
   : '';
-const likes = await bakedLike('content', item.key);
+const likes = video ? await bakedLike('content', item.key) : 0;
 ---
 
+{post ? <GitHubBlogDetail item={item} post={post} socialImage={socialImage} /> : (
 <Base
   title={item.title}
   description={item.description || `${itemKindLabel(item.kind)} about ${topic.title}.`}
   active={video ? 'videos' : 'articles'}
   image={socialImage}
   noindex={item.draft}
-  canonical={post?.data.canonicalUrl}
 >
   <main
     id="main"
@@ -146,8 +140,6 @@ const likes = await bakedLike('content', item.key);
           </div>
         )}
 
-        {Content && <div class="prose"><Content /></div>}
-
         {transcript && (
           <details class="transcript">
             <summary>Transcript <span class="hint">{transcriptHint}</span></summary>
@@ -196,15 +188,7 @@ const likes = await bakedLike('content', item.key);
       </article>
     </div>
 
-    {related.length > 0 && (
-      <section class="related-content">
-        <header class="section-header">
-          <span>Keep going</span>
-          <h2>Related pieces.</h2>
-          <p>More from the same corner of the workbench.</p>
-        </header>
-        <div class="archive-list">{related.map((candidate) => <FeedItem item={candidate} />)}</div>
-      </section>
-    )}
+    <RelatedContent {item} />
   </main>
 </Base>
+)}

@@ -1,0 +1,85 @@
+---
+import type { ActivityItem } from '../lib/publishing-activity';
+import GitHubActivityCalendar from './GitHubActivityCalendar.astro';
+import GitHubActivityTimeline from './GitHubActivityTimeline.astro';
+
+interface Props {
+  items: ActivityItem[];
+}
+
+const { items } = Astro.props;
+const currentYear = new Date().getUTCFullYear();
+const byYear = Map.groupBy(items, (item) => item.date.getUTCFullYear());
+const years = [currentYear, ...[...byYear.keys()].filter((year) => year < currentYear).sort((a, b) => b - a)];
+---
+
+<section id="publishing-activity" class="gh-publishing" aria-label="Publishing activity">
+  <nav class="gh-activity-years" aria-label="Publishing years">
+    {years.map((year) => (
+      <a href={`#activity-${year}`}>{year}</a>
+    ))}
+  </nav>
+
+  <div class="gh-activity-panels">
+    {years.map((year) => {
+      const entries = byYear.get(year) ?? [];
+      const cutoff = entries[5]?.date.toISOString().slice(0, 7);
+      const recent = cutoff ? entries.filter((item) => item.date.toISOString().slice(0, 7) >= cutoff) : entries;
+      const older = entries.slice(recent.length);
+      return (
+        <div class="gh-activity-panel" id={`activity-${year}`}>
+          <GitHubActivityCalendar items={year === currentYear ? items : entries} year={year} />
+          <div class="gh-timeline">
+            <h2>Publishing activity</h2>
+            {recent.length > 0 ? <GitHubActivityTimeline items={recent} /> : <p>No posts published this year.</p>}
+            {older.length > 0 && (
+              <>
+                <div id={`older-activity-${year}`}>
+                  <GitHubActivityTimeline items={older} />
+                </div>
+                <button class="gh-home-button gh-activity-more" type="button" aria-controls={`older-activity-${year}`} hidden>
+                  Show more activity
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<script>
+  const years = [...document.querySelectorAll<HTMLAnchorElement>('.gh-activity-years a')];
+  const syncYears = () => {
+    const active = years.find((link) => link.hash === location.hash) ?? years[0];
+    for (const link of years) {
+      if (link === active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  window.addEventListener('hashchange', syncYears);
+  syncYears();
+
+  const MONTHS_PER_PAGE = 3;
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.gh-activity-more')) {
+    const older = document.getElementById(button.getAttribute('aria-controls') ?? '');
+    if (!older) continue;
+
+    const months = [...older.querySelectorAll<HTMLElement>('.gh-timeline-month')];
+    for (const month of months) month.hidden = true;
+    button.hidden = months.length === 0;
+
+    button.addEventListener('click', () => {
+      const batch = months.splice(0, MONTHS_PER_PAGE);
+      for (const month of batch) month.hidden = false;
+
+      const heading = batch[0]?.querySelector('h3');
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus();
+      }
+      button.hidden = months.length === 0;
+    });
+  }
+</script>
