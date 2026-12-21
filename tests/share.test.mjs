@@ -211,6 +211,15 @@ test('the mark component paints with currentColor and nothing else', () => {
   assert.match(mark, /aria-hidden="true"/);
 });
 
+test('detail rail share rows use the same foreground styling', () => {
+  const styles = read('src/styles/type-stage.css');
+  assert.match(
+    styles,
+    /\.detail-rail \.share-menu :is\(a, button\)\s*\{[^}]*color:\s*var\(--white\)/,
+    'the rail menu should apply the same text and icon colour to links and the copy button'
+  );
+});
+
 /*
   The defect decision 128 arrived with, kept out by a test rather than by memory.
 
