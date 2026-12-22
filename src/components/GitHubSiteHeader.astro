@@ -14,7 +14,7 @@ const hrefFor = (path: string) => siteHref(path, Astro.url.pathname);
 const links = [
   ['/', 'Overview', 'overview', 'book'],
   [GITHUB_ACTIVITY, 'Activity', 'activity', 'activity'],
-  ['/accountability/', 'Accountability', 'accountability', 'activity']
+  ['/accountability/', 'Accountability', 'accountability', 'target']
 ] as const;
 const current = (path: string, key: string) =>
   original === path ? 'page' : active === key ? 'location' : undefined;
