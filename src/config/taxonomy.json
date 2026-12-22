@@ -352,6 +352,17 @@
       "url": "/blog/integrating-notion-with-astro-sites/",
       "legacyTopicUrl": "/dev-life/integrating-notion-with-astro-sites/"
     },
+    "blog:keeping-myself-accountable-in-2027": {
+      "primaryTopic": "dev-life",
+      "alsoFiled": [],
+      "source": "keyword",
+      "confidence": 1,
+      "needsReview": true,
+      "reviewed": false,
+      "title": "Keeping Myself Accountable in 2027",
+      "slug": "keeping-myself-accountable-in-2027",
+      "url": "/blog/keeping-myself-accountable-in-2027/"
+    },
     "blog:less-prose-more-signal-a-c-guide-to-honest-logs": {
       "primaryTopic": "csharp",
       "alsoFiled": [],

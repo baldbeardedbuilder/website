@@ -13,7 +13,7 @@
 # Resolving from the id fixes it and stops the same rot recurring, because a
 # destination that stops existing now fails the build test instead of the visitor.
 
-# 283 explicit rules
+# 285 explicit rules
 
 /csharp/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/  /blog/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/    301!
 /csharp/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples   /blog/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/    301!
@@ -249,9 +249,11 @@
 /dev-life/building-404-pages-that-bring-joy                                          /blog/building-404-pages-that-bring-joy/                                             301!
 /posts/integrating-notion-with-astro-sites/                                          /blog/integrating-notion-with-astro-sites/                                           301!
 /posts/integrating-notion-with-astro-sites                                           /blog/integrating-notion-with-astro-sites/                                           301!
+/posts/keeping-myself-accountable-in-2027/                                           /blog/keeping-myself-accountable-in-2027/                                            301!
 /posts/using-automapper-with-dotnetcore-3/                                           /blog/using-auto-mapper-with-asp-net-core-3/                                         301!
 /csharp/the-traps-of-nullable-in-c-sharp/                                            /blog/the-traps-of-nullable-in-c-sharp/                                              301!
 /posts/building-404-pages-that-bring-joy/                                            /blog/building-404-pages-that-bring-joy/                                             301!
+/posts/keeping-myself-accountable-in-2027                                            /blog/keeping-myself-accountable-in-2027/                                            301!
 /posts/using-automapper-with-dotnetcore-3                                            /blog/using-auto-mapper-with-asp-net-core-3/                                         301!
 /csharp/the-traps-of-nullable-in-c-sharp                                             /blog/the-traps-of-nullable-in-c-sharp/                                              301!
 /posts/building-404-pages-that-bring-joy                                             /blog/building-404-pages-that-bring-joy/                                             301!
