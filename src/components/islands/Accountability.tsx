@@ -170,7 +170,9 @@ export default function Accountability() {
     setBusy(true); setMessageStatus('');
     try {
       await api('message', { body: { token: browserToken(), date: messageDate, name: values.get('name'), body: values.get('message') } });
-      form.reset(); setMessageStatus('Your message was sent for review.');
+      form.reset();
+      dialog.current?.close();
+      setCheerStatus('Your message was sent for review.');
     } catch (err) { setMessageStatus(err instanceof Error ? err.message : 'Could not send your message.'); }
     finally { setBusy(false); }
   }
