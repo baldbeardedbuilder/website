@@ -1,7 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import type { Database } from '../../../src/lib/supabase/database.types.ts';
 
-function serviceKey(): string | undefined {
+export function serviceKey(): string | undefined {
   const keys = Deno.env.get('SUPABASE_SECRET_KEYS');
   if (keys) {
     let parsed: unknown;

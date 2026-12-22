@@ -129,6 +129,42 @@ For local functions, put `LIKE_IP_SECRET=<long-random-value>` in the ignored fil
 `SUPABASE_SECRET_KEYS` map for its database service key; do not create a custom secret
 whose name starts with `SUPABASE_`.
 
+## Accountability tracker
+
+The tracker stores one row per date in `accountability_entries`. You can backfill a date
+or update any combination of prayer, steps, and weight. Missing fields are left alone;
+send `null` to clear one. Future dates use the `America/Chicago` calendar and are rejected.
+Exact weights and other recorded values are public.
+
+After provisioning the new v2 project and applying the migration chain, configure a
+dedicated high-entropy `ACCOUNTABILITY_UPDATE_SECRET` and `LIKE_IP_SECRET` as Edge Function
+secrets. With Supabase CLI v3, deploy only the function with
+`npx supabase@latest functions deploy accountability --remote=<ref> --no-verify-jwt --use-api`.
+The `--use-api` option bundles it without local Docker. This command does not apply
+database migrations. Keep the v2 migration chain away from the legacy project.
+Keep the update secret out of browser code, source control, and shell history. Rotate it
+by replacing the Supabase secret and the value in your local secret manager.
+
+For example, with the update secret already in an environment variable:
+
+```powershell
+$headers = @{ Authorization = "Bearer $env:ACCOUNTABILITY_UPDATE_SECRET"; apikey = $env:PUBLIC_SUPABASE_ANON_KEY; 'Content-Type' = 'application/json' }
+$body = @{ date = '2026-12-20'; prayer_completed = $true; steps = 10240; weight_lbs = 194.2 } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri "$env:PUBLIC_SUPABASE_URL/functions/v1/accountability?action=update" -Headers $headers -Body $body
+```
+
+Visitors can cheer the current Chicago date. The browser token and IP-based rate limits
+make casual repetition harder, but cannot prove one cheer per person. Messages are stored
+as plain text in `accountability_messages` with status `pending`. In the Supabase
+dashboard, review each message and change its status to `approved` or `rejected`, or
+delete it. Only approved messages and their counts are public. Clearing a day's metrics
+does not delete its cheers or messages. A day with a public cheer or approved message stays
+visible even without metrics.
+
+After the new project exists and its migration has been applied, run `pnpm types` against
+that project to regenerate the database types. No project has been linked or changed by
+this repository update.
+
 ## Things worth knowing
 
 **Disaster tables and notification database objects are retained but dormant from the

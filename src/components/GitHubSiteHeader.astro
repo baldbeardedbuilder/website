@@ -13,7 +13,8 @@ const { active, original } = Astro.props;
 const hrefFor = (path: string) => siteHref(path, Astro.url.pathname);
 const links = [
   ['/', 'Overview', 'overview', 'book'],
-  [GITHUB_ACTIVITY, 'Activity', 'activity', 'activity']
+  [GITHUB_ACTIVITY, 'Activity', 'activity', 'activity'],
+  ['/accountability/', 'Accountability', 'accountability', 'target']
 ] as const;
 const current = (path: string, key: string) =>
   original === path ? 'page' : active === key ? 'location' : undefined;
@@ -38,7 +39,7 @@ const current = (path: string, key: string) =>
   </div>
   <nav class="gh-site-tabs" aria-label="Profile sections">
     {links.map(([href, label, key, icon]) => (
-      <a href={hrefFor(href)} aria-current={current(href, key)}>
+      <a href={key === 'accountability' ? href : hrefFor(href)} aria-current={current(href, key)}>
         <GitHubHomeIcon name={icon} />{label}
       </a>
     ))}
