@@ -48,12 +48,13 @@
   color: var(--gh-ink); text-decoration: none;
 }
 .gh-homepage .gh-person-links a:is(:hover, :focus-visible) { color: var(--gh-link); text-decoration: underline; }
-.gh-person-links :is(.gh-icon-youtube, .gh-icon-twitch) {
+.gh-person-links :is(.gh-icon-youtube, .gh-icon-twitch, .gh-icon-x) {
   width: 1rem; height: 1rem; background: currentColor;
   mask: var(--gh-social-icon) center / contain no-repeat;
 }
 .gh-person-links .gh-icon-youtube { --gh-social-icon: url("/images/icons/youtube.svg"); }
 .gh-person-links .gh-icon-twitch { --gh-social-icon: url("/images/icons/twitch.svg"); }
+.gh-person-links .gh-icon-x { --gh-social-icon: url("/images/icons/x.svg"); }
 .gh-employers { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--gh-line); }
 .gh-homepage .gh-employers h2 { font-size: 1rem; }
 .gh-homepage .gh-employer-list { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .75rem; }
@@ -70,7 +71,7 @@
   mask: var(--employer-logo) center / contain no-repeat;
 }
 @media (forced-colors: active) {
-  .gh-person-links :is(.gh-icon-youtube, .gh-icon-twitch),
+  .gh-person-links :is(.gh-icon-youtube, .gh-icon-twitch, .gh-icon-x),
   .gh-employer-logo { forced-color-adjust: none; background: LinkText; }
 }
 .gh-readme-body { padding: clamp(1rem, 3vw, 1.65rem); }
