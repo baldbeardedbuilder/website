@@ -131,3 +131,6 @@ verify_jwt = false
 
 [functions.accountability]
 verify_jwt = false
+
+[functions.accountability-digest]
+verify_jwt = false
