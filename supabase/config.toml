@@ -128,3 +128,6 @@ verify_jwt = false
 
 [functions.share]
 verify_jwt = false
+
+[functions.accountability]
+verify_jwt = false

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Accountability from '../components/islands/Accountability';
+import '../styles/accountability.css';
+---
+<Base title="Accountability" description="Daily goals and progress." active="accountability">
+  <main id="main" class="accountability-page">
+    <noscript>JavaScript is required to load accountability activity.</noscript>
+    <Accountability client:load />
+  </main>
+</Base>

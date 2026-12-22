@@ -1,7 +1,7 @@
 const SUPABASE_URL = import.meta.env?.PUBLIC_SUPABASE_URL;
 const ANON_KEY = import.meta.env?.PUBLIC_SUPABASE_ANON_KEY;
 
-export type EdgeFunctionName = 'like' | 'comments' | 'share';
+export type EdgeFunctionName = 'like' | 'comments' | 'share' | 'accountability';
 
 export function edgeFunctionUrl(name: EdgeFunctionName): string | null {
   if (!SUPABASE_URL) return null;
