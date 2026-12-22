@@ -5,14 +5,14 @@ import { chicagoToday } from '../../lib/accountability';
 type Entry = { date: string; prayer_completed: boolean | null; steps: number | null; weight_lbs: number | string | null; cheers: number; messages: number };
 type Message = { display_name: string; body: string; created_at: string };
 type Cheer = { date: string; cheers: number; liked: boolean };
-type IconName = 'prayer' | 'steps' | 'weight' | 'heart';
+type IconName = 'prayer' | 'steps' | 'weight' | 'cheer';
 
 function Icon({ name }: { name: IconName }) {
-  const paths: Record<IconName, string> = {
+  if (name === 'cheer') return <span class="ac-cheer-icon" aria-hidden="true">🎉</span>;
+  const paths: Record<Exclude<IconName, 'cheer'>, string> = {
     prayer: 'M2.5 3.5c2-1 4-.8 5.5.5v9c-1.5-1.3-3.5-1.5-5.5-.5zM13.5 3.5c-2-1-4-.8-5.5.5v9c1.5-1.3 3.5-1.5 5.5-.5z',
     steps: 'M2.5 10.5c1-.2 1.8-1 2.2-2.1l1-2.4 2.1.5.1 2.1 3 1.1c1 .4 1.7 1.2 1.7 2.3v.5h-10z',
-    weight: 'M4 3h8a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 12 13H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 3zm1.5 3a2.5 2.5 0 0 1 5 0M8 6l1-1',
-    heart: 'M8 13.2 2.7 8.3a3.1 3.1 0 0 1 4.4-4.4L8 4.8l.9-.9a3.1 3.1 0 0 1 4.4 4.4z'
+    weight: 'M4 3h8a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 12 13H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 3zm1.5 3a2.5 2.5 0 0 1 5 0M8 6l1-1'
   };
   return <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d={paths[name]} /></svg>;
 }
@@ -101,7 +101,7 @@ function EntryRow({ entry }: { entry: Entry }) {
   }
   return <li class="ac-entry">
     <div class="ac-entry-date"><time dateTime={entry.date}>{formatDay(entry.date, { month: 'short', day: 'numeric' })}</time>
-      <span class="ac-count"><Icon name="heart" /> {entry.cheers} <span class="ac-sr">cheers</span></span>
+      <span class="ac-count"><Icon name="cheer" /> {entry.cheers} <span class="ac-sr">cheers</span></span>
       {entry.messages > 0 ? <button class="ac-message-count" type="button" onClick={toggle} aria-expanded={expanded} aria-controls={`messages-${entry.date}`}>{entry.messages} messages</button> : <span class="ac-count">0 messages</span>}
     </div>
     <div class="ac-entry-metrics">
@@ -186,7 +186,7 @@ export default function Accountability() {
   return <>
     <div class="ac-breadcrumb">baldbeardedbuilder / accountability <span>Public</span></div>
     <div class="ac-intro"><div><h1>Keeping myself accountable.</h1><p>I set a few goals for the year. Here's where I'm checking in, one day at a time.</p></div>
-      <button class="ac-button" type="button" disabled={!cheer || busy} aria-pressed={cheer?.liked} onClick={toggleCheer}><Icon name="heart" /> Cheer me on</button></div>
+      <button class="ac-button" type="button" disabled={!cheer || busy} aria-pressed={cheer?.liked} onClick={toggleCheer}><Icon name="cheer" /> Cheer me on</button></div>
     {status && <p role="status" class="ac-status">{status}</p>}
     {cheerStatus && <p role="status" class="ac-status">{cheerStatus}</p>}
     <section class="ac-goals" aria-label="Latest goal updates">
