@@ -138,8 +138,10 @@ Exact weights and other recorded values are public.
 
 After provisioning the new v2 project and applying the migration chain, configure a
 dedicated high-entropy `ACCOUNTABILITY_UPDATE_SECRET` and `LIKE_IP_SECRET` as Edge Function
-secrets. Deploy `accountability` with `supabase functions deploy accountability
---project-ref <ref>`. Never use the legacy project for this migration or function.
+secrets. With Supabase CLI v3, deploy only the function with
+`npx supabase@latest functions deploy accountability --remote=<ref> --no-verify-jwt --use-api`.
+The `--use-api` option bundles it without local Docker. This command does not apply
+database migrations. Keep the v2 migration chain away from the legacy project.
 Keep the update secret out of browser code, source control, and shell history. Rotate it
 by replacing the Supabase secret and the value in your local secret manager.
 
