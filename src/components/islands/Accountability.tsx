@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { browserToken, edgeApiConfigured, edgeFunctionUrl, edgeHeaders } from '../../lib/edge-api';
-import { chicagoToday } from '../../lib/accountability';
+import { chicagoTime, chicagoToday } from '../../lib/accountability';
 
-type Entry = { date: string; prayer_completed: boolean | null; steps: number | null; weight_lbs: number | string | null; cheers: number; messages: number };
+type Entry = { date: string; prayer_completed: boolean | null; steps: number | null; weight_lbs: number | string | null; updated_at: string; cheers: number; messages: number };
 type Message = { display_name: string; body: string; created_at: string };
 type Cheer = { date: string; cheers: number; liked: boolean };
 type IconName = 'prayer' | 'steps' | 'weight' | 'cheer';
@@ -191,7 +191,7 @@ export default function Accountability() {
     {cheerStatus && <p role="status" class="ac-status">{cheerStatus}</p>}
     <section class="ac-goals" aria-label="Latest goal updates">
       <article><h2><Icon name="prayer" /> Prayer &amp; Bible study</h2><strong>{prayer ? (prayer.prayer_completed ? 'Yes' : 'No') : 'No update'}</strong><p>{prayer && `on ${formatDay(prayer.date, { month: 'short', day: 'numeric', year: 'numeric' })}`}</p><p>Goal: at least one hour each day</p></article>
-      <article><h2><Icon name="steps" /> Daily steps</h2><strong>{steps?.steps?.toLocaleString() ?? 'No update'}</strong><p>{steps && `on ${formatDay(steps.date, { month: 'short', day: 'numeric', year: 'numeric' })}`}</p><p>Goal: 10,000 or more each day</p></article>
+      <article><h2><Icon name="steps" /> Daily steps</h2><strong>{steps?.steps?.toLocaleString() ?? 'No update'}</strong><p>{steps && `on ${formatDay(steps.date, { month: 'short', day: 'numeric', year: 'numeric' })} at ${chicagoTime(steps.updated_at)}`}</p><p>Goal: 10,000 or more each day</p></article>
       <article><h2><Icon name="weight" /> Latest weigh-in</h2><strong>{weight ? `${weight.weight_lbs} lbs` : 'No update'}</strong><p>{weight && `on ${formatDay(weight.date, { month: 'short', day: 'numeric', year: 'numeric' })}`}</p><p>Goal: 180 lbs</p></article>
     </section>
     {year > 0 && <section class="ac-activity" aria-label="Accountability activity">
