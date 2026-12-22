@@ -186,7 +186,7 @@ export default function Accountability() {
   return <>
     <div class="ac-breadcrumb">baldbeardedbuilder / accountability <span>Public</span></div>
     <div class="ac-intro"><div><h1>Keeping myself accountable.</h1><p>I set a few goals for the year. Here's where I'm checking in, one day at a time.</p></div>
-      <button class="ac-button" type="button" disabled={!cheer || busy} aria-pressed={cheer?.liked} onClick={toggleCheer}><Icon name="heart" /> Cheer today</button></div>
+      <button class="ac-button" type="button" disabled={!cheer || busy} aria-pressed={cheer?.liked} onClick={toggleCheer}><Icon name="heart" /> Cheer me on</button></div>
     {status && <p role="status" class="ac-status">{status}</p>}
     {cheerStatus && <p role="status" class="ac-status">{cheerStatus}</p>}
     <section class="ac-goals" aria-label="Latest goal updates">
@@ -207,7 +207,9 @@ export default function Accountability() {
       </div>
     </section>}
     <dialog ref={dialog} class="ac-dialog" aria-labelledby="ac-dialog-title">
-      <h2 id="ac-dialog-title">Thanks for cheering!</h2><p>Your cheer was added for {messageDate && formatDay(messageDate, { dateStyle: 'long' })}. Want to leave a message too?</p>
+      <h2 id="ac-dialog-title">Thanks for cheering me on!</h2>
+      <p>Your cheer was added for {messageDate && formatDay(messageDate, { dateStyle: 'long' })}.</p>
+      <p>Want to leave a message too?</p>
       <form onSubmit={sendMessage}><label for="ac-name">Your name</label><input id="ac-name" name="name" maxLength={60} required /><label for="ac-message">Your message</label><textarea id="ac-message" name="message" maxLength={500} required /><p>Messages are reviewed before they appear.</p><div class="ac-dialog-actions"><button type="button" onClick={() => dialog.current?.close()}>Not now</button><button type="submit" disabled={busy}>Send message</button></div><p role="status">{messageStatus}</p></form>
     </dialog>
   </>;
