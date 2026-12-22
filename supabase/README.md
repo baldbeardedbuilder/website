@@ -58,6 +58,7 @@ Both tables arrive empty. Michael loads them. `docs/backfill.md` is the spec.
 | `20260710001300_video_transcripts` | Transcripts and chapters, read at build time |
 | `20260801000000_featured` | `disasters.featured_at`, its index, and the trigger that grants the Featured badge |
 | `20260806000000_notifications` | Legacy email queue, atomic claims, notification triggers, and unsubscribe RPC. The website no longer drains or sends these messages |
+| `20260811000000_accountability_digest` | Private daily accountability digest query |
 
 `supabase/reversal/` is not part of the chain and `db push` never sees it. That is
 deliberate: a file that drops the whole v2 schema must not be able to run against the new
@@ -164,6 +165,65 @@ visible even without metrics.
 After the new project exists and its migration has been applied, run `pnpm types` against
 that project to regenerate the database types. No project has been linked or changed by
 this repository update.
+
+### Daily accountability email
+
+The digest covers activity received during the previous Chicago calendar day, including
+messages on older entries and messages of every moderation status. Messages stay private
+until approved. Cheers count the rows still present when the digest runs, not verified
+people: visitors can remove a cheer and browser tokens are not identities. If there are no
+cheers or messages, no email is sent.
+
+After applying the migration to the **new** project, set these Edge Function secrets:
+`ACCOUNTABILITY_DIGEST_SECRET` (a dedicated long random value), `RESEND_API_KEY`,
+`ACCOUNTABILITY_DIGEST_FROM` (a sender on your verified Resend domain), and
+`ACCOUNTABILITY_DIGEST_TO` (your email address). Keep the values out of source control
+and shell history. Deploy the function with:
+
+```sh
+npx supabase@latest functions deploy accountability-digest --remote=<ref> --no-verify-jwt --use-api
+```
+
+In the new project's SQL editor, enable `pg_net` and store the project URL and the same
+digest secret in Vault. Replace the placeholders securely and run this once. The secret in
+Vault must match the Edge Function secret. While a request is queued, database roles
+that can log in can read its headers in `net.http_request_queue`. Use a dedicated secret,
+not a service role key, and restrict database access.
+
+```sql
+create extension if not exists pg_net with schema extensions;
+select vault.create_secret('<project URL, for example https://your-ref.supabase.co>', 'accountability_digest_url');
+select vault.create_secret('<digest secret>', 'accountability_digest_secret');
+```
+
+Then schedule the calls in the SQL editor:
+
+```sql
+select cron.schedule(
+  'accountability-daily-digest',
+  '0 14,15,16 * * *',
+  $$
+    select net.http_post(
+      url := (select decrypted_secret from vault.decrypted_secrets where name = 'accountability_digest_url')
+        || '/functions/v1/accountability-digest',
+      headers := jsonb_build_object(
+        'Content-Type', 'application/json',
+        'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'accountability_digest_secret')
+      ),
+      body := '{}'::jsonb
+    );
+  $$
+);
+```
+
+The first call is at 8 a.m. Central in winter and 9 a.m. in summer. The next two calls
+retry failures; Resend's 24-hour idempotency key prevents duplicate delivery for the same
+date. If the digest content changes between attempts, Resend can reject the retry rather
+than send a different email with the same key. Check Edge Function logs and
+`net._http_response` for failures. A missed day is not automatically replayed after the
+next Chicago midnight. To stop the schedule, run
+`select cron.unschedule('accountability-daily-digest');`. Rotate the digest secret in
+both Vault and the Edge Function together.
 
 ## Things worth knowing
 
