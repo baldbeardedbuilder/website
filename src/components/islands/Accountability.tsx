@@ -8,11 +8,11 @@ type Cheer = { date: string; cheers: number; liked: boolean };
 type IconName = 'prayer' | 'steps' | 'weight' | 'cheer';
 
 function Icon({ name }: { name: IconName }) {
-  if (name === 'cheer') return <span class="ac-cheer-icon" aria-hidden="true">🎉</span>;
-  const paths: Record<Exclude<IconName, 'cheer'>, string> = {
+  const paths: Record<IconName, string> = {
     prayer: 'M2.5 3.5c2-1 4-.8 5.5.5v9c-1.5-1.3-3.5-1.5-5.5-.5zM13.5 3.5c-2-1-4-.8-5.5.5v9c1.5-1.3 3.5-1.5 5.5-.5z',
     steps: 'M2.5 10.5c1-.2 1.8-1 2.2-2.1l1-2.4 2.1.5.1 2.1 3 1.1c1 .4 1.7 1.2 1.7 2.3v.5h-10z',
-    weight: 'M4 3h8a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 12 13H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 3zm1.5 3a2.5 2.5 0 0 1 5 0M8 6l1-1'
+    weight: 'M4 3h8a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 12 13H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 3zm1.5 3a2.5 2.5 0 0 1 5 0M8 6l1-1',
+    cheer: 'M2 14l3-8 5 5-8 3zm1.3-3.5 2.2 2.2M7 1v2m3-1-1 2m5 1h-2m-1 2 2 1m-1-6 1 1'
   };
   return <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d={paths[name]} /></svg>;
 }
