@@ -143,8 +143,9 @@ secrets. With Supabase CLI v3, deploy only the function with
 `npx supabase@latest functions deploy accountability --remote=<ref> --no-verify-jwt --use-api`.
 The `--use-api` option bundles it without local Docker. This command does not apply
 database migrations. Keep the v2 migration chain away from the legacy project.
-Keep the update secret out of browser code, source control, and shell history. Rotate it
-by replacing the Supabase secret and the value in your local secret manager.
+The update secret also authorizes the terminal moderation commands below. Keep it out of
+browser code, source control, and shell history. Rotate it by replacing the Supabase secret
+and the value in your local secret manager.
 
 For example, with the update secret already in an environment variable:
 
@@ -157,9 +158,12 @@ Invoke-RestMethod -Method Post -Uri "$env:PUBLIC_SUPABASE_URL/functions/v1/accou
 Visitors can cheer the current Chicago date. The browser token and IP-based rate limits
 make casual repetition harder, but cannot prove one cheer per person. Messages are stored
 as plain text in `accountability_messages` with status `pending`. In the Supabase
-dashboard, review each message and change its status to `approved` or `rejected`, or
-delete it. Only approved messages and their counts are public. Clearing a day's metrics
-does not delete its cheers or messages. A day with a public cheer or approved message stays
+dashboard, you can still review each message and change its status to `approved` or
+`rejected`, or delete it. The PowerShell profile can also list pending messages with
+`accountability-messages` and approve one with
+`accountability-messages -ApproveId <id>`. Approval only changes a message that is still
+pending. Only approved messages and their counts are public. Clearing a day's metrics does
+not delete its cheers or messages. A day with a public cheer or approved message stays
 visible even without metrics.
 
 After the new project exists and its migration has been applied, run `pnpm types` against

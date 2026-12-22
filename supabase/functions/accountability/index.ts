@@ -2,6 +2,7 @@ import { serviceConfigured, serviceKey } from '../_shared/client.ts';
 import { empty, json, preflight } from '../_shared/http.ts';
 import { clientIp, hashIp, isBrowserToken } from '../_shared/request.ts';
 import { isCalendarDate, validateUpdate } from '../../../src/lib/accountability.ts';
+import { handleModeration, sameSecret } from './moderation.ts';
 
 async function rpc(name: string, args: Record<string, unknown>): Promise<unknown> {
   const url = Deno.env.get('SUPABASE_URL');
@@ -22,20 +23,22 @@ async function rpc(name: string, args: Record<string, unknown>): Promise<unknown
   return text ? JSON.parse(text) : null;
 }
 
-function sameSecret(given: string, expected: string): boolean {
-  const a = new TextEncoder().encode(given);
-  const b = new TextEncoder().encode(expected);
-  let difference = a.length ^ b.length;
-  for (let i = 0; i < Math.max(a.length, b.length); i++) difference |= (a[i] ?? 0) ^ (b[i] ?? 0);
-  return difference === 0;
-}
-
 Deno.serve(async (request) => {
   if (request.method === 'OPTIONS') return preflight();
   if (!serviceConfigured()) return json({ error: 'Tracker is not configured.' }, 503);
   const url = new URL(request.url);
   const action = url.searchParams.get('action');
   try {
+    if (
+      (request.method === 'GET' && action === 'pending') ||
+      (request.method === 'POST' && action === 'approve')
+    ) {
+      return handleModeration(request, action, {
+        secret: Deno.env.get('ACCOUNTABILITY_UPDATE_SECRET'),
+        url: Deno.env.get('SUPABASE_URL'),
+        serviceKey: serviceKey()
+      });
+    }
     if (request.method === 'GET' && action === 'feed') {
       const offset = Number(url.searchParams.get('offset') ?? '0');
       if (!Number.isSafeInteger(offset) || offset < 0) return json({ error: 'Invalid offset.' }, 400);
