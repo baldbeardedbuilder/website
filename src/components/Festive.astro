@@ -1,0 +1,557 @@
+---
+/*
+  Seasonal decorations. Everything here is progressive: no JavaScript, no lights.
+  Active from December 1 through January 6. Force it with ?festive=1 or ?festive=0.
+  Only colors that already exist on the site are used.
+*/
+---
+
+<style is:global>
+  :root {
+    --xmas-c1: light-dark(#4ac26b, #83c75a);
+    --xmas-c2: light-dark(#0969da, #91b4ff);
+    --xmas-c3: light-dark(#116329, #518e2f);
+    --xmas-c4: light-dark(#0969da, #5458ca);
+    --xmas-c5: light-dark(#aceebb, #aceebb);
+    --xmas-trim: light-dark(#ffffff, #e1e4ed);
+    --xmas-wire: light-dark(#59636e, #444a58);
+    --xmas-snow: light-dark(#d1d9e0, #444a58);
+  }
+
+  /* Toggle */
+  .xmas-toggle {
+    display: none; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+    border: 1px solid var(--gh-line); border-radius: var(--gh-radius);
+    background: var(--gh-chrome); font-size: 1rem; line-height: 1; cursor: pointer;
+  }
+  html.xmas-season .xmas-toggle { display: grid; }
+  .xmas-toggle:hover { background: var(--gh-hover); }
+  .xmas-toggle > span { transition: filter .2s, opacity .2s; }
+  .xmas-toggle[aria-pressed="false"] > span { filter: grayscale(1); opacity: .55; }
+  .xmas-toggle[aria-pressed="false"]:hover > span { filter: none; opacity: 1; }
+
+  /* While off, a light runs laps around the toggle, a fresh color each lap. */
+  @property --xmas-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .xmas-toggle { position: relative; }
+  .xmas-toggle[aria-pressed="false"]::before {
+    content: ""; position: absolute; inset: -2px; padding: 2px; border-radius: inherit;
+    background: conic-gradient(from var(--xmas-a), transparent 0 62%, var(--c, var(--xmas-c1)) 88%, transparent 100%);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    filter: drop-shadow(0 0 3px var(--c, var(--xmas-c1))) drop-shadow(0 0 6px var(--c, var(--xmas-c1)));
+    animation: xmas-lap var(--lap, 2.4s) linear infinite;
+    pointer-events: none;
+  }
+  @keyframes xmas-lap { to { --xmas-a: 360deg; } }
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-toggle[aria-pressed="false"]::before {
+      animation: none; background: var(--c, var(--xmas-c1));
+    }
+  }
+
+  /* Header light strand */
+  .gh-site-header { position: relative; }
+  .xmas-lights {
+    position: absolute; inset: auto 0 0 0; height: 0; z-index: 20;
+    pointer-events: none; overflow: visible;
+  }
+  .xmas-lights svg { position: absolute; left: 0; top: -6px; overflow: visible; }
+  .xmas-wire { fill: none; stroke: var(--xmas-wire); stroke-width: 1.5; }
+  .xmas-bulb { pointer-events: auto; cursor: pointer; }
+  .xmas-bulb .socket { fill: var(--xmas-wire); }
+  .xmas-bulb .glass {
+    fill: var(--c);
+    filter: drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 9px var(--c));
+    animation: xmas-chase 2.4s ease-in-out infinite;
+    animation-delay: var(--d);
+    transform-box: fill-box; transform-origin: 50% 0;
+  }
+  .xmas-bulb.popped .glass {
+    fill: var(--gh-cell-0, var(--gh-surface)); filter: none; animation: xmas-pop .35s ease-out;
+  }
+  @keyframes xmas-chase {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; filter: drop-shadow(0 0 1px var(--c)); }
+  }
+  @keyframes xmas-pop {
+    0% { transform: scale(1.4); opacity: 1; }
+    40% { transform: scale(.8) rotate(12deg); }
+    100% { transform: scale(1); }
+  }
+  .xmas-spark {
+    position: absolute; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--c); pointer-events: none;
+    animation: xmas-spark .5s ease-out forwards;
+  }
+  @keyframes xmas-spark { to { transform: translate(var(--x), var(--y)); opacity: 0; } }
+
+  /* Portrait halo: now and then a light races around the profile picture */
+  .xmas-portrait-host { position: relative; }
+  .xmas-halo {
+    position: absolute; inset: -4px; padding: 3px; border-radius: 50%; pointer-events: none;
+    background: conic-gradient(from var(--xmas-a), transparent 0 55%, var(--c) 85%, transparent 100%);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    filter: drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 10px var(--c));
+    opacity: 0;
+  }
+  .xmas-halo.spin { animation: xmas-halo var(--dur, 1.8s) cubic-bezier(.45, .05, .35, 1) forwards; }
+  @keyframes xmas-halo {
+    0% { --xmas-a: 0deg; opacity: 0; }
+    12% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { --xmas-a: var(--turns, 360deg); opacity: 0; }
+  }
+
+  /* Calendar: twinkling contributions and a hidden tree */
+  html.xmas .gh-calendar [data-level]:not([data-level="0"]):not(.xmas-tree) {
+    animation: xmas-twinkle var(--tw, 3s) ease-in-out infinite;
+    animation-delay: var(--td, 0s);
+  }
+  html.xmas .gh-calendar-grid [data-level="1"] { --glow: var(--gh-cell-1); }
+  html.xmas .gh-calendar-grid [data-level="2"] { --glow: var(--gh-cell-2); }
+  html.xmas .gh-calendar-grid [data-level="3"] { --glow: var(--gh-cell-3); }
+  html.xmas .gh-calendar-grid [data-level="4"] { --glow: var(--gh-cell-4); }
+  @keyframes xmas-twinkle {
+    0%, 100% { box-shadow: 0 0 0 transparent; filter: brightness(1); }
+    50% { box-shadow: 0 0 6px 1px var(--glow); filter: brightness(1.35); }
+  }
+  html.xmas .gh-calendar .xmas-tree {
+    background: var(--gh-cell-3); --glow: var(--gh-cell-2);
+    animation: xmas-twinkle 2.2s ease-in-out infinite; animation-delay: var(--td, 0s);
+  }
+  html.xmas .gh-calendar .xmas-tree.xmas-ornament-cell { background: var(--c); --glow: var(--c); }
+  html.xmas .gh-calendar .xmas-tree.xmas-trunk { background: var(--gh-muted); animation: none; }
+  html.xmas .gh-calendar .xmas-star {
+    position: relative; z-index: 1; background: var(--xmas-c1); cursor: help;
+    clip-path: polygon(50% 0, 63% 35%, 100% 38%, 71% 60%, 81% 100%, 50% 77%, 19% 100%, 29% 60%, 0 38%, 37% 35%);
+    transform: scale(1.9);
+    animation: xmas-star 1.6s ease-in-out infinite;
+  }
+  @keyframes xmas-star {
+    0%, 100% { filter: brightness(1) drop-shadow(0 0 2px var(--xmas-c1)); }
+    50% { filter: brightness(1.4) drop-shadow(0 0 6px var(--xmas-c1)); }
+  }
+
+  /* Ornaments on pinned cards */
+  html.xmas .gh-pin { position: relative; overflow: visible; }
+  .xmas-ornament {
+    position: absolute; top: -1px; right: 1.2rem; width: .9rem;
+    display: flex; flex-direction: column; align-items: center;
+    transform-origin: 50% 0; pointer-events: none;
+    animation: xmas-sway 5s ease-in-out infinite; animation-delay: var(--d, 0s);
+  }
+  .xmas-ornament::before { content: ""; width: 1px; height: var(--len, .8rem); background: var(--gh-muted); }
+  .xmas-ornament i {
+    display: block; width: .3rem; height: .22rem; margin-bottom: -1px;
+    border-radius: 1px 1px 0 0; background: var(--gh-muted);
+  }
+  .xmas-ornament b {
+    display: block; width: .85rem; height: .85rem; border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, var(--xmas-trim) 0 12%, var(--c) 30%);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--c), transparent 40%);
+  }
+  .gh-pin:hover .xmas-ornament { animation: xmas-swing 1.1s ease-in-out; }
+  @keyframes xmas-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  @keyframes xmas-swing {
+    0% { transform: rotate(0); } 20% { transform: rotate(24deg); } 45% { transform: rotate(-16deg); }
+    70% { transform: rotate(8deg); } 100% { transform: rotate(0); }
+  }
+
+  /* Timeline bulbs */
+  html.xmas .gh-timeline-icon {
+    border-color: var(--c);
+    animation: xmas-ring 2.8s ease-in-out infinite; animation-delay: var(--d, 0s);
+  }
+  @keyframes xmas-ring {
+    0%, 100% { box-shadow: 0 0 0 0 transparent; }
+    50% { box-shadow: 0 0 8px 1px var(--c); }
+  }
+
+  /* Organization logos flash like bulbs */
+  html.xmas .gh-employer-list li:nth-child(4n+1) { --d: 0s; }
+  html.xmas .gh-employer-list li:nth-child(4n+2) { --d: -1.5s; }
+  html.xmas .gh-employer-list li:nth-child(4n+3) { --d: -3s; }
+  html.xmas .gh-employer-list li:nth-child(4n+4) { --d: -4.5s; }
+  html.xmas .gh-employer-list a { animation: xmas-org-frame 6s linear infinite; animation-delay: var(--d); }
+  html.xmas .gh-employer-logo { animation: xmas-org-logo 6s linear infinite; animation-delay: var(--d); }
+  @keyframes xmas-org-logo {
+    0%, 22% { background: var(--xmas-c1); }
+    25%, 47% { background: var(--xmas-c2); }
+    50%, 72% { background: var(--xmas-c3); }
+    75%, 97% { background: var(--xmas-c4); }
+    100% { background: var(--xmas-c1); }
+    12%, 37%, 62%, 87% { opacity: .55; }
+  }
+  @keyframes xmas-org-frame {
+    0%, 22% { border-color: var(--xmas-c1); box-shadow: 0 0 10px -2px var(--xmas-c1); }
+    25%, 47% { border-color: var(--xmas-c2); box-shadow: 0 0 10px -2px var(--xmas-c2); }
+    50%, 72% { border-color: var(--xmas-c3); box-shadow: 0 0 10px -2px var(--xmas-c3); }
+    75%, 97% { border-color: var(--xmas-c4); box-shadow: 0 0 10px -2px var(--xmas-c4); }
+    100% { border-color: var(--xmas-c1); box-shadow: 0 0 10px -2px var(--xmas-c1); }
+    12%, 37%, 62%, 87% { box-shadow: 0 0 2px -2px transparent; }
+  }
+
+  /* Gift-tag chips */
+  html.xmas .chip { position: relative; padding-inline-start: 1.15rem; }
+  html.xmas .chip::before {
+    content: ""; position: absolute; left: .4rem; top: 50%; width: .32rem; height: .32rem;
+    border: 1px solid currentColor; border-radius: 50%; transform: translateY(-50%); opacity: .6;
+  }
+
+  /* Like becomes a present */
+  html.xmas .like > span[aria-hidden]:first-child { font-size: 0; }
+  html.xmas .like > span[aria-hidden]:first-child::before { content: "\1F381"; font-size: .95rem; display: inline-block; }
+  html.xmas .like[aria-pressed="true"] > span[aria-hidden]:first-child::before {
+    content: "\1F389"; animation: xmas-unwrap .5s ease-out;
+  }
+  @keyframes xmas-unwrap { 0% { transform: scale(.4) rotate(-30deg); } 70% { transform: scale(1.3) rotate(8deg); } 100% { transform: none; } }
+
+  /* Footer snow */
+  html.xmas .gh-footer { position: relative; margin-top: 1.25rem; }
+  .xmas-drift {
+    position: absolute; left: 0; right: 0; top: -.7rem; height: .8rem; pointer-events: none;
+    background:
+      radial-gradient(ellipse 1.6rem .55rem at 8% 100%, var(--xmas-snow) 98%, transparent) ,
+      radial-gradient(ellipse 2.4rem .7rem at 27% 100%, var(--xmas-snow) 98%, transparent),
+      radial-gradient(ellipse 1.3rem .45rem at 44% 100%, var(--xmas-snow) 98%, transparent),
+      radial-gradient(ellipse 2.8rem .75rem at 63% 100%, var(--xmas-snow) 98%, transparent),
+      radial-gradient(ellipse 1.5rem .5rem at 80% 100%, var(--xmas-snow) 98%, transparent),
+      radial-gradient(ellipse 2.1rem .65rem at 95% 100%, var(--xmas-snow) 98%, transparent);
+    border-bottom: 3px solid var(--xmas-snow);
+  }
+  .xmas-eggnog { color: var(--gh-muted); }
+
+  /* Griswold mode */
+  html.xmas-griswold .xmas-bulb .glass { animation-duration: .25s; }
+  html.xmas-griswold .gh-calendar [data-level] { animation-duration: .3s !important; }
+  html.xmas-griswold :is(.gh-home-panel, .gh-portrait) {
+    box-shadow: 0 0 0 2px var(--xmas-c1), 0 0 14px 3px var(--xmas-c2);
+    animation: xmas-grisworld .3s steps(2) infinite;
+  }
+  @keyframes xmas-grisworld {
+    50% { box-shadow: 0 0 0 2px var(--xmas-c4), 0 0 18px 4px var(--xmas-c1); }
+  }
+  .xmas-blackout {
+    position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+    background: #000; color: #a5aab8; font: 600 1rem/1.4 var(--mono, monospace); text-align: center;
+    animation: xmas-flicker 1.9s linear forwards;
+  }
+  @keyframes xmas-flicker {
+    0% { opacity: 0; } 4% { opacity: 1; } 8% { opacity: .2; } 12% { opacity: 1; }
+    18% { opacity: .5; } 22%, 85% { opacity: 1; } 100% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.xmas *, html.xmas *::before { animation: none !important; }
+  }
+  @media (forced-colors: active) {
+    .xmas-lights, .xmas-halo, .xmas-ornament, .xmas-drift { display: none; }
+  }
+  @media print {
+    .xmas-lights, .xmas-halo, .xmas-ornament, .xmas-drift, .xmas-toggle { display: none !important; }
+  }
+</style>
+
+<script>
+  const STORAGE_KEY = 'bbb-festive';
+  const PALETTE = ['--xmas-c1', '--xmas-c2', '--xmas-c3', '--xmas-c4', '--xmas-c5'];
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const root = document.documentElement;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const inSeason = () => {
+    const forced = new URL(location.href).searchParams.get('festive');
+    if (forced === '1') return true;
+    if (forced === '0') return false;
+    const now = new Date();
+    return now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
+  };
+
+  const readPref = () => {
+    try { return localStorage.getItem(STORAGE_KEY) !== 'off'; } catch { return true; }
+  };
+  const writePref = (on: boolean) => {
+    try { on ? localStorage.removeItem(STORAGE_KEY) : localStorage.setItem(STORAGE_KEY, 'off'); } catch { /* ignore */ }
+  };
+
+  const color = (i: number) => `var(${PALETTE[i % PALETTE.length]})`;
+  const svg = (tag: string, attrs: Record<string, string | number>) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    return el;
+  };
+  const cleanups: (() => void)[] = [];
+
+  /* ---------- Header lights ---------- */
+  function buildLights() {
+    const header = document.querySelector<HTMLElement>('.gh-site-header');
+    if (!header) return;
+    const host = document.createElement('div');
+    host.className = 'xmas-lights';
+    host.setAttribute('aria-hidden', 'true');
+    header.append(host);
+
+    const draw = () => {
+      host.replaceChildren();
+      const width = header.clientWidth;
+      const span = 150;
+      const sag = 14;
+      const swags = Math.max(2, Math.round(width / span));
+      const step = width / swags;
+      const s = svg('svg', { width, height: sag + 30 });
+      let d = `M 0 0`;
+      for (let i = 0; i < swags; i++) d += ` Q ${i * step + step / 2} ${sag * 2} ${(i + 1) * step} 0`;
+      s.append(svg('path', { d, class: 'xmas-wire' }));
+
+      const perSwag = 4;
+      let n = 0;
+      for (let i = 0; i < swags; i++) {
+        for (let j = 1; j <= perSwag; j++) {
+          const t = j / (perSwag + 1);
+          const x = i * step + t * step;
+          const y = 2 * (1 - t) * t * sag * 2;
+          const g = svg('g', { class: 'xmas-bulb', transform: `translate(${x} ${y}) rotate(${(t - .5) * -40})` });
+          g.style.setProperty('--c', color(n));
+          g.style.setProperty('--d', `${(n % 3) * -0.8}s`);
+          g.append(svg('rect', { class: 'socket', x: -2.5, y: 0, width: 5, height: 4, rx: 1 }));
+          g.append(svg('ellipse', { class: 'glass', cx: 0, cy: 9.5, rx: 3.6, ry: 6 }));
+          g.addEventListener('click', (e) => popBulb(g, e as MouseEvent));
+          s.append(g);
+          n++;
+        }
+      }
+      host.append(s);
+    };
+
+    draw();
+    let frame = 0;
+    const onResize = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
+    addEventListener('resize', onResize);
+    cleanups.push(() => { removeEventListener('resize', onResize); host.remove(); });
+  }
+
+  function popBulb(g: SVGGElement, e: MouseEvent) {
+    if (g.classList.contains('popped')) return;
+    g.classList.add('popped');
+    if (!reduceMotion.matches) {
+      const c = g.style.getPropertyValue('--c');
+      for (let i = 0; i < 6; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'xmas-spark';
+        spark.style.left = `${e.clientX + scrollX}px`;
+        spark.style.top = `${e.clientY + scrollY}px`;
+        spark.style.position = 'absolute';
+        spark.style.zIndex = '60';
+        spark.style.setProperty('--c', c);
+        const a = (Math.PI * 2 * i) / 6;
+        spark.style.setProperty('--x', `${Math.cos(a) * 14}px`);
+        spark.style.setProperty('--y', `${Math.sin(a) * 14}px`);
+        document.body.append(spark);
+        setTimeout(() => spark.remove(), 600);
+      }
+    }
+    setTimeout(() => g.classList.remove('popped'), 4000);
+  }
+
+  /* ---------- Portrait halo ---------- */
+  function buildHalo() {
+    const portrait = document.querySelector<HTMLImageElement>('.gh-portrait');
+    if (!portrait || reduceMotion.matches) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'xmas-portrait-host';
+    const halo = document.createElement('span');
+    halo.className = 'xmas-halo';
+    halo.setAttribute('aria-hidden', 'true');
+    portrait.replaceWith(wrap);
+    wrap.append(portrait, halo);
+
+    let timer = 0;
+    const schedule = () => { timer = window.setTimeout(spin, 3000 + Math.random() * 7000); };
+    const spin = () => {
+      const laps = Math.random() < .35 ? 2 : 1;
+      halo.style.setProperty('--c', color(Math.floor(Math.random() * PALETTE.length)));
+      halo.style.setProperty('--turns', `${laps * 360 * (Math.random() < .5 ? 1 : -1)}deg`);
+      halo.style.setProperty('--dur', `${1.4 + laps * .6}s`);
+      halo.classList.add('spin');
+    };
+    halo.addEventListener('animationend', () => { halo.classList.remove('spin'); schedule(); });
+    timer = window.setTimeout(spin, 1200);
+    cleanups.push(() => { clearTimeout(timer); wrap.replaceWith(portrait); });
+  }
+
+  /* ---------- Calendar ---------- */
+  const TREE: [number, number][][] = [
+    [[0, 0]],
+    [[1, 0]],
+    [[2, -1], [2, 0], [2, 1]],
+    [[3, -2], [3, -1], [3, 0], [3, 1], [3, 2]],
+    [[4, -1], [4, 0], [4, 1]],
+    [[5, -3], [5, -2], [5, -1], [5, 0], [5, 1], [5, 2], [5, 3]],
+    [[6, 0]]
+  ];
+  const ORNAMENTS = new Set(['3,-2', '3,1', '5,-1', '5,2', '4,0', '5,-3']);
+
+  function buildCalendars() {
+    const touched: HTMLElement[] = [];
+    document.querySelectorAll<HTMLElement>('.gh-calendar-grid').forEach((grid, gi) => {
+      const cells = Array.from(grid.children) as HTMLElement[];
+      cells.forEach((cell) => {
+        if (!cell.dataset.level) return;
+        cell.style.setProperty('--tw', `${2 + Math.random() * 3}s`);
+        cell.style.setProperty('--td', `${-Math.random() * 5}s`);
+        touched.push(cell);
+      });
+      if (gi !== 0) return;
+      const weeks = Math.ceil(cells.length / 7);
+      const center = weeks - 6;
+      if (center < 4) return;
+      let ornament = 0;
+      for (const row of TREE) {
+        for (const [r, dc] of row) {
+          const cell = cells[(center + dc) * 7 + r];
+          if (!cell || !cell.dataset.level) continue;
+          if (r === 0) {
+            cell.classList.add('xmas-star');
+            cell.dataset.xmasTitle = cell.title;
+            cell.title = '🎄 Merry Christmas! 0 posts on Dec 25. Go hang out with your family.';
+          } else {
+            cell.classList.add('xmas-tree');
+            if (r === 6) cell.classList.add('xmas-trunk');
+            if (ORNAMENTS.has(`${r},${dc}`)) {
+              cell.classList.add('xmas-ornament-cell');
+              cell.style.setProperty('--c', color(ornament++ + 1));
+            }
+          }
+        }
+      }
+    });
+    cleanups.push(() => {
+      touched.forEach((cell) => {
+        cell.classList.remove('xmas-star', 'xmas-tree', 'xmas-trunk', 'xmas-ornament-cell');
+        if (cell.dataset.xmasTitle !== undefined) { cell.title = cell.dataset.xmasTitle; delete cell.dataset.xmasTitle; }
+      });
+    });
+  }
+
+  /* ---------- Ornaments, timeline, footer ---------- */
+  function buildOrnaments() {
+    const added: HTMLElement[] = [];
+    document.querySelectorAll<HTMLElement>('.gh-pin').forEach((pin, i) => {
+      if (i % 2) return;
+      const o = document.createElement('span');
+      o.className = 'xmas-ornament';
+      o.setAttribute('aria-hidden', 'true');
+      o.style.setProperty('--c', color(i));
+      o.style.setProperty('--len', `${.5 + (i % 3) * .35}rem`);
+      o.style.setProperty('--d', `${-i * .7}s`);
+      o.innerHTML = '<i></i><b></b>';
+      pin.append(o);
+      added.push(o);
+    });
+    document.querySelectorAll<HTMLElement>('.gh-timeline-icon').forEach((icon, i) => {
+      icon.style.setProperty('--c', color(i));
+      icon.style.setProperty('--d', `${-(i % 5) * .55}s`);
+    });
+    cleanups.push(() => added.forEach((o) => o.remove()));
+  }
+
+  function buildFooter() {
+    const footer = document.querySelector<HTMLElement>('.gh-footer');
+    if (!footer) return;
+    const drift = document.createElement('div');
+    drift.className = 'xmas-drift';
+    drift.setAttribute('aria-hidden', 'true');
+    footer.prepend(drift);
+    const credit = footer.querySelector('.gh-footer-credit');
+    const note = document.createElement('span');
+    note.className = 'xmas-eggnog';
+    note.textContent = '· Shipped with ❤️ and eggnog';
+    credit?.append(note);
+    cleanups.push(() => { drift.remove(); note.remove(); });
+  }
+
+  /* ---------- Griswold mode ---------- */
+  const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let konami = 0;
+  let typed = '';
+  let griswold = false;
+  function griswoldMode() {
+    if (griswold || !root.classList.contains('xmas')) return;
+    griswold = true;
+    root.classList.add('xmas-griswold');
+    setTimeout(() => {
+      root.classList.remove('xmas-griswold');
+      const out = document.createElement('div');
+      out.className = 'xmas-blackout';
+      out.setAttribute('role', 'status');
+      out.innerHTML = '<p>💥 *pop*<br>Too many lights. The fuse blew.</p>';
+      document.body.append(out);
+      setTimeout(() => { out.remove(); griswold = false; }, reduceMotion.matches ? 2200 : 1900);
+    }, 3200);
+  }
+  addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    konami = e.key === KONAMI[konami] ? konami + 1 : e.key === KONAMI[0] ? 1 : 0;
+    if (konami === KONAMI.length) { konami = 0; griswoldMode(); }
+    if (e.key.length === 1) {
+      typed = (typed + e.key.toLowerCase()).slice(-30);
+      if (typed.endsWith('git push --force santa')) griswoldMode();
+    }
+  });
+
+  /* ---------- On/off ---------- */
+  function enable() {
+    if (root.classList.contains('xmas')) return;
+    root.classList.add('xmas');
+    buildLights();
+    buildHalo();
+    buildCalendars();
+    buildOrnaments();
+    buildFooter();
+  }
+  function disable() {
+    root.classList.remove('xmas', 'xmas-griswold');
+    while (cleanups.length) cleanups.pop()!();
+  }
+
+  function buildToggle(on: boolean) {
+    const actions = document.querySelector('.gh-header-actions');
+    if (!actions) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'xmas-toggle';
+    const emoji = document.createElement('span');
+    emoji.setAttribute('aria-hidden', 'true');
+    emoji.textContent = '🎄';
+    button.append(emoji);
+    let lastColor = -1;
+    const shuffleGlow = () => {
+      let next = lastColor;
+      while (next === lastColor) next = Math.floor(Math.random() * PALETTE.length);
+      lastColor = next;
+      button.style.setProperty('--c', color(next));
+    };
+    shuffleGlow();
+    button.addEventListener('animationiteration', shuffleGlow);
+    const sync = (state: boolean) => {
+      button.setAttribute('aria-pressed', String(state));
+      button.setAttribute('aria-label', 'Festive decorations');
+      button.title = state ? 'Turn off the decorations' : 'Deck the halls';
+    };
+    sync(on);
+    button.addEventListener('click', () => {
+      const next = !root.classList.contains('xmas');
+      next ? enable() : disable();
+      writePref(next);
+      sync(next);
+    });
+    actions.prepend(button);
+  }
+
+  if (inSeason()) {
+    root.classList.add('xmas-season');
+    const on = readPref();
+    buildToggle(on);
+    if (on) enable();
+  }
+</script>

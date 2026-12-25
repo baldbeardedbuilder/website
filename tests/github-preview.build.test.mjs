@@ -51,12 +51,13 @@ test('the public homepage uses the profile and keeps existing archive URLs', { s
   }
 });
 
-test('the profile links to X with its logo immediately before The .NET Drip', { skip }, () => {
+test('the profile links to X, then GitHub with its logo, immediately before The .NET Drip', { skip }, () => {
   assert.ok(existsSync(new URL('images/icons/x.svg', dist)));
+  assert.ok(existsSync(new URL('images/icons/github.svg', dist)));
   for (const root of ['', prefix]) {
     const links = html(root).match(/<ul class="gh-person-links">([\s\S]*?)<\/ul>/)?.[1];
     assert.ok(links);
-    assert.match(links, /<a href="https:\/\/x\.com\/michaeljolley" aria-label="@michaeljolley on X">\s*<span class="gh-home-icon gh-icon-x" aria-hidden="true"><\/span>@michaeljolley\s*<\/a>\s*<\/li>\s*<li><a href="https:\/\/dotnetdrip\.com\/?"/);
+    assert.match(links, /<a href="https:\/\/x\.com\/michaeljolley" aria-label="@michaeljolley on X">\s*<span class="gh-home-icon gh-icon-x" aria-hidden="true"><\/span>@michaeljolley\s*<\/a>\s*<\/li>\s*<li>\s*<a href="https:\/\/github\.com\/michaeljolley" aria-label="@michaeljolley on GitHub">\s*<span class="gh-home-icon gh-icon-github" aria-hidden="true"><\/span>@michaeljolley\s*<\/a>\s*<\/li>\s*<li><a href="https:\/\/dotnetdrip\.com\/?"/);
   }
 });
 

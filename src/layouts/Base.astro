@@ -4,6 +4,7 @@ import '../styles/app.css';
 import '../styles/type-stage.css';
 import '../styles/github-site.css';
 
+import Festive from '../components/Festive.astro';
 import GitHubSiteFooter from '../components/GitHubSiteFooter.astro';
 import GitHubSiteHeader from '../components/GitHubSiteHeader.astro';
 import { SITE, SOCIAL_IMAGES } from '../config/site';
@@ -81,5 +82,6 @@ const socialImage = new URL(image, Astro.site).href;
     <GitHubSiteHeader active={active} original={original} />
     <slot />
     <GitHubSiteFooter />
+    <Festive />
   </body>
 </html>

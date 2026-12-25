@@ -1,16 +1,12 @@
 ---
 import { EXTERNAL, SITE } from '../config/site';
-import { GITHUB_ACTIVITY, siteHref } from '../lib/github-preview';
+import { siteHref } from '../lib/github-preview';
 import Mark from './Mark.astro';
 
 const links = [
   { label: 'Terms', href: '/terms/' },
   { label: 'Privacy', href: '/privacy/' },
   { label: 'Conduct', href: '/conduct/' },
-  { label: 'Activity', href: GITHUB_ACTIVITY },
-  { label: 'Search', href: '/search/' },
-  { label: 'YouTube', href: EXTERNAL.youtube, external: true },
-  { label: 'GitHub', href: EXTERNAL.github, external: true },
   { label: 'Discord', href: EXTERNAL.discord, external: true },
   { label: 'The .NET Drip', href: EXTERNAL.drip, external: true },
   { label: 'Site source', href: EXTERNAL.repository, external: true }
