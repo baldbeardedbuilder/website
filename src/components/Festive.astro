@@ -329,7 +329,7 @@
     cleanups.push(() => { removeEventListener('resize', onResize); host.remove(); });
   }
 
-  function popBulb(g: SVGGElement, e: MouseEvent) {
+  function popBulb(g: SVGElement, e: MouseEvent) {
     if (g.classList.contains('popped')) return;
     g.classList.add('popped');
     if (!reduceMotion.matches) {
