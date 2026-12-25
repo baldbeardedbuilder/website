@@ -452,7 +452,7 @@ function ballDrop(ctx: Ctx) {
 export const newyear: Season = {
   id: 'newyear',
   className: 'ny',
-  emoji: '🎆',
+  emoji: '🎉',
   storageKey: 'bbb-festive-newyear',
   offTitle: 'Ring in the new year',
   enable(ctx) {
