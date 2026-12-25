@@ -136,6 +136,36 @@ export function footerNote(ctx: Ctx, text: string) {
   ctx.cleanup(() => note.remove());
 }
 
+/**
+ * Redraws when the element changes width. A window resize listener misses the case where
+ * content rendered after load (the accountability island) brings in a scrollbar.
+ */
+export function redrawOnResize(el: HTMLElement, draw: () => void) {
+  let width = el.clientWidth;
+  let frame = 0;
+  const ro = new ResizeObserver(() => {
+    if (el.clientWidth === width) return;
+    width = el.clientWidth;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(draw);
+  });
+  ro.observe(el);
+  return () => { ro.disconnect(); cancelAnimationFrame(frame); };
+}
+
+/** Celebrates a click on the accountability page's "Cheer me on" button. */
+export function onCheer(ctx: Ctx, burst: (x: number, y: number) => void) {
+  /* Delegated, because the button belongs to a Preact island that renders after this runs. */
+  const onClick = (e: MouseEvent) => {
+    const button = (e.target as Element | null)?.closest?.('.ac-button');
+    if (!button || ctx.reduceMotion.matches) return;
+    const box = button.getBoundingClientRect();
+    burst(box.left + box.width / 2, box.top + box.height / 2);
+  };
+  document.addEventListener('click', onClick);
+  ctx.cleanup(() => document.removeEventListener('click', onClick));
+}
+
 /* ---------- Season, clock, and preferences ---------- */
 
 const params = new URL(location.href).searchParams;

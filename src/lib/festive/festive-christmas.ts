@@ -1,5 +1,5 @@
 import styles from '../../styles/festive-christmas.css?url';
-import { color, footerNote, portraitHalo, sparks, svg, type Ctx, type Season } from './festive-core';
+import { color, footerNote, onCheer, portraitHalo, redrawOnResize, sparks, svg, type Ctx, type Season } from './festive-core';
 
 export { styles };
 
@@ -50,10 +50,8 @@ function lights(ctx: Ctx) {
   };
 
   draw();
-  let frame = 0;
-  const onResize = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
-  addEventListener('resize', onResize);
-  ctx.cleanup(() => { removeEventListener('resize', onResize); host.remove(); });
+  ctx.cleanup(redrawOnResize(header, draw));
+  ctx.cleanup(() => host.remove());
 }
 
 const TREE: [number, number][] = [
@@ -165,6 +163,9 @@ export const christmas: Season = {
     calendars(ctx);
     ornaments(ctx);
     snowDrift(ctx);
+    onCheer(ctx, (x, y) => {
+      for (let i = 0; i < 5; i++) sparks(x, y, color(i), { count: 5, reach: 34, size: 5, time: .7 });
+    });
     footerNote(ctx, '· Shipped with ❤️ and eggnog');
     ctx.cleanup(() => ctx.root.classList.remove('xmas-griswold'));
   },
