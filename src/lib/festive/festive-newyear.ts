@@ -7,6 +7,21 @@ export { styles };
 const incomingYear = (d: Date) => (d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear());
 
 /* ---------- Header streamers ---------- */
+const rand = (min: number, max: number) => min + Math.random() * (max - min);
+
+/** A curly ribbon hanging from (x, y). The curl tightens and narrows toward the tip. */
+function ribbon(x: number, y: number, turns: number) {
+  const dir = Math.random() < .5 ? 1 : -1;
+  let d = `M ${x.toFixed(1)} ${y.toFixed(1)}`;
+  for (let k = 0; k < turns; k++) {
+    const t = k / turns;
+    const amp = 7 * (1 - t) + 1.5;
+    const step = 7 - t * 3;
+    d += ` q ${((k % 2 ? -dir : dir) * amp).toFixed(1)} ${(step / 2).toFixed(1)} 0 ${step.toFixed(1)}`;
+  }
+  return d;
+}
+
 function streamers(ctx: Ctx) {
   const header = document.querySelector<HTMLElement>('.gh-site-header');
   if (!header) return;
@@ -15,31 +30,98 @@ function streamers(ctx: Ctx) {
   host.setAttribute('aria-hidden', 'true');
   header.append(host);
 
+  /* Where along the edge confetti can sit, so falling pieces start from the garland. */
+  let perches: { x: number; y: number; swag: number }[] = [];
+
   const draw = () => {
     host.replaceChildren();
+    perches = [];
     const width = header.clientWidth;
-    const count = Math.max(4, Math.round(width / 46));
-    const s = svg('svg', { width, height: 50 });
-    for (let i = 0; i < count; i++) {
-      const x = ((i + .5) * width) / count + (Math.random() - .5) * 10;
-      const segments = 3 + Math.floor(Math.random() * 4);
-      const dir = Math.random() < .5 ? 1 : -1;
-      let d = `M ${x} 0`;
-      for (let k = 0; k < segments; k++) d += ` q ${(k % 2 ? -dir : dir) * 5} 3 0 6`;
-      const path = svg('path', { d, class: 'ny-streamer' });
-      path.style.setProperty('--c', color(i));
-      path.style.setProperty('--d', `${-Math.random() * 3}s`);
-      path.style.setProperty('--sw', `${2.6 + Math.random() * 1.4}s`);
-      s.append(path);
+    const s = svg('svg', { width, height: 90 });
+    const back = svg('g', {});
+    const front = svg('g', {});
+    s.append(back, front);
+
+    /* Two draped swags, offset by half a span like crepe paper hung by hand. */
+    const spans = Math.max(3, Math.round(width / 170));
+    const span = width / spans;
+    for (const [layer, offset, depth, cls] of [
+      [back, span / 2, [11, 16], 'ny-swag is-back'],
+      [front, 0, [20, 28], 'ny-swag']
+    ] as const) {
+      for (let i = -1; i < spans + 1; i++) {
+        const x0 = i * span + offset;
+        const x1 = x0 + span;
+        if (x1 < 0 || x0 > width) continue;
+        const sag = rand(depth[0], depth[1]);
+        const c = color(i + (layer === back ? 2 : 0));
+        const d = `M ${x0.toFixed(1)} 0 Q ${(x0 + span / 2).toFixed(1)} ${(sag * 2).toFixed(1)} ${x1.toFixed(1)} 0`;
+        const path = svg('path', { d, class: cls });
+        path.style.setProperty('--c', c);
+        const crinkle = svg('path', { d, class: 'ny-crinkle' });
+        layer.append(path, crinkle);
+
+        if (layer === front) {
+          for (let p = 0; p < 7; p++) {
+            const t = rand(.08, .92);
+            perches.push({ x: x0 + span * t, y: 4 * sag * t * (1 - t), swag: i });
+          }
+          /* Ribbons drop from the low point and from the tack at each end. */
+          for (const [rx, ry, turns] of [
+            [x0 + span / 2, sag, Math.round(rand(4, 7))],
+            [x0 + rand(2, 6), 1, Math.round(rand(2, 5))],
+            ...(Math.random() < .5 ? [[x0 + span * .25, sag * .75, Math.round(rand(2, 4))] as const] : [])
+          ] as const) {
+            const curl = svg('path', { d: ribbon(rx, ry, turns), class: 'ny-streamer' });
+            curl.style.setProperty('--c', color(i + 1 + turns));
+            curl.style.setProperty('--d', `${-rand(0, 3)}s`);
+            curl.style.setProperty('--sw', `${rand(2.4, 3.8)}s`);
+            front.append(curl);
+          }
+        }
+      }
+    }
+
+    /* Confetti caught on the garland, flipping as it catches the light. */
+    const shapes = ['rect', 'circle', 'squiggle'] as const;
+    for (const [n, { x, y, swag }] of perches.entries()) {
+      const shape = shapes[n % shapes.length];
+      const g = svg('g', { transform: `translate(${x.toFixed(1)} ${(y + rand(1, 7)).toFixed(1)}) rotate(${Math.round(rand(0, 180))})` });
+      const piece = shape === 'rect'
+        ? svg('rect', { x: -3.5, y: -2, width: 7, height: 4, rx: .7 })
+        : shape === 'circle'
+          ? svg('circle', { r: 2.4 })
+          : svg('path', { d: 'M -5 0 q 1.25 -2.5 2.5 0 t 2.5 0 t 2.5 0 t 2.5 0', class: 'is-line' });
+      piece.setAttribute('class', `ny-speck ${piece.getAttribute('class') ?? ''}`.trim());
+      piece.style.setProperty('--c', color(swag + 1 + (n % 4)));
+      piece.style.setProperty('--d', `${-rand(0, 2)}s`);
+      piece.style.setProperty('--fl', `${rand(1, 2.2)}s`);
+      g.append(piece);
+      front.append(g);
     }
     host.append(s);
   };
 
+  /* Every so often a piece shakes loose and flutters down. */
+  let timer = 0;
+  const shed = () => {
+    timer = window.setTimeout(shed, rand(1400, 3200));
+    if (document.hidden || !perches.length || host.getBoundingClientRect().top < -40) return;
+    const { x, y } = perches[Math.floor(Math.random() * perches.length)];
+    const bit = document.createElement('span');
+    bit.className = `ny-shed${Math.random() < .35 ? ' is-round' : ''}`;
+    bit.style.cssText = `left:${x}px;top:${y}px;--c:${randomColor()};--dx:${rand(-30, 30).toFixed(0)}px;` +
+      `--fall:${rand(50, 110).toFixed(0)}px;--spin:${rand(360, 900).toFixed(0)}deg;--t:${rand(2.2, 3.6).toFixed(2)}s`;
+    bit.addEventListener('animationend', () => bit.remove(), { once: true });
+    host.append(bit);
+  };
+
   draw();
+  if (!ctx.reduceMotion.matches) timer = window.setTimeout(shed, 1200);
   let frame = 0;
   const onResize = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
   addEventListener('resize', onResize);
-  ctx.cleanup(() => { removeEventListener('resize', onResize); host.remove(); });
+  ctx.cleanup(() => { clearTimeout(timer); removeEventListener('resize', onResize); host.remove(); });
 }
 
 /* ---------- Countdown, midnight, and fireworks ---------- */

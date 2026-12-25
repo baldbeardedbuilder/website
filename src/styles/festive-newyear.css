@@ -4,16 +4,48 @@
 html.ny .gh-site-header { position: relative; }
 .ny-streamers {
   position: absolute; inset: auto 0 0 0; height: 0; z-index: 20;
-  pointer-events: none; overflow: visible;
+  pointer-events: none; overflow: visible; overflow-x: clip;
 }
 .ny-streamers svg { position: absolute; left: 0; top: -1px; overflow: visible; }
+.ny-swag {
+  fill: none; stroke: var(--c); stroke-width: 3.5; stroke-linecap: round;
+  filter: drop-shadow(0 1px 1.5px color-mix(in srgb, var(--c), transparent 55%));
+}
+.ny-swag.is-back { stroke-width: 2.5; opacity: .7; }
+/* A thin broken highlight along each swag reads as crinkled crepe paper. */
+.ny-crinkle {
+  fill: none; stroke: color-mix(in srgb, var(--gh-ink), transparent 70%);
+  stroke-width: 1; stroke-dasharray: 1.5 4; stroke-linecap: round;
+}
 .ny-streamer {
-  fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linecap: round;
+  fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round;
   filter: drop-shadow(0 0 2px color-mix(in srgb, var(--c), transparent 50%));
   transform-box: fill-box; transform-origin: 50% 0;
   animation: ny-sway var(--sw, 3.2s) ease-in-out infinite; animation-delay: var(--d, 0s);
 }
 @keyframes ny-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+.ny-speck {
+  fill: var(--c); transform-box: fill-box; transform-origin: center;
+  animation: ny-flip var(--fl, 1.6s) ease-in-out infinite; animation-delay: var(--d, 0s);
+}
+.ny-speck.is-line { fill: none; stroke: var(--c); stroke-width: 1.8; stroke-linecap: round; }
+@keyframes ny-flip {
+  0%, 100% { transform: scale(1, 1); filter: brightness(1); }
+  50% { transform: scale(.15, 1); filter: brightness(1.5); }
+}
+.ny-shed {
+  position: absolute; width: 6px; height: 3.5px; margin: -2px 0 0 -3px; border-radius: 1px;
+  background: var(--c); pointer-events: none;
+  animation: ny-shed var(--t, 3s) cubic-bezier(.3, .1, .6, 1) forwards;
+}
+.ny-shed.is-round { width: 4px; height: 4px; border-radius: 50%; }
+@keyframes ny-shed {
+  0% { transform: translate(0, 0) rotate(0) scaleX(1); opacity: 1; }
+  25% { transform: translate(calc(var(--dx) * .6), calc(var(--fall) * .25)) rotate(calc(var(--spin) * .25)) scaleX(.2); }
+  50% { transform: translate(calc(var(--dx) * -.2), calc(var(--fall) * .5)) rotate(calc(var(--spin) * .5)) scaleX(1); }
+  75% { transform: translate(var(--dx), calc(var(--fall) * .75)) rotate(calc(var(--spin) * .75)) scaleX(.3); opacity: .8; }
+  100% { transform: translate(calc(var(--dx) * .5), var(--fall)) rotate(var(--spin)) scaleX(1); opacity: 0; }
+}
 
 /* Countdown and greeting under the tabs */
 .ny-banner {
