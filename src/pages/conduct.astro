@@ -1,7 +1,7 @@
 ---
 import GitHubPolicy from '../components/GitHubPolicy.astro';
 import { SITE } from '../config/site';
-import { GITHUB_ACTIVITY, isGitHubPreview, siteHref } from '../lib/github-preview';
+import { GITHUB_ACTIVITY } from '../lib/github-preview';
 
 const consequences = [
   {
@@ -56,7 +56,7 @@ const outline = {
     </section>
     <section class="gh-issue-meta">
       <h2>Enforced by</h2>
-      <p>{isGitHubPreview(Astro.url.pathname) ? 'Michael Jolley' : <a href="/about/">Michael Jolley</a>}</p>
+      <p>Michael Jolley</p>
     </section>
   </Fragment>
 
@@ -144,6 +144,6 @@ const outline = {
 
   <div class="hero-actions">
     <a class="btn primary" href={`mailto:${SITE.conductEmail}`}>Email about conduct</a>
-    <a class="btn" href={siteHref(GITHUB_ACTIVITY, Astro.url.pathname)}>Browse articles and videos</a>
+    <a class="btn" href={GITHUB_ACTIVITY}>Browse articles and videos</a>
   </div>
 </GitHubPolicy>

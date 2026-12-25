@@ -1,0 +1,180 @@
+/* Christmas decorations (src/lib/festive/christmas.ts). */
+:root {
+  --xmas-wire: light-dark(#59636e, #444a58);
+  --xmas-snow: light-dark(#d1d9e0, #444a58);
+}
+
+/* Header light strand */
+html.xmas .gh-site-header { position: relative; }
+.xmas-lights {
+  position: absolute; inset: auto 0 0 0; height: 0; z-index: 20;
+  pointer-events: none; overflow: visible;
+}
+.xmas-lights svg { position: absolute; left: 0; top: -6px; overflow: visible; }
+.xmas-wire { fill: none; stroke: var(--xmas-wire); stroke-width: 1.5; }
+.xmas-bulb { pointer-events: auto; cursor: pointer; }
+.xmas-bulb .socket { fill: var(--xmas-wire); }
+.xmas-bulb .glass {
+  fill: var(--c);
+  filter: drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 9px var(--c));
+  animation: xmas-chase 2.4s ease-in-out infinite;
+  animation-delay: var(--d);
+  transform-box: fill-box; transform-origin: 50% 0;
+}
+.xmas-bulb.popped .glass {
+  fill: var(--gh-cell-0, var(--gh-surface)); filter: none; animation: xmas-pop .35s ease-out;
+}
+@keyframes xmas-chase {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; filter: drop-shadow(0 0 1px var(--c)); }
+}
+@keyframes xmas-pop {
+  0% { transform: scale(1.4); opacity: 1; }
+  40% { transform: scale(.8) rotate(12deg); }
+  100% { transform: scale(1); }
+}
+
+/* Calendar: twinkling contributions and a hidden tree */
+html.xmas .gh-calendar [data-level]:not([data-level="0"]):not(.xmas-tree) {
+  animation: xmas-twinkle var(--tw, 3s) ease-in-out infinite;
+  animation-delay: var(--td, 0s);
+}
+html.xmas .gh-calendar-grid [data-level="1"] { --glow: var(--gh-cell-1); }
+html.xmas .gh-calendar-grid [data-level="2"] { --glow: var(--gh-cell-2); }
+html.xmas .gh-calendar-grid [data-level="3"] { --glow: var(--gh-cell-3); }
+html.xmas .gh-calendar-grid [data-level="4"] { --glow: var(--gh-cell-4); }
+@keyframes xmas-twinkle {
+  0%, 100% { box-shadow: 0 0 0 transparent; filter: brightness(1); }
+  50% { box-shadow: 0 0 6px 1px var(--glow); filter: brightness(1.35); }
+}
+html.xmas .gh-calendar .xmas-tree {
+  background: var(--gh-cell-3); --glow: var(--gh-cell-2);
+  animation: xmas-twinkle 2.2s ease-in-out infinite; animation-delay: var(--td, 0s);
+}
+html.xmas .gh-calendar .xmas-tree.xmas-ornament-cell { background: var(--c); --glow: var(--c); }
+html.xmas .gh-calendar .xmas-tree.xmas-trunk { background: var(--gh-muted); animation: none; }
+html.xmas .gh-calendar .xmas-star {
+  position: relative; z-index: 1; background: var(--fest-c1); cursor: help;
+  clip-path: polygon(50% 0, 63% 35%, 100% 38%, 71% 60%, 81% 100%, 50% 77%, 19% 100%, 29% 60%, 0 38%, 37% 35%);
+  transform: scale(1.9);
+  animation: xmas-star 1.6s ease-in-out infinite;
+}
+@keyframes xmas-star {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 2px var(--fest-c1)); }
+  50% { filter: brightness(1.4) drop-shadow(0 0 6px var(--fest-c1)); }
+}
+
+/* Ornaments on pinned cards */
+html.xmas .gh-pin { position: relative; overflow: visible; }
+.xmas-ornament {
+  position: absolute; top: -1px; right: 1.2rem; width: .9rem;
+  display: flex; flex-direction: column; align-items: center;
+  transform-origin: 50% 0; pointer-events: none;
+  animation: xmas-sway 5s ease-in-out infinite; animation-delay: var(--d, 0s);
+}
+.xmas-ornament::before { content: ""; width: 1px; height: var(--len, .8rem); background: var(--gh-muted); }
+.xmas-ornament i {
+  display: block; width: .3rem; height: .22rem; margin-bottom: -1px;
+  border-radius: 1px 1px 0 0; background: var(--gh-muted);
+}
+.xmas-ornament b {
+  display: block; width: .85rem; height: .85rem; border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, var(--fest-trim) 0 12%, var(--c) 30%);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--c), transparent 40%);
+}
+.gh-pin:hover .xmas-ornament { animation: xmas-swing 1.1s ease-in-out; }
+@keyframes xmas-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes xmas-swing {
+  0% { transform: rotate(0); } 20% { transform: rotate(24deg); } 45% { transform: rotate(-16deg); }
+  70% { transform: rotate(8deg); } 100% { transform: rotate(0); }
+}
+
+/* Timeline bulbs */
+html.xmas .gh-timeline-icon {
+  border-color: var(--c);
+  animation: xmas-ring 2.8s ease-in-out infinite; animation-delay: var(--d, 0s);
+}
+@keyframes xmas-ring {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 8px 1px var(--c); }
+}
+
+/* Organization logos flash like bulbs */
+html.xmas .gh-employer-list li:nth-child(4n+1) { --d: 0s; }
+html.xmas .gh-employer-list li:nth-child(4n+2) { --d: -1.5s; }
+html.xmas .gh-employer-list li:nth-child(4n+3) { --d: -3s; }
+html.xmas .gh-employer-list li:nth-child(4n+4) { --d: -4.5s; }
+html.xmas .gh-employer-list a { animation: xmas-org-frame 6s linear infinite; animation-delay: var(--d); }
+html.xmas .gh-employer-logo { animation: xmas-org-logo 6s linear infinite; animation-delay: var(--d); }
+@keyframes xmas-org-logo {
+  0%, 22% { background: var(--fest-c1); }
+  25%, 47% { background: var(--fest-c2); }
+  50%, 72% { background: var(--fest-c3); }
+  75%, 97% { background: var(--fest-c4); }
+  100% { background: var(--fest-c1); }
+  12%, 37%, 62%, 87% { opacity: .55; }
+}
+@keyframes xmas-org-frame {
+  0%, 22% { border-color: var(--fest-c1); box-shadow: 0 0 10px -2px var(--fest-c1); }
+  25%, 47% { border-color: var(--fest-c2); box-shadow: 0 0 10px -2px var(--fest-c2); }
+  50%, 72% { border-color: var(--fest-c3); box-shadow: 0 0 10px -2px var(--fest-c3); }
+  75%, 97% { border-color: var(--fest-c4); box-shadow: 0 0 10px -2px var(--fest-c4); }
+  100% { border-color: var(--fest-c1); box-shadow: 0 0 10px -2px var(--fest-c1); }
+  12%, 37%, 62%, 87% { box-shadow: 0 0 2px -2px transparent; }
+}
+
+/* Gift-tag chips */
+html.xmas .chip { position: relative; padding-inline-start: 1.15rem; }
+html.xmas .chip::before {
+  content: ""; position: absolute; left: .4rem; top: 50%; width: .32rem; height: .32rem;
+  border: 1px solid currentColor; border-radius: 50%; transform: translateY(-50%); opacity: .6;
+}
+
+/* Like becomes a present */
+html.xmas .like > span[aria-hidden]:first-child { font-size: 0; }
+html.xmas .like > span[aria-hidden]:first-child::before { content: "\1F381"; font-size: .95rem; display: inline-block; }
+html.xmas .like[aria-pressed="true"] > span[aria-hidden]:first-child::before {
+  content: "\1F389"; animation: xmas-unwrap .5s ease-out;
+}
+@keyframes xmas-unwrap { 0% { transform: scale(.4) rotate(-30deg); } 70% { transform: scale(1.3) rotate(8deg); } 100% { transform: none; } }
+
+/* Footer snow */
+html.xmas .gh-footer { position: relative; margin-top: 1.25rem; }
+.xmas-drift {
+  position: absolute; left: 0; right: 0; top: -.7rem; height: .8rem; pointer-events: none;
+  background:
+    radial-gradient(ellipse 1.6rem .55rem at 8% 100%, var(--xmas-snow) 98%, transparent),
+    radial-gradient(ellipse 2.4rem .7rem at 27% 100%, var(--xmas-snow) 98%, transparent),
+    radial-gradient(ellipse 1.3rem .45rem at 44% 100%, var(--xmas-snow) 98%, transparent),
+    radial-gradient(ellipse 2.8rem .75rem at 63% 100%, var(--xmas-snow) 98%, transparent),
+    radial-gradient(ellipse 1.5rem .5rem at 80% 100%, var(--xmas-snow) 98%, transparent),
+    radial-gradient(ellipse 2.1rem .65rem at 95% 100%, var(--xmas-snow) 98%, transparent);
+  border-bottom: 3px solid var(--xmas-snow);
+}
+
+/* Griswold mode */
+html.xmas-griswold .xmas-bulb .glass { animation-duration: .25s; }
+html.xmas-griswold .gh-calendar [data-level] { animation-duration: .3s !important; }
+html.xmas-griswold :is(.gh-home-panel, .gh-portrait) {
+  box-shadow: 0 0 0 2px var(--fest-c1), 0 0 14px 3px var(--fest-c2);
+  animation: xmas-griswold .3s steps(2) infinite;
+}
+@keyframes xmas-griswold {
+  50% { box-shadow: 0 0 0 2px var(--fest-c4), 0 0 18px 4px var(--fest-c1); }
+}
+.xmas-blackout {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  background: #000; color: #a5aab8; font: 600 1rem/1.4 var(--mono, monospace); text-align: center;
+  animation: xmas-flicker 1.9s linear forwards;
+}
+@keyframes xmas-flicker {
+  0% { opacity: 0; } 4% { opacity: 1; } 8% { opacity: .2; } 12% { opacity: 1; }
+  18% { opacity: .5; } 22%, 85% { opacity: 1; } 100% { opacity: 0; }
+}
+
+@media (forced-colors: active) {
+  .xmas-lights, .xmas-ornament, .xmas-drift { display: none; }
+}
+@media print {
+  .xmas-lights, .xmas-ornament, .xmas-drift { display: none !important; }
+}

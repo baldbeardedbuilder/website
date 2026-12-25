@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../config/site';
-import { GITHUB_ACTIVITY, GITHUB_THEME_KEY, siteHref } from '../lib/github-preview';
+import { GITHUB_ACTIVITY, GITHUB_THEME_KEY } from '../lib/github-preview';
 import GitHubHomeIcon from './GitHubHomeIcon.astro';
 import Mark from './Mark.astro';
 
@@ -10,7 +10,6 @@ interface Props {
 }
 
 const { active, original } = Astro.props;
-const hrefFor = (path: string) => siteHref(path, Astro.url.pathname);
 const links = [
   ['/', 'Overview', 'overview', 'book'],
   [GITHUB_ACTIVITY, 'Activity', 'activity', 'activity'],
@@ -22,13 +21,13 @@ const current = (path: string, key: string) =>
 
 <header class="gh-site-header">
   <div class="gh-header-inner">
-    <a class="gh-wordmark" href={hrefFor('/')}><Mark class="gh-brand-mark" />{SITE.name}</a>
+    <a class="gh-wordmark" href="/"><Mark class="gh-brand-mark" /><span class="gh-wordmark-text">{SITE.name}</span></a>
     <div class="gh-header-actions">
-      <a class="gh-search-link" href={hrefFor('/search/')} aria-current={current('/search/', 'search')}>
+      <a class="gh-search-link" href="/search/" aria-current={current('/search/', 'search')}>
         <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5">
           <circle cx="7" cy="7" r="4.25" /><path d="m10 10 3.5 3.5" />
         </svg>
-        Search
+        <span class="gh-search-label">Search</span>
       </a>
       <button id="gh-appearance" type="button" aria-label="Appearance: System" hidden>
         <GitHubHomeIcon name="monitor" />
@@ -39,7 +38,7 @@ const current = (path: string, key: string) =>
   </div>
   <nav class="gh-site-tabs" aria-label="Profile sections">
     {links.map(([href, label, key, icon]) => (
-      <a href={key === 'accountability' ? href : hrefFor(href)} aria-current={current(href, key)}>
+      <a href={href} aria-current={current(href, key)}>
         <GitHubHomeIcon name={icon} />{label}
       </a>
     ))}

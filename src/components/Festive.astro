@@ -1,0 +1,25 @@
+---
+/*
+  Seasonal decorations: Christmas from December 1 through 26, New Year's from December 27
+  through January 6. This is only the date check. The decorations themselves, scripts and
+  styles both, live in src/lib/festive and only download in season, so the listing pages
+  keep shipping zero script the rest of the year (Decision 32).
+
+  ?festive=christmas, ?festive=newyear, or ?festive=0 force a season. ?now=<ISO date>
+  fakes the clock for testing the countdown and midnight.
+*/
+---
+
+<script>
+  /*
+    ?worker&url bundles the decorations into one standalone file and hands back its URL.
+    Importing that URL directly keeps Vite's preload helper out of this check, so pages
+    only pay for these few lines out of season.
+  */
+  import festive from '../lib/festive/festive.ts?worker&url';
+
+  const d = new Date();
+  if (/[?&](festive|now)=/.test(location.search) || d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6)) {
+    import(/* @vite-ignore */ festive);
+  }
+</script>

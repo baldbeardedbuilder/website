@@ -61,13 +61,15 @@ test('every redirect destination was actually built', { skip: !hasBuild && 'no d
   );
 });
 
-test('every topic page was built', { skip: !hasBuild && 'no dist, run pnpm build first' }, () => {
+test('retired listing pages are not built', { skip: !hasBuild && 'no dist, run pnpm build first' }, () => {
   const taxonomy = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'src', 'config', 'taxonomy.json'), 'utf8')
   );
   const topics = [...new Set(Object.values(taxonomy.entries).map((e) => e.primaryTopic))];
-  const missing = topics.filter((t) => !built(`/${t}/`));
-  assert.deepEqual(missing, [], `topic index pages missing: ${missing.join(', ')}`);
+  const retired = ['/about/', '/all/', '/articles/', '/videos/', '/topics/', '/kitchen-sink/', '/designs/', ...topics.map((t) => `/${t}/`)];
+  const lingering = retired.filter((url) => built(url));
+  assert.deepEqual(lingering, [], `retired pages still built: ${lingering.join(', ')}`);
+  assert.ok(!fs.existsSync(path.join(ROOT, 'dist', 'designs')), 'dist/designs should not exist');
 });
 
 test('every article was built at its taxonomy URL', { skip: !hasBuild && 'no dist, run pnpm build first' }, () => {

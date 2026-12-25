@@ -2,9 +2,8 @@
 import Base from '../layouts/Base.astro';
 import GitHubHomeIcon from '../components/GitHubHomeIcon.astro';
 import Mark from '../components/Mark.astro';
-import { GITHUB_ACTIVITY, siteHref } from '../lib/github-preview';
+import { GITHUB_ACTIVITY } from '../lib/github-preview';
 
-const hrefFor = (path: string) => siteHref(path, Astro.url.pathname);
 ---
 
 <Base title="Page not found" description="Find your way back to articles, videos, and publishing activity." noindex={true}>
@@ -23,7 +22,7 @@ const hrefFor = (path: string) => siteHref(path, Astro.url.pathname);
           </div>
           <Mark class="not-found-mark" />
         </div>
-        <form class="not-found-search" method="get" action={hrefFor('/search/')} role="search" aria-label="Find a page">
+        <form class="not-found-search" method="get" action="/search/" role="search" aria-label="Find a page">
           <label for="not-found-query">Search the site</label>
           <div class="not-found-search-controls">
             <input id="not-found-query" name="q" type="search" enterkeyhint="search" placeholder="Try Blazor or async" spellcheck="false" required />
@@ -32,8 +31,8 @@ const hrefFor = (path: string) => siteHref(path, Astro.url.pathname);
         </form>
       </div>
       <nav class="not-found-actions" aria-label="Helpful links">
-        <a href={hrefFor('/')}><GitHubHomeIcon name="arrow-left" /> Back to overview</a>
-        <a href={hrefFor(GITHUB_ACTIVITY)}><GitHubHomeIcon name="activity" /> Browse activity</a>
+        <a href="/"><GitHubHomeIcon name="arrow-left" /> Back to overview</a>
+        <a href={GITHUB_ACTIVITY}><GitHubHomeIcon name="activity" /> Browse activity</a>
       </nav>
     </div>
   </main>

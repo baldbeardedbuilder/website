@@ -25,9 +25,8 @@ const videoPages = firstVideoPage();
    CI build cannot turn the performance gate into a 404 audit. */
 const PAGES = [
   ['home', '/'],
-  ['topic index', '/csharp/'],
   ...firstArticlePage(),
-  ...(videoPages.length ? videoPages : [['videos', '/videos/']]),
+  ...videoPages,
 ];
 
 if (!PAGES.some(([label]) => label === 'article')) {
@@ -53,16 +52,22 @@ const THRESHOLDS = {
 
   Two budgets, not one. Decision 32 says zero JavaScript by default on content pages, and
   a single shared ceiling would quietly let an island land on the homepage and still pass.
-  The listing pages get a budget small enough that anything hydrating there fails, and the
+  The homepage gets a budget small enough that anything hydrating there fails, and the
   detail pages get room for the one island they are allowed to carry.
 */
 const MAX_SCRIPT_BYTES = {
   home: 1_000,
-  'topic index': 1_000,
-  videos: 1_000,
   article: 30_000,
   video: 30_000
 };
+
+/*
+  The seasonal decorations (src/lib/festive) only download from December 1 through
+  January 6, so they get their own line instead of counting against Decision 32. Out of
+  season the only thing left on the page is the date check, which still counts above.
+*/
+const FESTIVE_SCRIPT = /\/_astro\/festive[.-][^/]*\.js(\?|$)/;
+const MAX_FESTIVE_SCRIPT_BYTES = 12_000;
 
 const { server, base } = await serveDist();
 
@@ -101,20 +106,26 @@ for (const [label, path] of PAGES) {
     }
   }
 
-  const scriptBytes = (lhr.audits['network-requests']?.details?.items ?? [])
-    .filter((i) => (i.mimeType ?? '').includes('javascript'))
-    .reduce((sum, i) => sum + (i.transferSize ?? 0), 0);
+  const scripts = (lhr.audits['network-requests']?.details?.items ?? [])
+    .filter((i) => (i.mimeType ?? '').includes('javascript'));
+  const bytes = (items) => items.reduce((sum, i) => sum + (i.transferSize ?? 0), 0);
+  const festiveBytes = bytes(scripts.filter((i) => FESTIVE_SCRIPT.test(i.url ?? '')));
+  const scriptBytes = bytes(scripts) - festiveBytes;
 
   const budget = MAX_SCRIPT_BYTES[label];
   if (budget !== undefined && scriptBytes > budget) {
     failures.push(`${label} ships ${scriptBytes} bytes of script, budget is ${budget}`);
+  }
+  if (festiveBytes > MAX_FESTIVE_SCRIPT_BYTES) {
+    failures.push(`${label} ships ${festiveBytes} bytes of seasonal script, budget is ${MAX_FESTIVE_SCRIPT_BYTES}`);
   }
 
   rows.push(
     `  ${label.padEnd(18)} perf ${(scores.performance * 100).toFixed(0).padStart(3)}  ` +
       `bp ${(scores['best-practices'] * 100).toFixed(0).padStart(3)}  ` +
       `seo ${(scores.seo * 100).toFixed(0).padStart(3)}  ` +
-      `js ${String(scriptBytes).padStart(6)} bytes`
+      `js ${String(scriptBytes).padStart(6)} bytes` +
+      (festiveBytes ? `  seasonal ${String(festiveBytes).padStart(6)} bytes` : '')
   );
 }
 

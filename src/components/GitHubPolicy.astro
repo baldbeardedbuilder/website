@@ -2,7 +2,6 @@
 import '../styles/github-issue.css';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
-import { isGitHubPreview, siteHref } from '../lib/github-preview';
 import GitHubHomeIcon from './GitHubHomeIcon.astro';
 
 interface Props {
@@ -14,8 +13,6 @@ interface Props {
 }
 
 const { title, heading, description, updated, outline } = Astro.props;
-const preview = isGitHubPreview(Astro.url.pathname);
-const home = siteHref('/', Astro.url.pathname);
 const lastChanged = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'short',
@@ -28,13 +25,13 @@ const lastChanged = new Intl.DateTimeFormat('en-GB', {
   <main id="main" class="gh-issue">
     <article
       aria-labelledby="gh-issue-title"
-      data-pagefind-body={preview ? undefined : true}
+      data-pagefind-body
       data-pagefind-filter="kind:page"
     >
       <header class="gh-issue-heading">
         <h1 id="gh-issue-title">{heading}</h1>
         <span class="gh-issue-status"><GitHubHomeIcon name="issue-open" /> Policy</span>
-        <a class="gh-issue-back" href={home}><GitHubHomeIcon name="arrow-left" /> Back to overview</a>
+        <a class="gh-issue-back" href="/"><GitHubHomeIcon name="arrow-left" /> Back to overview</a>
       </header>
 
       <div class="gh-issue-layout">

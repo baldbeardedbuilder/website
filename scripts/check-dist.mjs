@@ -19,8 +19,7 @@ const DIST = 'dist';
 */
 const PARKED = [
   { route: 'report', why: 'Problem reports are retired.' },
-  { route: 'uses', why: 'The gear directory is parked for now.' },
-  { route: 'designs/github/uses', why: 'The gear directory is parked for now.' }
+  { route: 'uses', why: 'The gear directory is parked for now.' }
 ];
 
 const problems = [];

@@ -1,5 +1,4 @@
 ---
-import { GITHUB_BLOG_SAMPLE, siteHref } from '../lib/github-preview';
 import type { ActivityItem } from '../lib/publishing-activity';
 import GitHubHomeIcon from './GitHubHomeIcon.astro';
 
@@ -13,7 +12,7 @@ const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numer
 const months = Map.groupBy(items, (item) => monthFormat.format(item.date));
 function postHref(item: ActivityItem) {
   if (item.kind === 'drip') return item.href;
-  return item.key === `blog:${GITHUB_BLOG_SAMPLE}` ? siteHref(item.href, Astro.url.pathname) : item.external ?? item.href;
+  return item.external ?? item.href;
 }
 const groups = {
   article: { verb: 'Published', noun: 'article', icon: 'file' },

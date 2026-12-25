@@ -37,12 +37,10 @@ const wildcards = parsed.filter((r) => r.from.includes('*'));
 /** Pages v2 serves. Anything a redirect points at has to be in here. */
 const pages = new Set([
   '/',
-  '/about/',
   '/conduct/',
   '/privacy/',
   '/search/',
   '/terms/',
-  '/videos/',
   /*
     Articles only.
 
@@ -51,12 +49,11 @@ const pages = new Set([
     and this test cannot see the database. So a redirect pointing at a video url is a
     redirect that might land on a 404 depending on what somebody has written this week,
     which is not a redirect anybody should be allowed to write. Sending it to YouTube or
-    to the topic feed is the answer, and the test below is what enforces that.
+    home is the answer, and the test below is what enforces that.
   */
   ...Object.entries(taxonomy.entries)
     .filter(([key]) => key.startsWith('blog:'))
-    .map(([, e]) => e.url),
-  ...Object.values(taxonomy.entries).map((e) => `/${e.primaryTopic}/`)
+    .map(([, e]) => e.url)
 ]);
 
 test('every redirect has a source, a destination and a 301', () => {
@@ -131,18 +128,29 @@ test('articles stay at /blog/ and old topic URLs redirect there directly', () =>
     '/blog/field-unlocked-in-c-14-property-logic-without-the-boilerplate/');
 });
 
+test('retired listing pages and every topic index go home', () => {
+  const rules = new Map(explicit.map((r) => [r.from, r.to]));
+  const topics = [...new Set(Object.values(taxonomy.entries).map((e) => e.primaryTopic))];
+  const retired = [
+    '/about/', '/all/', '/articles/', '/videos/', '/topics/',
+    ...topics.flatMap((t) => [`/${t}/`, `/${t}/articles/`, `/${t}/videos/`])
+  ];
+  for (const url of retired) {
+    assert.equal(rules.get(url), '/', url);
+    assert.equal(rules.get(url.slice(0, -1)), '/', url.slice(0, -1));
+  }
+});
+
 test('renamed copilot topic URLs resolve without chains', () => {
   const rules = new Map(explicit.map((r) => [r.from, r.to]));
-  const topicUrl = '/copilot-ai/';
-
-  assert.equal(rules.get('/copilot/'), topicUrl);
-  assert.equal(rules.get('/copilot'), topicUrl);
+  assert.equal(rules.get('/copilot/'), '/');
+  assert.equal(rules.get('/copilot'), '/');
 
   for (const [key, entry] of Object.entries(taxonomy.entries)) {
     if (entry.primaryTopic !== 'copilot-ai') continue;
     const slug = key.startsWith('blog:') ? entry.legacyTopicUrl?.match(/^\/copilot-ai\/([^/]+)\/$/)?.[1] : entry.slug;
     if (!slug) continue;
-    const expected = key.startsWith('blog:') ? entry.url : topicUrl;
+    const expected = key.startsWith('blog:') ? entry.url : '/';
     assert.equal(rules.get(`/copilot/${slug}/`), expected);
     assert.equal(rules.get(`/copilot/${slug}`), expected);
   }

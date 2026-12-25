@@ -4,10 +4,11 @@ import '../styles/app.css';
 import '../styles/type-stage.css';
 import '../styles/github-site.css';
 
+import Festive from '../components/Festive.astro';
 import GitHubSiteFooter from '../components/GitHubSiteFooter.astro';
 import GitHubSiteHeader from '../components/GitHubSiteHeader.astro';
 import { SITE, SOCIAL_IMAGES } from '../config/site';
-import { GITHUB_PREVIEW, GITHUB_THEME_KEY, isGitHubPreview } from '../lib/github-preview';
+import { GITHUB_THEME_KEY } from '../lib/github-preview';
 
 interface Props {
   title: string;
@@ -28,10 +29,7 @@ const {
 } = Astro.props;
 
 const pageTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
-const preview = isGitHubPreview(Astro.url.pathname);
-const original = preview
-  ? Astro.url.pathname.slice(GITHUB_PREVIEW.length) || '/'
-  : Astro.url.pathname;
+const original = Astro.url.pathname;
 const canonicalUrl = canonical ?? new URL(original, Astro.site).href;
 const socialImage = new URL(image, Astro.site).href;
 ---
@@ -44,7 +42,7 @@ const socialImage = new URL(image, Astro.site).href;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    {(noindex || preview) && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <script is:inline>document.documentElement.classList.add('js');</script>
     <script is:inline define:vars={{ key: GITHUB_THEME_KEY }}>
@@ -73,13 +71,11 @@ const socialImage = new URL(image, Astro.site).href;
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
     <slot name="head" />
   </head>
-  <body
-    class="github-site"
-    data-pagefind-ignore={preview ? 'all' : undefined}
-  >
+  <body class="github-site">
     <a class="skip" href="#main">Skip to content</a>
     <GitHubSiteHeader active={active} original={original} />
     <slot />
     <GitHubSiteFooter />
+    <Festive />
   </body>
 </html>

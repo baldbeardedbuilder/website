@@ -18,12 +18,6 @@ import { provenanceSuffix } from './lib/provenance.mjs';
    a line here, which is the point. */
 const PAGES = [
   ['home', '/'],
-  ['all content', '/all/'],
-  ['articles', '/articles/'],
-  ['videos', '/videos/'],
-  ['topics', '/topics/'],
-  ['topic index', '/csharp/'],
-  ['topic filtered', '/csharp/articles/'],
   /*
     The article archetype is discovered rather than named. It used to be a hardcoded slug
     sitting in this file alongside the discovery function that exists to avoid exactly that,
@@ -35,10 +29,9 @@ const PAGES = [
   /*
     A video detail page exists only when there is a video_pages row for it, and there are
     none until Michael writes one. So there is no video page archetype to audit yet, and
-    hardcoding a URL here just makes the gate fail on a page nobody asked for. The videos
-    index above is the surface every video actually has.
+    hardcoding a URL here just makes the gate fail on a page nobody asked for. The activity
+    feed on the homepage is the surface every video actually has.
   */
-  ['about', '/about/'],
   ['conduct', '/conduct/'],
   ['privacy', '/privacy/'],
   ['terms', '/terms/'],
