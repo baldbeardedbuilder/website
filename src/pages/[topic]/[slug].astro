@@ -110,14 +110,14 @@ const likes = video ? await bakedLike('content', item.key) : 0;
     <div class="detail-shell">
       <aside class="detail-rail" aria-label="About this piece">
         <dl>
-          <div><dt>Topic</dt><dd><a href={`/${topic.slug}/`}>{topic.title}</a></dd></div>
+          <div><dt>Topic</dt><dd>{topic.title}</dd></div>
           <div><dt>Published</dt><dd><time datetime={item.date.toISOString()}>{dateLabel}</time></dd></div>
           <div><dt>{video ? 'Run time' : 'Read time'}</dt><dd>{item.length}</dd></div>
           {item.views !== null && <div><dt>Views</dt><dd>{item.views.toLocaleString('en-US')}</dd></div>}
           {alsoFiled.length > 0 && (
             <div>
               <dt>Also filed</dt>
-              <dd>{alsoFiled.map((filed) => <a href={`/${filed!.slug}/`}>{filed!.title}</a>)}</dd>
+              <dd>{alsoFiled.map((filed) => filed!.title).join(', ')}</dd>
             </div>
           )}
         </dl>

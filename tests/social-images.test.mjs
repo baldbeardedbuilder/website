@@ -15,17 +15,14 @@ const config = read('src', 'config', 'site.ts');
 const base = read('src', 'layouts', 'Base.astro');
 const home = read('src', 'components', 'GitHubHomepage.astro');
 const article = read('src', 'components', 'GitHubBlogDetail.astro');
-const about = read('src', 'pages', 'about.astro');
 const detail = read('src', 'pages', '[topic]', '[slug].astro');
 const taxonomy = JSON.parse(read('src', 'config', 'taxonomy.json'));
 
 test('page groups use their intended social images', () => {
   assert.match(config, /home: 'https:\/\/res\.cloudinary\.com\/.+\/ograph\/home_[^']+\.png'/);
-  assert.match(config, /about: 'https:\/\/res\.cloudinary\.com\/.+\/ograph\/about_[^']+\.png'/);
   assert.match(config, /misc: 'https:\/\/res\.cloudinary\.com\/.+\/ograph\/misc_[^']+\.png'/);
   assert.match(base, /image = SOCIAL_IMAGES\.misc/);
   assert.match(home, /image=\{SOCIAL_IMAGES\.home\}/);
-  assert.match(about, /image=\{SOCIAL_IMAGES\.about\}/);
 });
 
 test('Open Graph and Twitter publish the same large image', () => {

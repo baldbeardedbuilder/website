@@ -10,10 +10,8 @@
 */
 import GitHubPolicy from '../components/GitHubPolicy.astro';
 import { SITE } from '../config/site';
-import { GITHUB_ACTIVITY, isGitHubPreview, siteHref } from '../lib/github-preview';
+import { GITHUB_ACTIVITY } from '../lib/github-preview';
 
-const preview = isGitHubPreview(Astro.url.pathname);
-const privacy = siteHref('/privacy/', Astro.url.pathname);
 const outline = {
   ownership: 'Who owns what',
   'using-the-work': 'Using the work',
@@ -35,7 +33,7 @@ const outline = {
   <Fragment slot="details">
     <section class="gh-issue-meta">
       <h2>Who runs this</h2>
-      <p>{preview ? 'Michael Jolley' : <a href="/about/">Michael Jolley</a>}</p>
+      <p>Michael Jolley</p>
     </section>
     <section class="gh-issue-meta">
       <h2>Site content</h2>
@@ -47,7 +45,7 @@ const outline = {
     </section>
     <section class="gh-issue-meta">
       <h2>The rules</h2>
-      <p><a href={siteHref('/conduct/', Astro.url.pathname)}>Code of conduct</a></p>
+      <p><a href="/conduct/">Code of conduct</a></p>
     </section>
   </Fragment>
 
@@ -118,7 +116,7 @@ const outline = {
 
   <h2 id="privacy">{outline.privacy}</h2>
   <p>
-    The <a href={privacy}>privacy page</a> explains what the site stores, why it is
+    The <a href="/privacy/">privacy page</a> explains what the site stores, why it is
     stored, and how to ask for it to be removed.
   </p>
 
@@ -139,9 +137,7 @@ const outline = {
   </div>
 
   <div class="hero-actions">
-    {preview
-      ? <a class="btn primary" href={siteHref(GITHUB_ACTIVITY, Astro.url.pathname)}>Browse publishing activity</a>
-      : <a class="btn primary" href="/articles/">Read the articles</a>}
-    <a class="btn" href={privacy}>Privacy</a>
+    <a class="btn primary" href={GITHUB_ACTIVITY}>Browse publishing activity</a>
+    <a class="btn" href="/privacy/">Privacy</a>
   </div>
 </GitHubPolicy>

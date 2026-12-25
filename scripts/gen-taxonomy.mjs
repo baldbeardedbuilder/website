@@ -323,7 +323,7 @@ for (const item of items) {
 const taken = new Map();
 const collisions = [];
 
-// A topic serves /[topic]/articles/ and /[topic]/videos/ as filter views, so those two
+// /[topic]/articles/ and /[topic]/videos/ were filter views and now redirect home, so those two
 // slugs are spoken for inside every topic before any content is placed.
 const TOPIC_FILTERS = ['articles', 'videos'];
 for (const topic of Object.keys(SIGNALS)) {

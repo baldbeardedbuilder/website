@@ -13,6 +13,7 @@
     3. LEGACY_ALIASES below, the pre Astro /posts/ URLs. Hand maintained because there is
        no machine readable record of them anywhere.
     4. Index and pagination routes that no longer exist in v2.
+    5. Retired listing pages: the old archives, the topic indexes and their filters.
 
   Run: pnpm redirects
 */
@@ -23,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TAXONOMY = path.join(ROOT, 'src', 'config', 'taxonomy.json');
+const SITE_CONFIG = path.join(ROOT, 'src', 'config', 'site.ts');
 const OUT = path.join(ROOT, 'public', '_redirects');
 
 /**
@@ -61,6 +63,13 @@ const RETIRED = [
   '/posts/cheers-to-2019-bring-on-2020/'
 ];
 
+/**
+ * Listing pages the GitHub style design replaced with the overview and its publishing
+ * activity. Each topic also served /[topic]/articles/ and /[topic]/videos/ as filters.
+ */
+const RETIRED_PAGES = ['/about/', '/all/', '/articles/', '/videos/', '/topics/'];
+const TOPIC_FILTERS = ['articles', 'videos'];
+
 /** Previous topic slugs that must keep resolving after a taxonomy rename. */
 const TOPIC_ALIASES = {
   copilot: 'copilot-ai'
@@ -69,6 +78,9 @@ const TOPIC_ALIASES = {
 const taxonomy = JSON.parse(fs.readFileSync(TAXONOMY, 'utf8'));
 const entries = taxonomy.entries;
 const blogUrls = new Set(Object.entries(entries).filter(([key]) => key.startsWith('blog:')).map(([, e]) => e.url));
+
+const topicsBlock = fs.readFileSync(SITE_CONFIG, 'utf8').match(/export const TOPICS[^=]*=\s*\[([\s\S]*?)\n\];/)?.[1] ?? '';
+const TOPIC_SLUGS = [...topicsBlock.matchAll(/^\s{4}slug: '([^']+)'/gm)].map(([, slug]) => slug);
 
 /** old path to new path. A Map so a duplicate source is caught rather than merged. */
 const rules = new Map();
@@ -115,13 +127,13 @@ for (const [key, e] of Object.entries(entries)) {
 
 /*
   Topic renames keep old inbound links working without introducing redirect chains.
-  Articles can land on their new permanent URL. Video pages are conditional, so their
-  old URLs land on the renamed topic instead of potentially redirecting to a 404.
+  Articles can land on their new permanent URL. Video pages are conditional, and topic
+  pages are retired, so everything else under the old topic goes home.
 */
 for (const [from, to] of Object.entries(TOPIC_ALIASES)) {
   const topicUrl = `/${to}/`;
-  add(`/${from}/`, topicUrl);
-  add(`/${from}`, topicUrl);
+  add(`/${from}/`, '/');
+  add(`/${from}`, '/');
 
   for (const [key, entry] of Object.entries(entries)) {
     if (key.startsWith('blog:')) {
@@ -131,7 +143,7 @@ for (const [from, to] of Object.entries(TOPIC_ALIASES)) {
       continue;
     }
     if (entry.primaryTopic !== to) continue;
-    addAlias(`/${from}/${entry.slug}`, topicUrl);
+    addAlias(`/${from}/${entry.slug}`, '/');
   }
 }
 
@@ -151,15 +163,25 @@ for (const from of RETIRED) {
      replace the single flat blog index, so a blog index page has no successor and home
      carries the Fresh rail, which makes it the honest destination.
 
-     The video index does have a successor. /videos/ is a real page again, listing the
-     whole catalogue, so the old index and its pagination land there rather than being
-     dumped on the front page.
+     The old video index pagination goes home too, because /videos/ is retired below
+     and pointing at it would be a chain.
 */
 add('/blog/', '/');
 for (let n = 2; n <= 12; n++) {
   if (!blogUrls.has(`/blog/${n}/`)) add(`/blog/${n}/`, '/');
-  add(`/videos/${n}/`, '/videos/');
+  add(`/videos/${n}/`, '/');
 }
+
+/*
+  5. Retired listing pages. The overview and its publishing activity replaced every one
+     of them, so they go home. Only the topic index and its filters are named, never a
+     /[topic]/* wildcard, because video pages still live under the topic.
+*/
+if (TOPIC_SLUGS.length === 0) problems.push('no topics found in src/config/site.ts');
+for (const topic of TOPIC_SLUGS) {
+  RETIRED_PAGES.push(`/${topic}/`, ...TOPIC_FILTERS.map((filter) => `/${topic}/${filter}/`));
+}
+for (const from of RETIRED_PAGES) addAlias(from, '/');
 
 const sorted = [...rules.entries()].sort(([a], [b]) => {
   // Longest first so a specific rule can never sit behind a shorter one that also

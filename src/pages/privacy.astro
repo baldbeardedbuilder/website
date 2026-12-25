@@ -12,7 +12,6 @@
 */
 import GitHubPolicy from '../components/GitHubPolicy.astro';
 import { EXTERNAL, SITE } from '../config/site';
-import { isGitHubPreview, siteHref } from '../lib/github-preview';
 
 const outline = {
   'what-i-hold': 'What I hold, and how to get rid of it',
@@ -64,7 +63,7 @@ const held = [
   <Fragment slot="details">
     <section class="gh-issue-meta">
       <h2>Who runs this</h2>
-      <p>{isGitHubPreview(Astro.url.pathname) ? 'Michael Jolley' : <a href="/about/">Michael Jolley</a>}</p>
+      <p>Michael Jolley</p>
     </section>
     <section class="gh-issue-meta">
       <h2>Ad trackers</h2>
@@ -178,7 +177,7 @@ const held = [
 
   <div class="hero-actions">
     <a class="btn primary" href={`mailto:${SITE.privacyEmail}`}>Ask about your data</a>
-    <a class="btn" href={siteHref('/terms/', Astro.url.pathname)}>Terms</a>
+    <a class="btn" href="/terms/">Terms</a>
   </div>
 </GitHubPolicy>
 

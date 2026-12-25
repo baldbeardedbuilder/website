@@ -293,7 +293,7 @@ html[data-github-theme="dark"]:has(> .github-site) { color-scheme: dark; }
 }
 .github-site .search-filter-heading .filter-reset { color: var(--gh-link); }
 .github-site .search-filter-heading .filter-reset:hover { text-decoration: underline; }
-.github-site .search-filter-groups, .github-site .search-filter-groups.is-single {
+.github-site .search-filter-groups {
   grid-template-columns: minmax(0, 1fr); gap: 0;
 }
 .github-site .search-filter-groups fieldset {
@@ -381,7 +381,7 @@ html[data-github-theme="dark"]:has(> .github-site) { color-scheme: dark; }
 .github-site .search-noscript { grid-column: auto; }
 @media (max-width: 48rem) {
   .github-site .search-layout { grid-template-columns: minmax(0, 1fr); }
-  .github-site .search-filter-groups, .github-site .search-filter-groups.is-single {
+  .github-site .search-filter-groups {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem;
   }
   .github-site .search-filter-groups fieldset + fieldset {

@@ -4,7 +4,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import { SITE, topicBySlug } from '../config/site';
 import Base from '../layouts/Base.astro';
 import type { Item } from '../lib/content';
-import { GITHUB_ACTIVITY, isGitHubPreview, siteHref } from '../lib/github-preview';
+import { GITHUB_ACTIVITY } from '../lib/github-preview';
 import GitHubHomeIcon from './GitHubHomeIcon.astro';
 import LikeButton from './islands/LikeButton';
 import RelatedContent from './RelatedContent.astro';
@@ -21,8 +21,7 @@ const { Content, headings } = await render(post);
 const sections = headings.filter(({ depth }) => depth === 2);
 const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(item.date);
 const tags = post.data.tags ?? [];
-const preview = isGitHubPreview(Astro.url.pathname);
-const activity = siteHref(GITHUB_ACTIVITY, Astro.url.pathname);
+const activity = GITHUB_ACTIVITY;
 const description = item.description || `Article about ${topicBySlug(item.topic)?.title ?? item.topic}.`;
 ---
 
@@ -30,7 +29,7 @@ const description = item.description || `Article about ${topicBySlug(item.topic)
   <main
     id="main"
     class="gh-issue"
-    data-pagefind-body={preview ? undefined : true}
+    data-pagefind-body
     data-pagefind-meta="kind:article"
     data-pagefind-filter={`topic:${item.topic}`}
   >

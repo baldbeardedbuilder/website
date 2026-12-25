@@ -1,7 +1,7 @@
 /*
   Browser layout gate for the site.
 
-  It measures the Profile and publishing feed, archive rows, and issue reading grid.
+  It measures the Profile and publishing feed, and the issue reading grid.
 */
 
 import { chromium } from 'playwright';
@@ -59,32 +59,6 @@ for (const width of [1280, 390]) {
     measurements++;
   }
 
-  await page.close();
-}
-
-for (const [label, path] of [
-  ['articles', '/articles/'],
-  ['videos', '/videos/'],
-  ['topics', '/topics/'],
-  ['topic', '/csharp/']
-]) {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await page.goto(base + path, { waitUntil: 'networkidle' });
-  const result = await page.evaluate(() => {
-    const doc = document.documentElement;
-    const rows = [...document.querySelectorAll('.archive-row, .topic-directory a')].map((row) => {
-      const box = row.getBoundingClientRect();
-      return { left: box.left, right: box.right, width: box.width, height: box.height };
-    });
-    return { overflow: doc.scrollWidth - doc.clientWidth, rows };
-  });
-  if (result.overflow > 1) failures.push(`${label} scrolls sideways by ${result.overflow}px at 390px.`);
-  if (result.rows.length === 0) failures.push(`${label} has no archive or directory rows to measure.`);
-  for (const row of result.rows) {
-    insideViewport(row, 390, `${label} row`);
-    if (row.width <= 0 || row.height < 44) failures.push(`${label} has a collapsed row at 390px.`);
-    measurements++;
-  }
   await page.close();
 }
 

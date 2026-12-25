@@ -6,8 +6,6 @@
   static index while giving every layout boundary an explicit min-width of zero.
 */
 import Base from '../layouts/Base.astro';
-import { isGitHubPreview, siteHref } from '../lib/github-preview';
-const preview = isGitHubPreview(Astro.url.pathname);
 ---
 
 <Base
@@ -57,19 +55,19 @@ const preview = isGitHubPreview(Astro.url.pathname);
               <span>Filters</span>
               <button class="filter-reset" type="button" hidden>Clear filters</button>
             </div>
-            <div class:list={['search-filter-groups', { 'is-single': preview }]}>
+            <div class="search-filter-groups">
               <fieldset>
                 <legend>Kind</legend>
                 <div class="filter-options" data-filter-group="kind">
                   <span class="filter-loading">Loading kinds...</span>
                 </div>
               </fieldset>
-              {!preview && <fieldset>
+              <fieldset>
                 <legend>Topic</legend>
                 <div class="filter-options" data-filter-group="topic">
                   <span class="filter-loading">Loading topics...</span>
                 </div>
-              </fieldset>}
+              </fieldset>
             </div>
           </div>
           </aside>
@@ -102,7 +100,7 @@ const preview = isGitHubPreview(Astro.url.pathname);
             than on a server. Everything else on this site works without it.
           </p>
           <p>
-            Start from <a href={siteHref('/', Astro.url.pathname)}>the front page</a>.
+            Start from <a href="/">the front page</a>.
           </p>
         </div>
       </noscript>
@@ -111,8 +109,6 @@ const preview = isGitHubPreview(Astro.url.pathname);
 </Base>
 
 <script>
-  import { isGitHubPreview } from '../lib/github-preview';
-
   type FilterCounts = Record<string, Record<string, number>>;
 
   interface ResultData {
@@ -161,11 +157,10 @@ const preview = isGitHubPreview(Astro.url.pathname);
     const PAGE_SIZE = 10;
     const PAGEFIND_PATH = '/pagefind/pagefind.js';
     const params = new URLSearchParams(window.location.search);
-    const preview = isGitHubPreview(window.location.pathname);
-    const filterGroups = preview ? (['kind'] as const) : (['kind', 'topic'] as const);
+    const filterGroups = ['kind', 'topic'] as const;
     const selected: Record<'kind' | 'topic', string | null> = {
       kind: params.get('kind'),
-      topic: preview ? null : params.get('topic')
+      topic: params.get('topic')
     };
     const resultCache = new Map<string, ResultData>();
     let pagefind: PagefindApi | null = null;
@@ -739,7 +734,6 @@ const preview = isGitHubPreview(Astro.url.pathname);
     gap: 1rem 2rem;
   }
 
-  .search-filter-groups.is-single { grid-template-columns: minmax(0, 1fr); }
 
   .search-filter-groups fieldset {
     min-width: 0;

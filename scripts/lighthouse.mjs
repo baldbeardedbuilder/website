@@ -25,9 +25,8 @@ const videoPages = firstVideoPage();
    CI build cannot turn the performance gate into a 404 audit. */
 const PAGES = [
   ['home', '/'],
-  ['topic index', '/csharp/'],
   ...firstArticlePage(),
-  ...(videoPages.length ? videoPages : [['videos', '/videos/']]),
+  ...videoPages,
 ];
 
 if (!PAGES.some(([label]) => label === 'article')) {
@@ -53,13 +52,11 @@ const THRESHOLDS = {
 
   Two budgets, not one. Decision 32 says zero JavaScript by default on content pages, and
   a single shared ceiling would quietly let an island land on the homepage and still pass.
-  The listing pages get a budget small enough that anything hydrating there fails, and the
+  The homepage gets a budget small enough that anything hydrating there fails, and the
   detail pages get room for the one island they are allowed to carry.
 */
 const MAX_SCRIPT_BYTES = {
   home: 1_000,
-  'topic index': 1_000,
-  videos: 1_000,
   article: 30_000,
   video: 30_000
 };

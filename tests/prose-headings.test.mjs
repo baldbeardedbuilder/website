@@ -111,31 +111,14 @@ test('no built page draws a heading above h2 inside prose', { skip: !hasDist }, 
 });
 
 test('no built page carries two h1 elements', { skip: !hasDist }, () => {
-  /*
-    One page is exempt and it is exempt for a reason that cannot be derived from its
-    markup. /kitchen-sink/ is the design system proof page: it is noindex, it is out of the
-    sitemap, and its whole job is to draw every primitive exactly as production draws it,
-    including the story head, which is an h1 because a story page's title is an h1. Giving
-    the sample a different tag would mean the proof page no longer proves the thing it
-    exists for, since .storyhead h1 is the selector that styles it.
-
-    The exemption is a claim rather than a hole. The page has to still be there and still
-    have exactly the two, so deleting it or growing a third turns this red rather than
-    passing quietly on an exclusion nobody has read in a year.
-  */
-  const exempt = path.join('kitchen-sink', 'index.html');
   /** @type {string[]} */
   const offenders = [];
   let pages = 0;
-  let exemptCount = -1;
   for (const file of htmlFiles(dist)) {
     pages += 1;
-    const rel = path.relative(dist, file);
     const count = [...fs.readFileSync(file, 'utf8').matchAll(/<h1[\s>]/g)].length;
-    if (rel === exempt) exemptCount = count;
-    else if (count > 1) offenders.push(`${rel} has ${count}`);
+    if (count > 1) offenders.push(`${path.relative(dist, file)} has ${count}`);
   }
   assert.ok(pages > 0, 'found no built pages to read');
   assert.deepEqual(offenders, [], offenders.join(', '));
-  assert.equal(exemptCount, 2, `${exempt} is exempt for two h1 and now has ${exemptCount}`);
 });
