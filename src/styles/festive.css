@@ -1,0 +1,68 @@
+/*
+  Shared pieces for the seasonal decorations (src/lib/festive). Only colors that already
+  exist on the site: the calendar greens, the link blues, and the activity purple.
+*/
+:root {
+  --fest-c1: light-dark(#4ac26b, #83c75a);
+  --fest-c2: light-dark(#0969da, #91b4ff);
+  --fest-c3: light-dark(#116329, #518e2f);
+  --fest-c4: light-dark(#0969da, #5458ca);
+  --fest-c5: light-dark(#aceebb, #aceebb);
+  --fest-trim: light-dark(#ffffff, #e1e4ed);
+}
+
+@property --fest-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* Toggle */
+.fest-toggle {
+  position: relative; display: none; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+  border: 1px solid var(--gh-line); border-radius: var(--gh-radius);
+  background: var(--gh-chrome); font-size: 1rem; line-height: 1; cursor: pointer;
+}
+html.fest-season .fest-toggle { display: grid; }
+.fest-toggle:hover { background: var(--gh-hover); }
+.fest-toggle > span { transition: filter .2s, opacity .2s; }
+.fest-toggle[aria-pressed="false"] > span { filter: grayscale(1); opacity: .55; }
+.fest-toggle[aria-pressed="false"]:hover > span { filter: none; opacity: 1; }
+
+/* While off, a light runs laps around the toggle, a fresh color each lap. */
+.fest-toggle[aria-pressed="false"]::before {
+  content: ""; position: absolute; inset: -2px; padding: 2px; border-radius: inherit;
+  background: conic-gradient(from var(--fest-a), transparent 0 62%, var(--c, var(--fest-c1)) 88%, transparent 100%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 3px var(--c, var(--fest-c1))) drop-shadow(0 0 6px var(--c, var(--fest-c1)));
+  animation: fest-lap 2.4s linear infinite;
+  pointer-events: none;
+}
+@keyframes fest-lap { to { --fest-a: 360deg; } }
+
+/* Portrait halo: now and then a light races around the profile picture */
+.fest-portrait-host { position: relative; }
+.fest-halo {
+  position: absolute; inset: -4px; padding: 3px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from var(--fest-a), transparent 0 55%, var(--c) 85%, var(--head, var(--c)) 99%, transparent 100%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 10px var(--c));
+  opacity: 0;
+}
+
+.fest-footer-note { color: var(--gh-muted); }
+
+/* Little particles thrown off by bulbs, sparklers, and poppers */
+.fest-spark {
+  position: absolute; z-index: 60; width: var(--s, 4px); height: var(--s, 4px); border-radius: 50%;
+  background: var(--c); pointer-events: none;
+  animation: fest-spark var(--t, .5s) ease-out forwards;
+}
+@keyframes fest-spark { to { transform: translate(var(--x), var(--y)); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.fest-on *, html.fest-on *::before, html.fest-on *::after { animation: none !important; }
+  .fest-toggle[aria-pressed="false"]::before { animation: none; background: var(--c, var(--fest-c1)); }
+}
+@media (forced-colors: active) {
+  .fest-halo, .fest-spark { display: none; }
+}
+@media print {
+  .fest-halo, .fest-spark, .fest-toggle { display: none !important; }
+}

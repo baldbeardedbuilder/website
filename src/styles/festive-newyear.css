@@ -1,0 +1,146 @@
+/* New Year's decorations (src/lib/festive/festive-newyear.ts). */
+
+/* Streamers hanging from the header */
+html.ny .gh-site-header { position: relative; }
+.ny-streamers {
+  position: absolute; inset: auto 0 0 0; height: 0; z-index: 20;
+  pointer-events: none; overflow: visible;
+}
+.ny-streamers svg { position: absolute; left: 0; top: -1px; overflow: visible; }
+.ny-streamer {
+  fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linecap: round;
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--c), transparent 50%));
+  transform-box: fill-box; transform-origin: 50% 0;
+  animation: ny-sway var(--sw, 3.2s) ease-in-out infinite; animation-delay: var(--d, 0s);
+}
+@keyframes ny-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+
+/* Countdown and greeting under the tabs */
+.ny-banner {
+  display: flex; justify-content: center; align-items: baseline; gap: .4rem;
+  padding: .3rem 1rem; border-top: 1px solid var(--gh-line);
+  color: var(--gh-ink); font-size: .82rem; text-align: center;
+}
+.ny-banner b { color: var(--gh-link); font-variant-numeric: tabular-nums; font-weight: 700; }
+
+/* Calendar: replay the year once, then shimmer. The next year hides in the last weeks. */
+html.ny .gh-calendar-grid [data-level="1"] { --glow: var(--gh-cell-1); }
+html.ny .gh-calendar-grid [data-level="2"] { --glow: var(--gh-cell-2); }
+html.ny .gh-calendar-grid [data-level="3"] { --glow: var(--gh-cell-3); }
+html.ny .gh-calendar-grid [data-level="4"] { --glow: var(--gh-cell-4); }
+html.ny .gh-calendar [data-level]:not([data-level="0"]),
+html.ny .gh-calendar .ny-digit {
+  animation:
+    ny-replay .7s ease-out var(--rd, 0s) both,
+    ny-shimmer 4s ease-in-out var(--sd, 1s) infinite;
+}
+html.ny .gh-calendar .ny-digit { background: var(--c); --glow: var(--c); cursor: help; }
+@keyframes ny-replay {
+  0% { transform: scale(1); filter: brightness(1); box-shadow: none; }
+  40% { transform: scale(1.6); filter: brightness(1.8); box-shadow: 0 0 8px 2px var(--glow); }
+  100% { transform: scale(1); filter: brightness(1); box-shadow: none; }
+}
+@keyframes ny-shimmer {
+  0%, 100% { filter: brightness(1); box-shadow: none; }
+  50% { filter: brightness(1.3); box-shadow: 0 0 5px 1px var(--glow); }
+}
+
+/* Party poppers on pinned cards */
+.ny-confetti {
+  position: absolute; z-index: 60; width: var(--w, 6px); height: var(--h, 3px); border-radius: 1px;
+  background: var(--c); pointer-events: none;
+  animation: ny-confetti var(--t, .95s) cubic-bezier(.2, .6, .4, 1) forwards;
+}
+@keyframes ny-confetti {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  35% { transform: translate(calc(var(--x) * .55), var(--up)) rotate(calc(var(--r) * .4)); opacity: 1; }
+  100% { transform: translate(var(--x), var(--down)) rotate(var(--r)); opacity: 0; }
+}
+
+/* Timeline: a clink for each new month */
+.ny-clink {
+  position: absolute; left: 50%; top: -.2rem; font-size: 1rem; line-height: 1; pointer-events: none;
+  transform: translate(-50%, 0) scale(.4); opacity: 0;
+  animation: ny-clink 1.6s ease-out forwards;
+}
+@keyframes ny-clink {
+  20% { transform: translate(-50%, -.9rem) scale(1.25) rotate(-10deg); opacity: 1; }
+  45% { transform: translate(-50%, -1rem) scale(1) rotate(10deg); opacity: 1; }
+  100% { transform: translate(-50%, -1.6rem) scale(.9); opacity: 0; }
+}
+
+/* Organization logos: a glitter shine sweeps across each one in turn */
+html.ny .gh-employer-list li:nth-child(4n+1) { --d: 0s; }
+html.ny .gh-employer-list li:nth-child(4n+2) { --d: .6s; }
+html.ny .gh-employer-list li:nth-child(4n+3) { --d: 1.2s; }
+html.ny .gh-employer-list li:nth-child(4n+4) { --d: 1.8s; }
+html.ny .gh-employer-list a { position: relative; overflow: hidden; }
+html.ny .gh-employer-list a::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--fest-c5), transparent 30%) 45%, color-mix(in srgb, var(--fest-trim), transparent 10%) 50%, color-mix(in srgb, var(--fest-c2), transparent 50%) 55%, transparent 70%);
+  transform: translateX(-130%);
+  animation: ny-shine 4.8s ease-in-out infinite; animation-delay: var(--d);
+}
+@keyframes ny-shine { 0%, 55% { transform: translateX(-130%); } 80%, 100% { transform: translateX(130%); } }
+
+/* Like: a glass that becomes a popped bottle */
+html.ny .like > span[aria-hidden]:first-child { font-size: 0; }
+html.ny .like > span[aria-hidden]:first-child::before { content: "\1F942"; font-size: .95rem; display: inline-block; }
+html.ny .like[aria-pressed="true"] > span[aria-hidden]:first-child::before {
+  content: "\1F37E"; animation: ny-pop .5s ease-out;
+}
+@keyframes ny-pop { 0% { transform: scale(.4) rotate(25deg); } 70% { transform: scale(1.3) rotate(-8deg); } 100% { transform: none; } }
+
+/* Footer confetti pile */
+html.ny .gh-footer { position: relative; margin-top: 1.25rem; }
+.ny-pile { position: absolute; left: 0; right: 0; top: -.5rem; height: .5rem; pointer-events: none; }
+.ny-pile i {
+  position: absolute; bottom: var(--b); left: var(--l); width: var(--w); height: 3px; border-radius: 1px;
+  background: var(--c); transform: rotate(var(--r));
+}
+
+/* Midnight, the ball drop, and the fireworks */
+.ny-dim {
+  position: fixed; inset: 0; z-index: 90; background: rgb(0 0 0 / .6); pointer-events: none;
+  animation: ny-fade-in .6s ease-out both;
+}
+.ny-dim.out { animation: ny-fade-out .8s ease-in forwards; }
+@keyframes ny-fade-in { from { opacity: 0; } }
+@keyframes ny-fade-out { to { opacity: 0; } }
+.ny-fireworks { position: fixed; inset: 0; z-index: 91; pointer-events: none; }
+.ny-toast {
+  position: fixed; left: 50%; top: 38%; z-index: 92; transform: translate(-50%, -50%);
+  display: grid; gap: .25rem; padding: 1rem 1.6rem; text-align: center;
+  border: 1px solid var(--gh-line); border-radius: var(--gh-radius); background: var(--gh-chrome);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fest-c2), transparent 50%), 0 0 30px 4px color-mix(in srgb, var(--fest-c4), transparent 55%);
+  color: var(--gh-ink); animation: ny-toast 4s ease-out forwards; pointer-events: none;
+}
+.ny-toast strong { font-size: clamp(1.4rem, 5vw, 2.2rem); letter-spacing: -.02em; }
+.ny-toast span { color: var(--gh-muted); font-size: .95rem; }
+@keyframes ny-toast {
+  0% { opacity: 0; transform: translate(-50%, -40%) scale(.9); }
+  10%, 80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+.ny-ball {
+  position: fixed; left: 50%; top: 0; z-index: 95; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, var(--fest-trim) 0 9%, transparent 10%),
+    repeating-conic-gradient(var(--fest-c2) 0 15deg, var(--fest-c4) 15deg 30deg, var(--fest-c1) 30deg 45deg);
+  box-shadow: 0 0 16px 5px color-mix(in srgb, var(--fest-c2), transparent 30%);
+  pointer-events: none;
+  animation: ny-drop 2.6s cubic-bezier(.5, 0, .7, 1) forwards, ny-glint .35s steps(2) infinite;
+}
+.ny-ball::before {
+  content: ""; position: absolute; left: 50%; bottom: 100%; width: 2px; height: 100vh;
+  background: linear-gradient(to top, var(--gh-muted), transparent); transform: translateX(-50%);
+}
+@keyframes ny-drop { from { transform: translate(-50%, var(--from)); } to { transform: translate(-50%, var(--to)); } }
+@keyframes ny-glint { 50% { filter: brightness(1.35) hue-rotate(10deg); } }
+
+@media (forced-colors: active) {
+  .ny-streamers, .ny-pile, .ny-confetti, .ny-clink, .ny-dim, .ny-fireworks, .ny-ball { display: none; }
+}
+@media print {
+  .ny-streamers, .ny-pile, .ny-confetti, .ny-clink, .ny-dim, .ny-fireworks, .ny-ball, .ny-toast { display: none !important; }
+}
