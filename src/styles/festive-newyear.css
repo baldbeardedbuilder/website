@@ -141,6 +141,44 @@ html.ny .ac-years button[aria-pressed="true"]::after {
 }
 html.ny .ac-years button[aria-pressed="true"] { position: relative; overflow: hidden; }
 
+/* One party popper on the middle goal card that goes off when you hover it. */
+html.ny .ac-goals article { position: relative; }
+html.ny .ac-goals article:nth-child(2)::after, html.ny .ac-goals article:nth-child(2)::before {
+  content: ""; position: absolute; pointer-events: none;
+}
+html.ny .ac-goals article:nth-child(2)::after {
+  top: .7rem; right: .9rem; width: .95rem; height: 1.35rem;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background:
+    linear-gradient(var(--fest-trim), var(--fest-trim)) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(-35deg, var(--fest-c2) 0 .22rem, var(--fest-trim) .22rem .3rem, var(--fest-c4) .3rem .52rem, var(--fest-trim) .52rem .6rem);
+  transform: rotate(-35deg); transform-origin: 50% 100%;
+}
+html.ny .ac-goals article:nth-child(2)::before {
+  top: -.75rem; right: 1.9rem; width: 2.2rem; height: 1.8rem;
+  background:
+    linear-gradient(var(--fest-c1), var(--fest-c1)) 8% 30% / 4px 2px no-repeat,
+    linear-gradient(var(--fest-c5), var(--fest-c5)) 35% 5% / 2px 4px no-repeat,
+    linear-gradient(var(--fest-c2), var(--fest-c2)) 62% 22% / 4px 2px no-repeat,
+    linear-gradient(var(--fest-c4), var(--fest-c4)) 90% 8% / 2px 4px no-repeat,
+    radial-gradient(circle closest-side, var(--fest-trim) 90%, transparent) 22% 62% / 3px 3px no-repeat,
+    radial-gradient(circle closest-side, var(--fest-c5) 90%, transparent) 78% 55% / 3px 3px no-repeat,
+    linear-gradient(var(--fest-c3, var(--fest-c2)), var(--fest-c3, var(--fest-c2))) 48% 48% / 3px 2px no-repeat,
+    radial-gradient(circle closest-side, var(--fest-c1) 90%, transparent) 4% 85% / 3px 3px no-repeat;
+  transform-origin: 100% 100%;
+  transform: scale(.35); opacity: .85;
+}
+html.ny .ac-goals article:nth-child(2):hover::before { animation: ny-burst 1.1s cubic-bezier(.2, .7, .3, 1); }
+html.ny .ac-goals article:nth-child(2):hover::after { animation: ny-kick .4s ease-out; }
+@keyframes ny-burst {
+  0% { transform: scale(.35); opacity: .85; }
+  35% { transform: scale(1.25) rotate(-6deg); opacity: 1; }
+  75% { transform: translateY(.3rem) scale(1.3) rotate(-10deg); opacity: 0; }
+  76% { transform: scale(.1); opacity: 0; }
+  100% { transform: scale(.35); opacity: .85; }
+}
+@keyframes ny-kick { 40% { transform: rotate(-50deg) scale(1.12); } }
+
 html.ny .ac-cell.met-1 { --glow: var(--fest-c5); }
 html.ny .ac-cell.met-2 { --glow: var(--fest-c1); }
 html.ny .ac-grid .ac-cell:is(.met-1, .met-2) { animation: ny-shimmer 4s ease-in-out infinite; }
@@ -164,6 +202,11 @@ html.ny .ac-events::before {
 
 html.ny .ac-button:hover svg { animation: ny-pop .5s ease-out; }
 
+html.ny .ac-series { animation: ny-series 4s ease-in-out infinite; }
+@keyframes ny-series {
+  0%, 100% { filter: drop-shadow(0 0 3px var(--fest-c5)); }
+  50% { filter: drop-shadow(0 0 4px var(--fest-c2)); }
+}
 html.ny .ac-point { animation: ny-point 3.2s ease-in-out infinite; }
 html.ny .ac-point:nth-of-type(3n+2) { animation-delay: -1.1s; }
 html.ny .ac-point:nth-of-type(3n+3) { animation-delay: -2.2s; }
@@ -213,9 +256,9 @@ html.ny .ac-point:nth-of-type(3n+3) { animation-delay: -2.2s; }
 
 @media (forced-colors: active) {
   .ny-streamers, .ny-pile, .ny-confetti, .ny-clink, .ny-dim, .ny-fireworks, .ny-ball { display: none; }
-  html.ny .ac-years button::after, html.ny .ac-events::before { display: none; }
+  html.ny .ac-years button::after, html.ny .ac-events::before, html.ny .ac-goals article::before, html.ny .ac-goals article::after { display: none; }
 }
 @media print {
   .ny-streamers, .ny-pile, .ny-confetti, .ny-clink, .ny-dim, .ny-fireworks, .ny-ball, .ny-toast { display: none !important; }
-  html.ny .ac-years button::after, html.ny .ac-events::before { display: none !important; }
+  html.ny .ac-years button::after, html.ny .ac-events::before, html.ny .ac-goals article::before, html.ny .ac-goals article::after { display: none !important; }
 }
