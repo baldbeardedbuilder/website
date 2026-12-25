@@ -1,5 +1,5 @@
 import styles from '../../styles/festive-newyear.css?url';
-import { color, footerNote, portraitHalo, randomColor, resolveColor, sparks, svg, type Ctx, type Season } from './festive-core';
+import { color, footerNote, onCheer, portraitHalo, randomColor, redrawOnResize, resolveColor, sparks, svg, type Ctx, type Season } from './festive-core';
 
 export { styles };
 
@@ -118,10 +118,8 @@ function streamers(ctx: Ctx) {
 
   draw();
   if (!ctx.reduceMotion.matches) timer = window.setTimeout(shed, 1200);
-  let frame = 0;
-  const onResize = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
-  addEventListener('resize', onResize);
-  ctx.cleanup(() => { clearTimeout(timer); removeEventListener('resize', onResize); host.remove(); });
+  ctx.cleanup(redrawOnResize(header, draw));
+  ctx.cleanup(() => { clearTimeout(timer); host.remove(); });
 }
 
 /* ---------- Countdown, midnight, and fireworks ---------- */
@@ -466,6 +464,7 @@ export const newyear: Season = {
     });
     calendars(ctx);
     poppers(ctx);
+    onCheer(ctx, (x, y) => confetti(x, y, 28));
     clinks(ctx);
     confettiPile(ctx);
     footerNote(ctx, '· Shipped with ❤️ and black-eyed peas');
