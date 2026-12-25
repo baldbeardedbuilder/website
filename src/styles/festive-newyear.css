@@ -133,17 +133,13 @@ html.ny .gh-footer { position: relative; margin-top: 1.25rem; }
 
 /* Accountability: CSS only, since the island re-renders its own markup. */
 html.ny .accountability-page { padding-top: 4.5rem; }
-html.ny .ac-goals article { position: relative; overflow: hidden; }
-html.ny .ac-goals article:nth-child(1) { --d: 0s; }
-html.ny .ac-goals article:nth-child(2) { --d: .8s; }
-html.ny .ac-goals article:nth-child(3) { --d: 1.6s; }
-html.ny :is(.ac-goals article, .ac-years button[aria-pressed="true"])::after {
+html.ny .ac-years button[aria-pressed="true"]::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--fest-c5), transparent 60%) 45%, color-mix(in srgb, var(--fest-trim), transparent 40%) 50%, color-mix(in srgb, var(--fest-c2), transparent 70%) 55%, transparent 70%);
   transform: translateX(-130%);
-  animation: ny-shine 6s ease-in-out infinite; animation-delay: var(--d, 0s);
+  animation: ny-shine 6s ease-in-out infinite;
 }
-html.ny .ac-years button[aria-pressed="true"] { position: relative; overflow: hidden; --d: 2.4s; }
+html.ny .ac-years button[aria-pressed="true"] { position: relative; overflow: hidden; }
 
 html.ny .ac-cell.met-1 { --glow: var(--fest-c5); }
 html.ny .ac-cell.met-2 { --glow: var(--fest-c1); }
@@ -217,9 +213,9 @@ html.ny .ac-point:nth-of-type(3n+3) { animation-delay: -2.2s; }
 
 @media (forced-colors: active) {
   .ny-streamers, .ny-pile, .ny-confetti, .ny-clink, .ny-dim, .ny-fireworks, .ny-ball { display: none; }
-  html.ny :is(.ac-goals article, .ac-years button)::after, html.ny .ac-events::before { display: none; }
+  html.ny .ac-years button::after, html.ny .ac-events::before { display: none; }
 }
 @media print {
   .ny-streamers, .ny-pile, .ny-confetti, .ny-clink, .ny-dim, .ny-fireworks, .ny-ball, .ny-toast { display: none !important; }
-  html.ny :is(.ac-goals article, .ac-years button)::after, html.ny .ac-events::before { display: none !important; }
+  html.ny .ac-years button::after, html.ny .ac-events::before { display: none !important; }
 }
