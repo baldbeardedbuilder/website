@@ -27,10 +27,8 @@ const PAGES = [
   */
   ...firstArticlePage(),
   /*
-    A video detail page exists only when there is a video_pages row for it, and there are
-    none until Michael writes one. So there is no video page archetype to audit yet, and
-    hardcoding a URL here just makes the gate fail on a page nobody asked for. The activity
-    feed on the homepage is the surface every video actually has.
+    Videos use YouTube directly, so the homepage and its activity feed are the only
+    video surfaces that need accessibility auditing.
   */
   ['conduct', '/conduct/'],
   ['privacy', '/privacy/'],

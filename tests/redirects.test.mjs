@@ -60,7 +60,7 @@ test('every redirect has a source, a destination and a 301', () => {
   assert.ok(parsed.length > 100, `expected a full map, found ${parsed.length} rules`);
   for (const r of parsed) {
     assert.ok(r.from?.startsWith('/'), `bad source: ${JSON.stringify(r)}`);
-    assert.ok(r.to?.startsWith('/'), `bad destination: ${JSON.stringify(r)}`);
+    assert.ok(r.to?.startsWith('/') || /^https?:\/\//.test(r.to), `bad destination: ${JSON.stringify(r)}`);
     assert.equal(r.status, '301!', `${r.from} is not a forced 301`);
   }
 });
@@ -76,7 +76,10 @@ test('no source appears twice', () => {
 });
 
 test('every destination is a page that exists', () => {
-  const missing = explicit.filter((r) => !pages.has(r.to)).map((r) => `${r.from} -> ${r.to}`);
+  const missing = explicit
+    .filter((r) => r.to.startsWith('/'))
+    .filter((r) => !pages.has(r.to))
+    .map((r) => `${r.from} -> ${r.to}`);
   assert.deepEqual(missing, [], `destinations that are not real pages:\n  ${missing.join('\n  ')}`);
 });
 
@@ -99,7 +102,10 @@ test('no redirect chains, a destination is never also a source', () => {
 });
 
 test('every destination carries a trailing slash, since the site is trailingSlash always', () => {
-  const bare = explicit.filter((r) => !r.to.endsWith('/')).map((r) => r.to);
+  const bare = explicit
+    .filter((r) => r.to.startsWith('/'))
+    .filter((r) => !r.to.endsWith('/'))
+    .map((r) => r.to);
   assert.deepEqual(bare, [], `destinations missing a trailing slash: ${bare.join(', ')}`);
 });
 
@@ -150,7 +156,7 @@ test('renamed copilot topic URLs resolve without chains', () => {
     if (entry.primaryTopic !== 'copilot-ai') continue;
     const slug = key.startsWith('blog:') ? entry.legacyTopicUrl?.match(/^\/copilot-ai\/([^/]+)\/$/)?.[1] : entry.slug;
     if (!slug) continue;
-    const expected = key.startsWith('blog:') ? entry.url : '/';
+    const expected = key.startsWith('blog:') ? entry.url : (entry.external || '/');
     assert.equal(rules.get(`/copilot/${slug}/`), expected);
     assert.equal(rules.get(`/copilot/${slug}`), expected);
   }

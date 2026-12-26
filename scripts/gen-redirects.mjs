@@ -125,6 +125,12 @@ for (const [key, e] of Object.entries(entries)) {
   if (!Object.hasOwn(LEGACY_ALIASES, oldPost)) addAlias(oldPost, e.url);
 }
 
+for (const [key, e] of Object.entries(entries)) {
+  if (!key.startsWith('videos:') || !e.external) continue;
+  addAlias(e.url, e.external);
+  if (e.legacyTopicUrl) addAlias(e.legacyTopicUrl, e.external);
+}
+
 /*
   Topic renames keep old inbound links working without introducing redirect chains.
   Articles can land on their new permanent URL. Video pages are conditional, and topic
@@ -143,7 +149,7 @@ for (const [from, to] of Object.entries(TOPIC_ALIASES)) {
       continue;
     }
     if (entry.primaryTopic !== to) continue;
-    addAlias(`/${from}/${entry.slug}`, '/');
+    addAlias(`/${from}/${entry.slug}`, entry.external || '/');
   }
 }
 
@@ -160,7 +166,7 @@ for (const from of RETIRED) {
 
 /*
   4. Index and pagination routes that v2 does not have in the same shape. Topic pages
-     replace the single flat blog index, so a blog index page has no successor and home
+     replaced the single flat blog index, so a blog index page has no successor and home
      carries the Fresh rail, which makes it the honest destination.
 
      The old video index pagination goes home too, because /videos/ is retired below

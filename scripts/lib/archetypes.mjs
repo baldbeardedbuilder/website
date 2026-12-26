@@ -60,15 +60,3 @@ export function firstArticlePage() {
 
   return [['article', withCode ?? urls[0]]];
 }
-
-/**
- * The first built video detail page, or nothing when CI has no video_pages data.
- *
- * A catalogue video does not imply a site detail page. The latter is deliberately backed
- * by Supabase, so a keyless build normally has none and callers must provide an archive
- * fallback if they always need a video surface.
- */
-export function firstVideoPage() {
-  const url = contentUrls('videos')[0];
-  return url ? [['video', url]] : [];
-}

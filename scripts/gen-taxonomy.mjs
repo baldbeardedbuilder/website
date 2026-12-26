@@ -319,7 +319,8 @@ for (const item of items) {
   };
 }
 
-// Articles use their content ID regardless of topic. Video slugs still live within a topic.
+// Articles use their content ID regardless of topic. Video entries keep their legacy
+// topic URL and YouTube destination so redirect generation can retire the old pages.
 const taken = new Map();
 const collisions = [];
 
@@ -358,6 +359,7 @@ for (const item of items) {
 
   entry.slug = slug;
   entry.url = `/${entry.primaryTopic}/${slug}/`;
+  entry.external = item.link;
 }
 
 if (collisions.length > 0) {

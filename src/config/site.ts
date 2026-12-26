@@ -130,8 +130,8 @@ export const VISIBLE_TOPICS = TOPICS.filter((t) => t.visible);
 export const topicBySlug = (slug: string) => TOPICS.find((t) => t.slug === slug);
 
 /**
- * Top level paths that are not topics. Content is served from /[topic]/[slug]/, so a
- * topic slug that collides with one of these would shadow a real page. Enforced by a
+ * Top level paths that are not topics. Article content is served from /blog/[slug]/,
+ * so a topic slug that collides with one of these would shadow a real page. Enforced by a
  * test rather than by remembering.
  */
 export const RESERVED_SLUGS = [
