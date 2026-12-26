@@ -11,7 +11,6 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import taxonomy from '../config/taxonomy.json';
 import { topicBySlug, type Topic } from '../config/site';
 import { isPublished } from './publish';
-import { videoPages } from './video-pages';
 import { bakedLikes } from './likes';
 
 export type ItemKind = 'article' | 'video' | 'short';
@@ -34,15 +33,13 @@ export interface Item {
   kind: ItemKind;
   slug: string;
   /**
-   * The page on this site, or null when there is not one.
+   * The page on this site, or null for videos.
    *
-   * Null only ever happens for a video, and only when no video_pages row exists for it.
-   * Deliberately nullable rather than defaulting to the URL a page would have had, so
-   * that anything printing a link to a page has to say out loud what it does when there
-   * is no page. Use href to link to an item and url to talk about a page.
+   * Articles use a local page and videos always link to YouTube. Deliberately nullable
+   * rather than defaulting to a URL a page would have had.
    */
   url: string | null;
-  /** Where a card sends somebody. The page when there is one, YouTube when there is not. */
+  /** Articles use their local page; videos use YouTube. */
   href: string;
   /** True when href points off this site. */
   offsite: boolean;
@@ -100,10 +97,9 @@ let cache: Item[] | null = null;
 async function loadItems(): Promise<Item[]> {
   if (cache) return cache;
 
-  const [blog, videos, pages, likes] = await Promise.all([
+  const [blog, videos, likes] = await Promise.all([
     getCollection('blog'),
     getCollection('videos'),
-    videoPages(),
     bakedLikes('content')
   ]);
   const now = new Date();
@@ -135,34 +131,21 @@ async function loadItems(): Promise<Item[]> {
   }
 
   for (const video of videos as CollectionEntry<'videos'>[]) {
-    const page = pages.get(video.data.id);
-    if (page?.included === false) continue;
-
     const key = `videos:${video.data.id}`;
     const t = entries[key];
     if (!t) continue;
-    /*
-      No row, no page. The card then points at YouTube, which is where the video has been
-      the whole time, rather than at a page that would only exist to say so.
-    */
-    const live = page ? isPublished(page.publishedAt, now) : false;
+    if (!video.data.link) continue;
     items.push({
       key,
       kind: video.data.short ? 'short' : 'video',
       slug: t.slug,
-      url: live ? t.url : null,
-      href: live ? t.url : video.data.link,
-      offsite: !live,
+      url: null,
+      href: video.data.link,
+      offsite: true,
       topic: t.primaryTopic,
       alsoFiled: t.alsoFiled ?? [],
       title: video.data.title,
-      /*
-        Videos carry no description in the collection, and nothing generates one. A row in
-        video_pages is the only source, so until Michael writes one a video row in a feed
-        is a title, a kind and a runtime. That is the shape to design for, not the
-        exception to handle.
-      */
-      description: page?.summary ?? '',
+      description: '',
       date: video.data.date,
       length: runtime(video.data.duration),
       views: video.data.views ?? null,
@@ -211,7 +194,9 @@ export async function itemsInTopic(slug: string): Promise<Item[]> {
 
 /** Everything with a page on this site. What getStaticPaths and the sitemap want. */
 export async function pagedItems(): Promise<Item[]> {
-  return (await allItemsIncludingDrafts()).filter((i) => i.url !== null);
+  return (await allItemsIncludingDrafts()).filter(
+    (i) => i.kind === 'article' && i.url !== null
+  );
 }
 
 /*

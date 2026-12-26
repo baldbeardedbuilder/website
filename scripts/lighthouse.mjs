@@ -15,10 +15,8 @@ import { chromium } from 'playwright';
 import { launch } from 'chrome-launcher';
 import lighthouse from 'lighthouse';
 import { serveDist } from './lib/serve-dist.mjs';
-import { firstArticlePage, firstVideoPage } from './lib/archetypes.mjs';
+import { firstArticlePage } from './lib/archetypes.mjs';
 import { provenanceSuffix } from './lib/provenance.mjs';
-
-const videoPages = firstVideoPage();
 
 /* A smaller list than the accessibility gate because each run takes several seconds.
    Content-backed detail routes are discovered from dist so a content rename or a keyless
@@ -26,7 +24,6 @@ const videoPages = firstVideoPage();
 const PAGES = [
   ['home', '/'],
   ...firstArticlePage(),
-  ...videoPages,
 ];
 
 if (!PAGES.some(([label]) => label === 'article')) {

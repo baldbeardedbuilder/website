@@ -15,7 +15,7 @@ const config = read('src', 'config', 'site.ts');
 const base = read('src', 'layouts', 'Base.astro');
 const home = read('src', 'components', 'GitHubHomepage.astro');
 const article = read('src', 'components', 'GitHubBlogDetail.astro');
-const detail = read('src', 'pages', '[topic]', '[slug].astro');
+const detail = read('src', 'pages', 'blog', '[slug].astro');
 const taxonomy = JSON.parse(read('src', 'config', 'taxonomy.json'));
 
 test('page groups use their intended social images', () => {
@@ -57,8 +57,6 @@ test('content pages use encoded Cloudinary title and topic layers', () => {
     main: 'A',
     ending: 'short title'
   });
-  assert.match(detail, /image=\{socialImage\}/);
-  assert.doesNotMatch(detail, /image=\{item\.thumbnail/);
   assert.match(detail, /<GitHubBlogDetail\b[^>]*socialImage=\{socialImage\}/);
   assert.match(article, /image=\{socialImage\}/);
 });

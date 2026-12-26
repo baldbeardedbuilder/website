@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import GitHubBlogDetail from '../../components/GitHubBlogDetail.astro';
+import { topicBySlug } from '../../config/site';
+import { pagedItems } from '../../lib/content';
+import { assignContentSocialImages } from '../../lib/social-images';
+
+export async function getStaticPaths() {
+  const [items, blog] = await Promise.all([
+    pagedItems(),
+    getCollection('blog')
+  ]);
+  const posts = new Map(blog.map((post) => [post.id, post]));
+  const articles = items.filter((item) => item.kind === 'article');
+  const socialImages = assignContentSocialImages(
+    articles.map((item) => ({
+      key: item.key,
+      title: item.title,
+      topics: [item.topic, ...item.alsoFiled].map((slug) => {
+        const topic = topicBySlug(slug);
+        if (!topic) throw new Error(`No configured topic for "${slug}" on ${item.key}.`);
+        return topic.title;
+      })
+    }))
+  );
+
+  return articles.map((item) => {
+    const socialImage = socialImages.get(item.key);
+    if (!socialImage) throw new Error(`No social image generated for ${item.key}.`);
+
+    return {
+      params: { slug: item.slug },
+      props: {
+        item,
+        post: posts.get(item.key.slice(5)),
+        socialImage
+      }
+    };
+  });
+}
+
+type Post = Awaited<ReturnType<typeof getCollection<'blog'>>>[number];
+const { item, post, socialImage } = Astro.props as {
+  item: Awaited<ReturnType<typeof pagedItems>>[number];
+  post?: Post;
+  socialImage: string;
+};
+if (!post) throw new Error(`Missing article content for ${item.key}.`);
+---
+
+<GitHubBlogDetail item={item} post={post} socialImage={socialImage} />

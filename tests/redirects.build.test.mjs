@@ -53,7 +53,7 @@ function built(url) {
 }
 
 test('every redirect destination was actually built', { skip: !hasBuild && 'no dist, run pnpm build first' }, () => {
-  const missing = [...new Set(rules.filter((r) => !built(r.to)).map((r) => r.to))];
+  const missing = [...new Set(rules.filter((r) => r.to.startsWith('/')).filter((r) => !built(r.to)).map((r) => r.to))];
   assert.deepEqual(
     missing,
     [],
