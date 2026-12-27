@@ -169,7 +169,7 @@ export type StatusTone = (typeof STATUS_TONES)[number]['id'];
 export const SITE = {
   name: 'Bald Bearded Builder',
   author: 'Michael Jolley',
-  authorAvatar: '/images/michael-jolley-avatar.webp',
+  authorAvatar: '/images/michael-jolley-avatar.jpg',
   tagline:
     'Bringing smiles to the syntax, because laughter is the best error handler.',
   url: 'https://baldbeardedbuilder.com',
