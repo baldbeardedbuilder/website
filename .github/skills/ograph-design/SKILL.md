@@ -5,11 +5,12 @@ description: Create or revise Bald Bearded Builder Open Graph images for blog po
 
 # Create an ograph
 
-Make a 1200 by 630 pixel PNG that looks like it belongs with the approved examples:
+Make an opaque 1200 by 630 pixel PNG. Use the approved examples for the layout
+details below, not for the headline type or artwork framing:
 
 - `assets/taming.png` is the layout reference. Keep its top and bottom margins, background,
   pill and title starting positions, and footer position.
-- `assets/repository.png` is the pill and title treatment reference. Keep the pills' colors,
+- `assets/repository.png` is the pill reference. Keep the pills' colors,
   outlined shape, typography, and consistent spacing between each icon and label.
 
 Read both references before designing. They are examples, not templates to copy verbatim.
@@ -24,37 +25,46 @@ source or ask for the title rather than inventing one.
 - Start the pills around x=108, y=80. Use one or two dark gray, thin outlined, rounded
   pills, approximately 40 pixels high. Use a small icon and a monospace label, with
   consistent spacing and no bullet separators. Do not use blue.
-- Start the title around x=108, with its visible top near y=160. Use a large, heavy,
-  readable sans serif face and white text. Highlight a few relevant words in red near
-  `#e83a47`. Preserve the exact title, punctuation, and spaces. Wrap it naturally
-  without splitting words or product names. Adjust the size only as needed for long
-  titles, and keep it readable at social preview size.
+- Start the title around x=108, with its visible top near y=160. Use a heavy,
+  condensed display sans serif (such as Impact) in white, set in uppercase with
+  tight line spacing. Keep the title wording and punctuation intact when
+  changing case. Wrap naturally without splitting words or product names. Use
+  the available height for short headlines; size long ones to keep the footer clear.
 - Put the real BBB logo beside `Bald Bearded Builder` around x=108, y=533. Keep both
   muted gray, left aligned with the title and pills. Use the actual asset at
   `public/images/icons/bbb.svg`, rendered in gray. Never invent or redraw a logo, and
   do not put a differently colored rectangle behind the footer.
-- Add post-specific, GitHub-inspired technical line art on the right, using red and
-  neutral gray. Subtle code may sit behind the artwork or extend under the title, but
-  it must stay low contrast so the title is easy to read. Do not add decorative
-  circles, a red title bar or underline, or `michaeljolley / blog`.
+- Give every page unique, content-specific artwork in red and neutral gray.
+  Compose it large on the right and carry actual artwork past the right edge
+  rather than stopping at it. Top or bottom bleed is fine, too. Crop secondary
+  details and leave the part that explains the subject visible. Keep the
+  headline, tags, and footer readable and fully inside the frame.
+- Code and labels are optional. When they explain the subject, make them a
+  readable part of the artwork: a syntax-highlighted snippet, a route with its
+  HTTP verbs, or labels anchored directly to a diagram. Highlight meaningful
+  tokens in red. Skip the snippet if it would just be faint gray text floating
+  next to an unrelated illustration. Do not add decorative circles, a red
+  title bar or underline, or `michaeljolley / blog`.
 
 ## Workflow
 
 1. Confirm which posts and topics to use. When several examples are requested, use
    distinct real posts. Do not change site content or the current social image
    implementation unless asked.
-2. Create the post-specific artwork separately from the text. If an authorized image
-   generator is available, give it the references and ask for quiet right-side art on
-   a dark neutral background, without a title, tags, or logo. If it is not available,
-   use supplied artwork or say that artwork generation is unavailable. Do not invent
-   a tool or claim an image was generated.
+2. Choose a visual that explains the page: an illustration, diagram, or code
+   composition. Create it separately from the headline and leave room for the
+   intended crop. If using an authorized image generator, ask for artwork without
+   a headline, tags, logo, or generated code. Render exact code and diagram labels
+   separately, as part of the artwork. If generation is unavailable, use supplied
+   artwork, render an appropriate diagram, or explain the limitation.
 3. Compose the artwork, title, pills, and actual BBB logo with available image or
    graphics tools. Render text and branding separately so spelling, placement, and
-   spacing are consistent. Do not stretch the design or crop off text to reach the
-   required dimensions.
+   spacing are consistent. Scale the artwork proportionally and crop it at the
+   canvas edge, never at the expense of the headline or branding.
 4. Export an opaque 1200 by 630 PNG for each post. Inspect each image at full size and
    at social preview size. Check the exact title, tag spacing, footer alignment,
-   contrast, background continuity, and the absence of clipping, blue, bullets, bars,
-   and invented logos. Fix visible issues before delivery.
+   contrast, background continuity, deliberate artwork bleed, and the absence of
+   clipped headlines, floating snippets, blue, bullets, bars, and invented logos.
+   Fix visible issues before delivery.
 5. Deliver the images as separate files. Keep scratch work outside the repository.
    Do not publish, upload, or change the site's metadata unless asked.
