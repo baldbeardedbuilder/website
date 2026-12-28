@@ -23,22 +23,31 @@ source or ask for the title rather than inventing one.
 - Fill the entire 1200 by 630 image with an opaque, very dark neutral background near
   `#101010`. No transparency, side bars, inset card, border, or browser chrome.
 - Start the pills around x=108, y=80. Use one or two dark gray, thin outlined, rounded
-  pills, approximately 40 pixels high. Use a small icon and a monospace label, with
-  consistent spacing and no bullet separators. Do not use blue.
+  pills, approximately 40 pixels high. Keep the approved three pills on the home page.
+  Use a small flat white icon and a monospace label, with consistent spacing and
+  no bullet separators. Look up the tag in `tag-icons.json` by its lowercase label,
+  not by its pill position. Use the same icon for alternate spellings of a tag.
+  For a new tag, add a relevant vector icon to the map. For a brand, use its
+  existing logo vector in white, not a generic substitute or a redrawn logo.
+  The map uses Iconify's `collection:icon` IDs. Preserve the logo's proportions
+  and cutouts. Do not use blue.
 - Start the title around x=108, with its visible top near y=160. Use a heavy,
   condensed display sans serif (such as Impact) in white, set in uppercase with
   tight line spacing. Keep the title wording and punctuation intact when
   changing case. Wrap naturally without splitting words or product names. Use
   the available height for short headlines; size long ones to keep the footer clear.
+  Use red near `#e83a47` for an occasional meaningful word or short phrase.
+  Leave the headline white if the accent would not add emphasis.
 - Put the real BBB logo beside `Bald Bearded Builder` around x=108, y=533. Keep both
   muted gray, left aligned with the title and pills. Use the actual asset at
   `public/images/icons/bbb.svg`, rendered in gray. Never invent or redraw a logo, and
   do not put a differently colored rectangle behind the footer.
-- Give every page unique, content-specific artwork in red and neutral gray.
+- Give every page unique, content-specific artwork in red, neutral gray, and white.
   Compose it large on the right and carry actual artwork past the right edge
   rather than stopping at it. Top or bottom bleed is fine, too. Crop secondary
-  details and leave the part that explains the subject visible. Keep the
-  headline, tags, and footer readable and fully inside the frame.
+  details and leave the part that explains the subject visible. The art can extend
+  under the headline if you fade it toward the background there. Keep the headline,
+  tags, and footer readable and fully inside the frame.
 - Code and labels are optional. When they explain the subject, make them a
   readable part of the artwork: a syntax-highlighted snippet, a route with its
   HTTP verbs, or labels anchored directly to a diagram. Highlight meaningful
@@ -63,7 +72,8 @@ source or ask for the title rather than inventing one.
    canvas edge, never at the expense of the headline or branding.
 4. Export an opaque 1200 by 630 PNG for each post. Inspect each image at full size and
    at social preview size. Check the exact title, tag spacing, footer alignment,
-   contrast, background continuity, deliberate artwork bleed, and the absence of
+   contrast (including red words over artwork), tag-specific icons, background
+   continuity, deliberate artwork bleed, and the absence of
    clipped headlines, floating snippets, blue, bullets, bars, and invented logos.
    Fix visible issues before delivery.
 5. Deliver the images as separate files. Keep scratch work outside the repository.
