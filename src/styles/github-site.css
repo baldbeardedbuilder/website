@@ -86,7 +86,7 @@ html[data-github-theme="dark"]:has(> .github-site) { color-scheme: dark; }
 .gh-header-actions a:hover { background: var(--gh-hover); border-radius: var(--gh-radius); }
 .gh-site-tabs a:hover {
   background: var(--gh-hover);
-  border-radius: var(--gh-radius) var(--gh-radius) .5rem .5rem;
+  border-radius: var(--gh-radius) var(--gh-radius) 0 0;
 }
 @media (max-width: 40rem) {
   .gh-header-inner { flex-wrap: nowrap; }
