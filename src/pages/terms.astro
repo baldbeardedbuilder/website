@@ -9,7 +9,7 @@
   rather than only in the source.
 */
 import GitHubPolicy from '../components/GitHubPolicy.astro';
-import { SITE } from '../config/site';
+import { SITE, SOCIAL_IMAGES } from '../config/site';
 import { GITHUB_ACTIVITY } from '../lib/github-preview';
 
 const outline = {
@@ -25,6 +25,7 @@ const outline = {
 
 <GitHubPolicy
   title="Terms"
+  image={SOCIAL_IMAGES.terms}
   heading="Use what helps. Make your own call."
   description="Who owns the work here, how you may use it, and where your judgment still matters."
   updated={SITE.termsUpdated}

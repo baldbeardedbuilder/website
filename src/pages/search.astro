@@ -6,12 +6,14 @@
   static index while giving every layout boundary an explicit min-width of zero.
 */
 import Base from '../layouts/Base.astro';
+import { SOCIAL_IMAGES } from '../config/site';
 ---
 
 <Base
   title="Search"
   description="Search every public article, video, and short on the site."
   active="search"
+  image={SOCIAL_IMAGES.search}
   noindex={true}
 >
   <main id="main">

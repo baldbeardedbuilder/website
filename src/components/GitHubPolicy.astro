@@ -8,11 +8,12 @@ interface Props {
   title: string;
   heading: string;
   description: string;
+  image: string;
   updated: string;
   outline: Record<string, string>;
 }
 
-const { title, heading, description, updated, outline } = Astro.props;
+const { title, heading, description, image, updated, outline } = Astro.props;
 const lastChanged = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'short',
@@ -21,7 +22,7 @@ const lastChanged = new Intl.DateTimeFormat('en-GB', {
 }).format(new Date(updated));
 ---
 
-<Base {title} {description}>
+<Base {title} {description} {image}>
   <main id="main" class="gh-issue">
     <article
       aria-labelledby="gh-issue-title"
