@@ -1,6 +1,6 @@
 ---
 import GitHubPolicy from '../components/GitHubPolicy.astro';
-import { SITE } from '../config/site';
+import { SITE, SOCIAL_IMAGES } from '../config/site';
 import { GITHUB_ACTIVITY } from '../lib/github-preview';
 
 const consequences = [
@@ -44,6 +44,7 @@ const outline = {
 
 <GitHubPolicy
   title="Code of conduct"
+  image={SOCIAL_IMAGES.conduct}
   heading="Be the person you'd want reading your worst commit."
   description="How people are expected to treat one another in the spaces Michael runs."
   updated={SITE.conductUpdated}

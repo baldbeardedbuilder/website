@@ -13,10 +13,9 @@ import ShareMenu from './ShareMenu.astro';
 interface Props {
   item: Item;
   post: CollectionEntry<'blog'>;
-  socialImage?: string;
 }
 
-const { item, post, socialImage = post.data.image } = Astro.props;
+const { item, post } = Astro.props;
 const { Content, headings } = await render(post);
 const sections = headings.filter(({ depth }) => depth === 2);
 const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(item.date);
@@ -25,7 +24,7 @@ const activity = GITHUB_ACTIVITY;
 const description = item.description || `Article about ${topicBySlug(item.topic)?.title ?? item.topic}.`;
 ---
 
-<Base title={item.title} description={description} image={socialImage} canonical={post.data.canonicalUrl} noindex={item.draft}>
+<Base title={item.title} description={description} image={post.data.image} canonical={post.data.canonicalUrl} noindex={item.draft}>
   <main
     id="main"
     class="gh-issue"

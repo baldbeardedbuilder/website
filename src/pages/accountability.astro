@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Accountability from '../components/islands/Accountability';
 import '../styles/accountability.css';
+import { SOCIAL_IMAGES } from '../config/site';
 ---
-<Base title="Accountability" description="Daily goals and progress." active="accountability">
+<Base title="Accountability" description="Daily goals and progress." image={SOCIAL_IMAGES.accountability} active="accountability">
   <main id="main" class="accountability-page">
     <noscript>JavaScript is required to load accountability activity.</noscript>
     <Accountability client:load />

@@ -3,10 +3,11 @@ import Base from '../layouts/Base.astro';
 import GitHubHomeIcon from '../components/GitHubHomeIcon.astro';
 import Mark from '../components/Mark.astro';
 import { GITHUB_ACTIVITY } from '../lib/github-preview';
+import { SOCIAL_IMAGES } from '../config/site';
 
 ---
 
-<Base title="Page not found" description="Find your way back to articles, videos, and publishing activity." noindex={true}>
+<Base title="Page not found" description="Find your way back to articles, videos, and publishing activity." image={SOCIAL_IMAGES.notFound} noindex={true}>
   <main id="main" class="not-found">
     <div class="not-found-panel">
       <header class="not-found-bar">

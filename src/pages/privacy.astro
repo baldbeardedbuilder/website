@@ -11,7 +11,7 @@
   src/components/VideoEmbed.astro for YouTube, and src/layouts/Base.astro for the fonts.
 */
 import GitHubPolicy from '../components/GitHubPolicy.astro';
-import { EXTERNAL, SITE } from '../config/site';
+import { EXTERNAL, SITE, SOCIAL_IMAGES } from '../config/site';
 
 const outline = {
   'what-i-hold': 'What I hold, and how to get rid of it',
@@ -55,6 +55,7 @@ const held = [
 
 <GitHubPolicy
   title="Privacy"
+  image={SOCIAL_IMAGES.privacy}
   heading="You can read this whole site without telling me anything."
   description="What this site stores about you, why, and how to get rid of it. Short, because there is not much."
   updated={SITE.privacyUpdated}

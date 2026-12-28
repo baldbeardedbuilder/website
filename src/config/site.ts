@@ -197,7 +197,13 @@ export const SITE = {
 } as const;
 
 export const SOCIAL_IMAGES = {
-  home: 'https://res.cloudinary.com/dk3rdh3yo/image/upload/v1788212079/ograph/home_gphtyx.png',
+  home: 'https://res.cloudinary.com/dk3rdh3yo/image/upload/v1798472430/ograph.png',
+  notFound: 'https://res.cloudinary.com/dk3rdh3yo/image/upload/v1798472468/404/ograph.png',
+  accountability: 'https://res.cloudinary.com/dk3rdh3yo/image/upload/v1798472430/accountability/ograph.png',
+  conduct: 'https://res.cloudinary.com/dk3rdh3yo/image/upload/v1798472466/conduct/ograph.png',
+  privacy: 'https://res.cloudinary.com/dk3rdh3yo/image/upload/v1798472466/privacy/ograph.png',
+  search: 'https://res.cloudinary.com/dk3rdh3yo/image/upload/v1798472467/search/ograph.png',
+  terms: 'https://res.cloudinary.com/dk3rdh3yo/image/upload/v1798472467/terms/ograph.png',
   misc: 'https://res.cloudinary.com/dk3rdh3yo/image/upload/v1788212080/ograph/misc_coebzy.png'
 } as const;
 
