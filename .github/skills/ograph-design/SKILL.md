@@ -1,21 +1,23 @@
 ---
 name: ograph-design
-description: Create or revise Bald Bearded Builder Open Graph images for blog posts and other site content. Use for ographs, social share images, or variations of the approved dark red and black design.
+description: Create, revise, or publish Bald Bearded Builder Open Graph images for blog posts and other site pages. Use for ographs, social share images, or variations of the approved dark design with blue and green accents.
 ---
 
 # Create an ograph
 
-Make an opaque 1200 by 630 pixel PNG. Use the approved examples for the layout
-details below, not for the headline type or artwork framing:
+Make an opaque 1200 by 630 pixel PNG. Use the approved examples:
 
 - `assets/taming.png` is the layout reference. Keep its top and bottom margins, background,
-  pill and title starting positions, and footer position.
+  pill and title starting positions, headline type, artwork bleed, and footer position.
 - `assets/repository.png` is the pill reference. Keep the pills' colors,
   outlined shape, typography, and consistent spacing between each icon and label.
+- `assets/home.png` is the approved home page card. It is the only card that uses
+  a photo instead of artwork (see below).
 
-Read both references before designing. They are examples, not templates to copy verbatim.
+Read the references before designing. They are examples, not templates to copy verbatim.
 Use the content's actual title and relevant topics. Read the source post when available.
-The `src/content` submodule is read only; if it is unavailable, use another verified
+Blog posts live in the private `michaeljolley/content` repository, which the site
+mounts read only at `src/content`. If the post is unavailable, use another verified
 source or ask for the title rather than inventing one.
 
 ## Layout
@@ -46,7 +48,7 @@ source or ask for the title rather than inventing one.
   muted gray, left aligned with the title and pills. Use the actual asset at
   `public/images/icons/bbb.svg`, rendered in gray. Never invent or redraw a logo, and
   do not put a differently colored rectangle behind the footer.
-- Give every page unique, content-specific artwork in the site's button green
+- Give every page other than home unique, content-specific artwork in the site's button green
   (`#1a7f37`), neutral gray, and white. Keep green on graphic details, not
   small text.
   Compose it large on the right and carry actual artwork past the right edge
@@ -61,6 +63,12 @@ source or ask for the title rather than inventing one.
   just be faint gray text floating
   next to an unrelated illustration. Do not add decorative circles, a red
   title bar or underline, or `michaeljolley / blog`.
+- The home page is the exception to unique artwork. Use Michael's cutout portrait
+  at `assets/home-portrait.png` instead, scaled proportionally on the right so
+  his pointing hand aims at the headline and the photo bleeds off the bottom.
+  Keep the site tagline as the headline, with `BRINGING SMILES TO THE SYNTAX` in
+  blue, and the `.NET`, `youtube`, and `AI` pills. Do not add artwork behind it or
+  recolor the photo.
 
 ## Workflow
 
@@ -85,3 +93,24 @@ source or ask for the title rather than inventing one.
    Fix visible issues before delivery.
 5. Deliver the images as separate files. Keep scratch work outside the repository.
    Do not publish, upload, or change the site's metadata unless asked.
+
+## Publishing
+
+Only publish when asked, and only images that have been approved.
+
+1. Upload each PNG to Cloudinary (cloud `dk3rdh3yo`) with a public ID that mirrors
+   the page route and ends in `ograph`: `ograph` for the home page,
+   `privacy/ograph`, `404/ograph`, `blog/{slug}/ograph`, and so on. Upload with
+   `overwrite` and `invalidate` so an existing image at that path is replaced and
+   its CDN copy is cleared. The Cloudinary MCP's signed upload works for local files.
+2. Download each delivered URL and confirm it is the exact approved file at 1200 by 630.
+3. Use the versioned delivery URL from the upload response, such as
+   `https://res.cloudinary.com/dk3rdh3yo/image/upload/v1798472430/blog/{slug}/ograph.png`,
+   so social caches pick up the change.
+4. For a blog post, open a pull request in `michaeljolley/content` that sets the
+   post's `image` to that URL and its `image_alt` to the post title. Add both
+   fields if the post has none. The site uses this `image` for the post's
+   social tags.
+5. For another page, set its URL in `SOCIAL_IMAGES` in `src/config/site.ts` and
+   pass it to the page's `Base` layout. A new standalone page needs its own key.
+   `tests/social-images.test.mjs` checks this wiring.
