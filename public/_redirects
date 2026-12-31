@@ -13,7 +13,7 @@
 # Resolving from the id fixes it and stops the same rot recurring, because a
 # destination that stops existing now fails the build test instead of the visitor.
 
-# 363 explicit rules
+# 365 explicit rules
 
 /csharp/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/  /blog/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/    301!
 /csharp/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples   /blog/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/    301!
@@ -79,9 +79,11 @@
 /posts/field-unlocked-in-c-14-property-logic-without-the-boilerplate                 /blog/field-unlocked-in-c-14-property-logic-without-the-boilerplate/                 301!
 /posts/stop-breaking-clocks-in-aspnet-core-with-utc-and-timezoneinfo                 /blog/stop-breaking-clocks-in-aspnet-core-with-utc-and-timezoneinfo/                 301!
 /aspnetcore/tame-configuration-in-aspnet-core-with-ivalidateoptions                  /blog/tame-configuration-in-aspnet-core-with-ivalidateoptions/                       301!
+/posts/custom-validation-in-asp-net-core-without-a-busy-controller/                  /blog/custom-validation-in-asp-net-core-without-a-busy-controller/                   301!
 /posts/five-di-anti-patterns-haunting-net-apps-and-how-to-fix-them/                  /blog/five-di-anti-patterns-haunting-net-apps-and-how-to-fix-them/                   301!
 /posts/setting-up-raspberry-pi-for-use-in-kiosk-mode-with-chromium/                  /blog/setting-up-raspberry-pi-for-use-in-kiosk-mode-with-chromium/                   301!
 /csharp/sealed-by-default-in-net-when-it-shines-and-when-it-bites/                   /blog/sealed-by-default-in-net-when-it-shines-and-when-it-bites/                     301!
+/posts/custom-validation-in-asp-net-core-without-a-busy-controller                   /blog/custom-validation-in-asp-net-core-without-a-busy-controller/                   301!
 /posts/five-di-anti-patterns-haunting-net-apps-and-how-to-fix-them                   /blog/five-di-anti-patterns-haunting-net-apps-and-how-to-fix-them/                   301!
 /posts/setting-up-raspberry-pi-for-use-in-kiosk-mode-with-chromium                   /blog/setting-up-raspberry-pi-for-use-in-kiosk-mode-with-chromium/                   301!
 /aspnetcore/choosing-between-dotnet-controllers-and-minimal-apis/                    /blog/choosing-between-dotnet-controllers-and-minimal-apis/                          301!

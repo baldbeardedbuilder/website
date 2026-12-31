@@ -197,6 +197,19 @@
       "url": "/blog/current-twitch-live-coding-stream-setup/",
       "legacyTopicUrl": "/dev-life/current-twitch-live-coding-stream-setup/"
     },
+    "blog:custom-validation-in-asp-net-core-without-a-busy-controller": {
+      "primaryTopic": "csharp",
+      "alsoFiled": [
+        "aspnetcore"
+      ],
+      "source": "keyword",
+      "confidence": 8,
+      "needsReview": false,
+      "reviewed": false,
+      "title": "Custom Validation in ASP.NET Core Without a Busy Controller",
+      "slug": "custom-validation-in-asp-net-core-without-a-busy-controller",
+      "url": "/blog/custom-validation-in-asp-net-core-without-a-busy-controller/"
+    },
     "blog:ef-core-audit-logging-with-interceptors-that-do-not-clutter-your-dbcontext": {
       "primaryTopic": "data",
       "alsoFiled": [
