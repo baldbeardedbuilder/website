@@ -13,7 +13,7 @@
 # Resolving from the id fixes it and stops the same rot recurring, because a
 # destination that stops existing now fails the build test instead of the visitor.
 
-# 361 explicit rules
+# 363 explicit rules
 
 /csharp/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/  /blog/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/    301!
 /csharp/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples   /blog/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/    301!
@@ -66,6 +66,7 @@
 /csharp/field-unlocked-in-c-14-property-logic-without-the-boilerplate                /blog/field-unlocked-in-c-14-property-logic-without-the-boilerplate/                 301!
 /dev-life/setting-up-raspberry-pi-for-use-in-kiosk-mode-with-chromium                /blog/setting-up-raspberry-pi-for-use-in-kiosk-mode-with-chromium/                   301!
 /posts/email-phone-call-transcripts-with-twilio-studio-and-pipedream/                /blog/email-phone-call-transcripts-with-twilio-studio-and-pipedream/                 301!
+/posts/existing-types-fit-your-app-with-csharp-14s-extension-members/                /blog/existing-types-fit-your-app-with-csharp-14s-extension-members/                 301!
 /posts/field-unlocked-in-c-14-property-logic-without-the-boilerplate/                /blog/field-unlocked-in-c-14-property-logic-without-the-boilerplate/                 301!
 /posts/stop-breaking-clocks-in-aspnet-core-with-utc-and-timezoneinfo/                /blog/stop-breaking-clocks-in-aspnet-core-with-utc-and-timezoneinfo/                 301!
 /posts/yield-return-vs-return-in-c-when-to-stream-and-when-to-deliver                /blog/yield-return-vs-return-in-c-when-to-stream-and-when-to-deliver/                301!
@@ -74,6 +75,7 @@
 /aspnetcore/tame-configuration-in-aspnet-core-with-ivalidateoptions/                 /blog/tame-configuration-in-aspnet-core-with-ivalidateoptions/                       301!
 /cloud/email-phone-call-transcripts-with-twilio-studio-and-pipedream                 /blog/email-phone-call-transcripts-with-twilio-studio-and-pipedream/                 301!
 /posts/email-phone-call-transcripts-with-twilio-studio-and-pipedream                 /blog/email-phone-call-transcripts-with-twilio-studio-and-pipedream/                 301!
+/posts/existing-types-fit-your-app-with-csharp-14s-extension-members                 /blog/existing-types-fit-your-app-with-csharp-14s-extension-members/                 301!
 /posts/field-unlocked-in-c-14-property-logic-without-the-boilerplate                 /blog/field-unlocked-in-c-14-property-logic-without-the-boilerplate/                 301!
 /posts/stop-breaking-clocks-in-aspnet-core-with-utc-and-timezoneinfo                 /blog/stop-breaking-clocks-in-aspnet-core-with-utc-and-timezoneinfo/                 301!
 /aspnetcore/tame-configuration-in-aspnet-core-with-ivalidateoptions                  /blog/tame-configuration-in-aspnet-core-with-ivalidateoptions/                       301!

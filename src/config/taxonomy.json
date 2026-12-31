@@ -243,6 +243,17 @@
       "url": "/blog/environment-variables-in-azure-functions-with-key-vault/",
       "legacyTopicUrl": "/cloud/environment-variables-in-azure-functions-with-key-vault/"
     },
+    "blog:existing-types-fit-your-app-with-csharp-14s-extension-members": {
+      "primaryTopic": "csharp",
+      "alsoFiled": [],
+      "source": "keyword",
+      "confidence": 9,
+      "needsReview": false,
+      "reviewed": false,
+      "title": "Existing Types Fit Your App with C# 14s Extension Members",
+      "slug": "existing-types-fit-your-app-with-csharp-14s-extension-members",
+      "url": "/blog/existing-types-fit-your-app-with-csharp-14s-extension-members/"
+    },
     "blog:field-unlocked-in-c-14-property-logic-without-the-boilerplate": {
       "primaryTopic": "csharp",
       "alsoFiled": [],
