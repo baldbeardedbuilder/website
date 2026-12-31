@@ -61,6 +61,19 @@
       "url": "/blog/automating-release-notes-with-git-hub-app-veyor-and-octopus-deploy/",
       "legacyTopicUrl": "/cloud/automating-release-notes-with-git-hub-app-veyor-and-octopus-deploy/"
     },
+    "blog:build-a-tenant-scoped-recycle-bin-with-ef-core": {
+      "primaryTopic": "csharp",
+      "alsoFiled": [
+        "data"
+      ],
+      "source": "keyword",
+      "confidence": 7,
+      "needsReview": false,
+      "reviewed": false,
+      "title": "Build a Tenant Scoped Recycle Bin with EF Core",
+      "slug": "build-a-tenant-scoped-recycle-bin-with-ef-core",
+      "url": "/blog/build-a-tenant-scoped-recycle-bin-with-ef-core/"
+    },
     "blog:building-404-pages-that-bring-joy": {
       "primaryTopic": "dev-life",
       "alsoFiled": [],
