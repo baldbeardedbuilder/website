@@ -13,7 +13,7 @@
 # Resolving from the id fixes it and stops the same rot recurring, because a
 # destination that stops existing now fails the build test instead of the visitor.
 
-# 369 explicit rules
+# 371 explicit rules
 
 /csharp/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/  /blog/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/    301!
 /csharp/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples   /blog/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/    301!
@@ -205,11 +205,13 @@
 /posts/choosing-between-blazor-server-or-web-assembly                                /blog/choosing-between-blazor-server-or-web-assembly/                                301!
 /posts/using-netlify-functions-faunadb-for-short-urls                                /blog/using-netlify-functions-faunadb-for-short-urls/                                301!
 /dev-life/using-polywork-to-break-unconscious-biases                                 /blog/using-polywork-to-break-unconscious-biases/                                    301!
+/posts/when-false-isnt-enough-csharp-15-union-types/                                 /blog/when-false-isnt-enough-csharp-15-union-types/                                  301!
 /csharp/c-14s-unbound-generics-in-nameof-explained/                                  /blog/c-14s-unbound-generics-in-nameof-explained/                                    301!
 /dev-life/live-coding-to-learn-share-and-encourage/                                  /blog/live-coding-to-learn-share-and-encourage/                                      301!
 /posts/building-my-ultimate-rustic-developers-desk/                                  /blog/building-my-ultimate-rustic-developers-desk/                                   301!
 /posts/ef-core-query-performance-tips-for-everyone/                                  /blog/ef-core-query-performance-tips-for-everyone/                                   301!
 /posts/using-apollo-to-query-graph-ql-from-node-js/                                  /blog/using-apollo-to-query-graph-ql-from-node-js/                                   301!
+/posts/when-false-isnt-enough-csharp-15-union-types                                  /blog/when-false-isnt-enough-csharp-15-union-types/                                  301!
 /aspnetcore/adding-hateoas-to-an-asp-net-core-api/                                   /blog/adding-hateoas-to-an-asp-net-core-api/                                         301!
 /aspnetcore/using-auto-mapper-with-asp-net-core-3/                                   /blog/using-auto-mapper-with-asp-net-core-3/                                         301!
 /csharp/c-14s-unbound-generics-in-nameof-explained                                   /blog/c-14s-unbound-generics-in-nameof-explained/                                    301!

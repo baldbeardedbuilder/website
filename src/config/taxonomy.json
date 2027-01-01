@@ -722,6 +722,17 @@
       "url": "/blog/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/",
       "legacyTopicUrl": "/csharp/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/"
     },
+    "blog:when-false-isnt-enough-csharp-15-union-types": {
+      "primaryTopic": "csharp",
+      "alsoFiled": [],
+      "source": "keyword",
+      "confidence": 7,
+      "needsReview": false,
+      "reviewed": false,
+      "title": "When false Isn't Enough: C# 15 Union Types",
+      "slug": "when-false-isnt-enough-csharp-15-union-types",
+      "url": "/blog/when-false-isnt-enough-csharp-15-union-types/"
+    },
     "blog:yield-return-vs-return-in-c-when-to-stream-and-when-to-deliver": {
       "primaryTopic": "csharp",
       "alsoFiled": [],
