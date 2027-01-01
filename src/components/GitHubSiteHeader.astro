@@ -39,7 +39,7 @@ const current = (path: string, key: string) =>
   <nav class="gh-site-tabs" aria-label="Profile sections">
     {links.map(([href, label, key, icon]) => (
       <a href={href} aria-current={current(href, key)}>
-        <GitHubHomeIcon name={icon} />{label}
+        <span class="gh-tab-label"><GitHubHomeIcon name={icon} />{label}</span>
       </a>
     ))}
   </nav>
