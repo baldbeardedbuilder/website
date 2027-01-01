@@ -13,7 +13,7 @@
 # Resolving from the id fixes it and stops the same rot recurring, because a
 # destination that stops existing now fails the build test instead of the visitor.
 
-# 367 explicit rules
+# 369 explicit rules
 
 /csharp/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/  /blog/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/    301!
 /csharp/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples   /blog/virtual-vs-override-vs-partial-in-c-explained-with-small-runnable-examples/    301!
@@ -43,11 +43,13 @@
 /cloud/automating-release-notes-with-git-hub-app-veyor-and-octopus-deploy            /blog/automating-release-notes-with-git-hub-app-veyor-and-octopus-deploy/            301!
 /copilot/how-to-use-whisper-openais-speech-recognition-model-in-1-minute/            /blog/how-to-use-whisper-openais-speech-recognition-model-in-1-minute/               301!
 /posts/automating-release-notes-with-git-hub-app-veyor-and-octopus-deploy            /blog/automating-release-notes-with-git-hub-app-veyor-and-octopus-deploy/            301!
+/posts/passing-comparers-and-capacity-into-csharp-collection-expressions/            /blog/passing-comparers-and-capacity-into-csharp-collection-expressions/             301!
 /posts/stop-parallelizing-everything-a-practical-guide-to-parallelforeach            /blog/stop-parallelizing-everything-a-practical-guide-to-parallelforeach/            301!
 /aspnetcore/five-di-anti-patterns-haunting-net-apps-and-how-to-fix-them/             /blog/five-di-anti-patterns-haunting-net-apps-and-how-to-fix-them/                   301!
 /cloud/communication-between-containers-using-docker-compose-in-windows/             /blog/communication-between-containers-using-docker-compose-in-windows/              301!
 /copilot/how-to-use-whisper-openais-speech-recognition-model-in-1-minute             /blog/how-to-use-whisper-openais-speech-recognition-model-in-1-minute/               301!
 /posts/communication-between-containers-using-docker-compose-in-windows/             /blog/communication-between-containers-using-docker-compose-in-windows/              301!
+/posts/passing-comparers-and-capacity-into-csharp-collection-expressions             /blog/passing-comparers-and-capacity-into-csharp-collection-expressions/             301!
 /aspnetcore/five-di-anti-patterns-haunting-net-apps-and-how-to-fix-them              /blog/five-di-anti-patterns-haunting-net-apps-and-how-to-fix-them/                   301!
 /cloud/communication-between-containers-using-docker-compose-in-windows              /blog/communication-between-containers-using-docker-compose-in-windows/              301!
 /copilot/what-are-vector-databases-and-how-do-they-give-ai-superpowers/              /                                                                                    301!
