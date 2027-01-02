@@ -76,18 +76,19 @@ html[data-github-theme="dark"]:has(> .github-site) { color-scheme: dark; }
 #gh-appearance[hidden] { display: none; }
 #gh-appearance:hover { background: var(--gh-hover); }
 .gh-brand-mark { display: block; flex: none; width: 2rem; height: 2rem; }
-.gh-header-actions a, .gh-site-tabs a { padding-inline: .5rem; }
+.gh-header-actions a { padding-inline: .5rem; }
 .github-site .gh-search-link {
   min-width: clamp(6rem, 16vw, 14rem); border: 1px solid var(--gh-line); border-radius: var(--gh-radius);
 }
 .gh-site-header .gh-home-icon { color: var(--gh-muted); }
 .gh-site-tabs a { border-bottom: 2px solid transparent; }
 .gh-site-tabs a[aria-current] { border-color: #fd8c73; font-weight: 650; }
-.gh-header-actions a:hover { background: var(--gh-hover); border-radius: var(--gh-radius); }
-.gh-site-tabs a:hover {
-  background: var(--gh-hover);
-  border-radius: var(--gh-radius) var(--gh-radius) 0 0;
+.gh-tab-label {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 2rem;
+  padding-inline: .5rem; border-radius: var(--gh-radius);
 }
+.gh-header-actions a:hover { background: var(--gh-hover); border-radius: var(--gh-radius); }
+.gh-site-tabs a:hover .gh-tab-label { background: light-dark(#eaeef2, #272a35); }
 @media (max-width: 40rem) {
   .gh-header-inner { flex-wrap: nowrap; }
   .gh-header-actions { flex-wrap: nowrap; flex: none; gap: .4rem; }
@@ -99,7 +100,8 @@ html[data-github-theme="dark"]:has(> .github-site) { color-scheme: dark; }
 }
 @media (max-width: 22.5rem) {
   .github-site .gh-site-tabs { column-gap: 0; }
-  .github-site .gh-site-tabs a { gap: .3rem; padding-inline: .25rem; font-size: .85rem; }
+  .github-site .gh-site-tabs a { font-size: .85rem; }
+  .gh-tab-label { gap: .3rem; padding-inline: .25rem; }
   .gh-wordmark-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
